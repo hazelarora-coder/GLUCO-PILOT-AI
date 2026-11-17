@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block heading %}My Profile{% endblock %}
+{% block subheading %}Your details. Keeping them up to date makes your plan more accurate.{% endblock %}
+{% block content %}
+<div id="content">
+  <div class="grid g-12">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card">
+        <div class="profile-head"><div class="avatar lg" id="p-avatar">–</div><div><b id="p-name">–</b><div class="muted" id="p-email"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Latest risk check</h3><a class="link" href="/prediction">Open <svg><use href="#i-arrow"/></svg></a></div>
+        <div id="p-pred"></div>
+      </div>
+    </div>
+    <form class="card" id="profile-form">
+      <div class="card-head"><h3>Personal Information</h3><button type="button" class="link" id="edit-btn"><svg><use href="#i-edit"/></svg>Edit Profile</button></div>
+      <div id="view">
+        <ul class="kv" id="personal"></ul>
+        <h3 style="font-size:15px;margin:20px 0 6px">Medical History</h3>
+        <ul class="kv" id="medical"></ul>
+      </div>
+      <div id="edit" hidden>
+        <div class="form-grid">
+          <label class="field">Name<input name="name" required></label>
+          <label class="field">Email<input name="email" type="email"></label>
+          <label class="field">Age<input name="age" type="number" min="1" max="110"></label>
+          <label class="field">Gender<select name="sex"><option value="F">Female</option><option value="M">Male</option></select></label>
+          <label class="field">Height (cm)<input name="height" type="number"></label>
+          <label class="field">Weight (kg)<input name="weight" type="number" step="0.1"></label>
+          <label class="field">Diabetes in family<select name="family"><option value="none">No</option><option value="one">One parent or sibling</option><option value="two">Two or more</option></select></label>
+          <label class="field">High blood pressure<select name="htn"><option value="">No</option><option value="1">Yes</option></select></label>
+          <label class="field">Active 30 min on most days<select name="active"><option value="1">Yes</option><option value="">No</option></select></label>
+          <label class="field">Other conditions<input name="conditions" placeholder="e.g. PCOS, thyroid"></label>
+          <label class="field">Medications<input name="meds" placeholder="e.g. none"></label>
+          <label class="field">Allergies<input name="allergies" placeholder="e.g. none"></label>
+          <label class="field" id="emergency">Emergency contact name<input name="emergency_name" placeholder="e.g. Mum / Rahul"></label>
+          <label class="field">Emergency contact phone<input name="emergency_phone" type="tel" placeholder="e.g. +91 98765 43210"></label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
+          <button type="button" class="btn soft" id="cancel">Cancel</button><button class="btn primary">Save profile</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

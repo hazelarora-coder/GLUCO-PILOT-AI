@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Lifestyle Plan{% endblock %}
+{% block heading %}Lifestyle Plan{% endblock %}
+{% block subheading %}Your daily step allocation, workout plan and food plan, personalised from your prediction.{% endblock %}
+{% block content %}
+<div id="loading" class="loading"><div><div class="spinner"></div>Making your plan… (the first time can take about 30 seconds)</div></div>
+<div id="content" hidden>
+  <div class="notice warn" id="no-pred" hidden style="margin-bottom:18px"><svg><use href="#i-alert"/></svg>
+    <span>This is a general plan. <a href="/prediction">Do your risk check</a> first so we can make it personal.</span></div>
+  <div class="notice" id="plan-for" style="margin-bottom:18px"><svg><use href="#i-target"/></svg><span></span></div>
+  <h3 style="margin:0 0 12px;font-size:18px">⭐ Your top 3 priorities</h3>
+  <div class="prio" id="prio"></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="food" class="on">🍽️ What to eat</button><button data-tab="activity">🚶 Moving more</button>
+    <button data-tab="lifestyle">🌙 Daily habits</button><button data-tab="monitoring">🩺 Check-ups</button>
+  </div>
+
+  <section data-panel="food">
+    <div class="grid g-21">
+      <div class="card">
+        <div class="card-head"><h3>Meal ideas for today</h3><small class="muted" id="portion-note"></small></div>
+        <small class="muted" style="display:block;margin-bottom:10px">Don't like one? Press › to see another idea.</small>
+        <div id="meals"></div>
+        <div class="explain"><svg><use href="#i-info"/></svg><span><b>Blood sugar impact</b> tells you how much a meal raises your blood sugar.
+          <span class="pill green">Low</span> is best, <span class="pill amber">Medium</span> is OK sometimes, <span class="pill red">High</span> should be rare.</span></div>
+        <h3 style="margin:18px 0 10px;font-size:15px">Eat less of these, and what to have instead</h3>
+        <div class="avoid" id="avoid"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>5 easy food rules</h3></div>
+        <ul class="tips">
+          <li><span class="ib blue"><svg><use href="#i-glass"/></svg></span><div><b>Drink water</b><small>instead of soda or juice. Aim for 8 glasses a day.</small></div></li>
+          <li><span class="ib green"><svg><use href="#i-leaf"/></svg></span><div><b>Fill half your plate with vegetables</b><small>they fill you up without raising blood sugar.</small></div></li>
+          <li><span class="ib violet"><svg><use href="#i-food"/></svg></span><div><b>Pick brown over white</b><small>brown rice, whole-wheat bread and oats instead of white rice and white bread.</small></div></li>
+          <li><span class="ib amber"><svg><use href="#i-alert"/></svg></span><div><b>Cut down on sugar</b><small>fewer sweets, cakes and sugary drinks (under 6 teaspoons a day).</small></div></li>
+          <li><span class="ib teal"><svg><use href="#i-walk"/></svg></span><div><b>Walk after meals</b><small>even 10–15 minutes lowers the rise in blood sugar.</small></div></li>
+        </ul>
+        <a class="btn primary block" href="/foodlog" style="margin-top:18px">Write down what I ate</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="activity" hidden>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-head"><h3>Your daily step goal</h3></div>
+        <div class="big-action" id="step-goal">–</div>
+        <p class="muted" id="step-goal-d" style="margin:0"></p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Suggestion for right now</h3><span class="sample-chip">based on example readings</span></div>
+        <div class="big-action" id="act-now">–</div>
+        <p class="muted" id="act-why" style="margin:0"></p>
+        <p class="shield" id="act-shield" hidden></p>
+      </div>
+    </div>
+    <div class="card"><div class="card-head"><h3>Your weekly activity plan</h3><small class="muted">from the American Diabetes Association guidelines</small></div><ul class="plan-list" id="act-plan"></ul></div>
+  </section>
+
+  <section data-panel="lifestyle" hidden>
+    <div class="card"><div class="card-head"><h3>Habits that help the most</h3></div><ul class="plan-list" id="life-plan"></ul></div>
+  </section>
+
+  <section data-panel="monitoring" hidden>
+    <div class="grid g2">
+      <div class="card"><div class="card-head"><h3>When to get tested</h3></div><ul class="plan-list" id="mon-plan"></ul></div>
+      <div class="card"><div class="card-head"><h3>Healthy numbers to aim for</h3></div><ul class="kv" id="targets"></ul>
+        <p class="muted small" style="margin:10px 0 0">Ask your doctor to check these numbers at your next visit.</p>
+        <a class="btn soft block" href="/careteam" style="margin-top:16px"><svg><use href="#i-doctor"/></svg>Share my results with a doctor</a></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

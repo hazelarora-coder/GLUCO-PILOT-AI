@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Help &amp; Guide{% endblock %}
+{% block heading %}Help &amp; Guide{% endblock %}
+{% block subheading %}How to use the app, and what the words mean.{% endblock %}
+{% block content %}
+<div id="content">
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h3>How to use GLUCO-PILOT</h3></div>
+    <ol class="next-steps">
+      <li><div><b>Do your Prediction</b><p>Enter 6 simple values and see your chance of diabetes, the key factors, and what to do next. <a href="/prediction">Go to Prediction</a></p></div></li>
+      <li><div><b>Get your Health Consultation</b><p>Answer a few more questions and get one full personal report: warning signs, check-ups and tests you need, and a plan. <a href="/consult">Go to Health Consultation</a></p></div></li>
+      <li><div><b>Follow your Lifestyle Plan</b><p>Your top 3 priorities, meal ideas, a daily step goal, a workout plan and when to get tested. <a href="/recommendations">Go to Lifestyle Plan</a></p></div></li>
+      <li><div><b>Track your glucose and meals</b><p><a href="/glucose">Glucose Forecast</a> shows your readings and what the AI expects in the next 4 hours. <a href="/foodlog">Diet Log</a> turns what you type into carbs.</p></div></li>
+      <li><div><b>Talk to a doctor any time</b><p>Tap <b>📞 Doctor 24/7</b> at the top of any page to call a doctor instantly. For non-urgent questions, message your care team in <a href="/careteam">Doctor Review</a>.</p></div></li>
+      <li><div><b>In an emergency</b><p>Tap the red <b>🚨 Emergency</b> button: call an ambulance (112 / 108) and see first-aid steps for low or high blood sugar.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h3>Healthy blood sugar numbers</h3></div>
+    <div class="range-guide">
+      <div><span class="pill red" style="min-width:92px;text-align:center">Below 70</span><span><b style="min-width:0">Too low.</b> You may feel shaky, sweaty or confused. Eat or drink something sweet (like juice) and check again in 15 minutes.</span></div>
+      <div><span class="pill green" style="min-width:92px;text-align:center">70 – 180</span><span><b style="min-width:0">Healthy range</b> for most people with diabetes during the day.</span></div>
+      <div><span class="pill amber" style="min-width:92px;text-align:center">181 – 250</span><span><b style="min-width:0">High.</b> Often happens after a big meal. A short walk can help bring it down.</span></div>
+      <div><span class="pill red" style="min-width:92px;text-align:center">Above 250</span><span><b style="min-width:0">Very high.</b> If it stays this high, talk to your doctor.</span></div>
+    </div>
+    <p class="muted small" style="margin:12px 0 0">For people without diabetes, blood sugar is usually below 100 before eating and below 140 after meals.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h3>What the words mean</h3></div>
+    <div class="glossary">
+      <div><b>Blood sugar (glucose)</b><p>The sugar in your blood that gives your body energy. Too much for too long harms the body.</p></div>
+      <div><b>mg/dL</b><p>The unit blood sugar is measured in (milligrams per decilitre). Some countries use mmol/L: divide mg/dL by 18.</p></div>
+      <div><b>Diabetes</b><p>When your body can't keep blood sugar in the healthy range by itself. Type 2 is the most common kind and is often linked to weight and activity.</p></div>
+      <div><b>Prediabetes</b><p>Blood sugar higher than normal, but not yet diabetes. It can often be reversed with lifestyle changes.</p></div>
+      <div><b>HbA1c</b><p>A blood test showing your average blood sugar over the last 3 months. Below 5.7% is normal, 5.7–6.4% is prediabetes, 6.5% or more is diabetes.</p></div>
+      <div><b>Fasting blood sugar</b><p>Blood sugar measured before breakfast, after 8+ hours without food. Below 100 is normal.</p></div>
+      <div><b>BMI</b><p>Body Mass Index: your weight compared with your height. 18.5–24.9 is a healthy weight, 25–29.9 is overweight, 30 or more is obesity.</p></div>
+      <div><b>Risk score</b><p>Your chance of having diabetes, from 0% to 100%. 41% means that out of 100 people with answers like yours, about 41 had diabetes.</p></div>
+      <div><b>Time in healthy range</b><p>How much of the day your blood sugar stayed between 70 and 180. More than 70% of the day is the goal.</p></div>
+      <div><b>Blood sugar impact</b><p>How much a food raises your blood sugar (doctors call it "glycaemic load"). Low is best.</p></div>
+      <div><b>Carbs (carbohydrates)</b><p>Found in bread, rice, pasta, potatoes, fruit and sweets. They raise blood sugar the most.</p></div>
+      <div><b>Blood sugar sensor (CGM)</b><p>A small patch on the arm that measures blood sugar every few minutes, day and night.</p></div>
+    </div>
+  </div>
+
+  <div class="card" id="demo">
+    <div class="card-head"><h3>Questions</h3></div>
+    <div class="glossary">
+      <div><b>Why do I see "example readings"?</b><p>Blood sugar over time needs a sensor. Until you connect one, the app shows readings from an example person similar to you, so you can see how it works. You can pick a different example in Settings.</p></div>
+      <div><b>Is this a diagnosis?</b><p>No. It is a screening check that tells you if you should get tested. Only a doctor can diagnose diabetes, usually with a blood test.</p></div>
+      <div><b>Where is my data saved?</b><p>Only in this web browser, on this device. The only exception is chat messages you send to your doctor. You can delete your data any time in Settings.</p></div>
+      <div><b>How do I talk to a doctor quickly?</b><p>Tap <b>📞 Doctor 24/7</b> at the top of any page. It calls a doctor line that is answered 24 hours a day. For an emergency, tap <b>🚨 Emergency</b> instead.</p></div>
+      <div><b>How accurate is the prediction?</b><p>It is right about 7 times out of 10, so treat it as a guide, not an answer. Adding blood test results (HbA1c or fasting blood sugar) makes it much more reliable.</p></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

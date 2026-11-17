@@ -1,0 +1,21 @@
+# CPU build of PyTorch:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+numpy
+pandas
+pyarrow
+scikit-learn
+scipy
+xgboost
+transformers
+tokenizers
+gymnasium
+stable-baselines3>=2.3
+shap
+onnx
+onnxruntime
+onnxscript
+joblib
+matplotlib
+flask
+pytest
+anthropic   # optional: LLM summaries (DME_LLM=1 / --llm)

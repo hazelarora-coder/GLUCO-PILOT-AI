@@ -1,0 +1,1179 @@
+[
+ {
+  "key": "pepperoni_pizza",
+  "names": [
+   "pepperoni pizza",
+   "pizza"
+  ],
+  "heldout_names": [
+   "pepperoni pie"
+  ],
+  "units": {
+   "slice": 1,
+   "piece": 1
+  },
+  "carbs": 36,
+  "fiber": 2.5,
+  "protein": 13,
+  "fat": 13,
+  "gi": 60,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "cheeseburger",
+  "names": [
+   "cheeseburger"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 32,
+  "fiber": 1.5,
+  "protein": 20,
+  "fat": 17,
+  "gi": 66,
+  "cat": "main",
+  "plural": "cheeseburgers",
+  "tags": []
+ },
+ {
+  "key": "hamburger",
+  "names": [
+   "hamburger",
+   "burger"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 30,
+  "fiber": 1.5,
+  "protein": 17,
+  "fat": 14,
+  "gi": 66,
+  "cat": "main",
+  "plural": "burgers",
+  "tags": []
+ },
+ {
+  "key": "burrito",
+  "names": [
+   "burrito"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 70,
+  "fiber": 8,
+  "protein": 25,
+  "fat": 20,
+  "gi": 55,
+  "cat": "main",
+  "plural": "burritos",
+  "tags": []
+ },
+ {
+  "key": "taco",
+  "names": [
+   "taco"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 15,
+  "fiber": 2,
+  "protein": 8,
+  "fat": 8,
+  "gi": 52,
+  "cat": "main",
+  "plural": "tacos",
+  "tags": []
+ },
+ {
+  "key": "spaghetti",
+  "names": [
+   "spaghetti",
+   "pasta"
+  ],
+  "heldout_names": [
+   "penne"
+  ],
+  "units": {
+   "cup": 1,
+   "bowl": 1.5,
+   "plate": 2
+  },
+  "carbs": 43,
+  "fiber": 2.5,
+  "protein": 8,
+  "fat": 1.3,
+  "gi": 49,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "mac_cheese",
+  "names": [
+   "mac and cheese",
+   "macaroni and cheese"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "bowl": 1.5
+  },
+  "carbs": 45,
+  "fiber": 2,
+  "protein": 13,
+  "fat": 15,
+  "gi": 64,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "fried_rice",
+  "names": [
+   "fried rice"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "bowl": 1.5,
+   "plate": 2
+  },
+  "carbs": 45,
+  "fiber": 1.5,
+  "protein": 6,
+  "fat": 7,
+  "gi": 70,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "biryani",
+  "names": [
+   "biryani",
+   "chicken biryani"
+  ],
+  "heldout_names": [],
+  "units": {
+   "plate": 1,
+   "bowl": 0.8
+  },
+  "carbs": 70,
+  "fiber": 3,
+  "protein": 20,
+  "fat": 18,
+  "gi": 60,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "sushi",
+  "names": [
+   "sushi roll",
+   "sushi"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1,
+   "piece": 0.17
+  },
+  "carbs": 40,
+  "fiber": 1,
+  "protein": 9,
+  "fat": 4,
+  "gi": 52,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "ramen",
+  "names": [
+   "ramen",
+   "instant noodles",
+   "noodles"
+  ],
+  "heldout_names": [],
+  "units": {
+   "bowl": 1,
+   "pack": 1
+  },
+  "carbs": 52,
+  "fiber": 2,
+  "protein": 10,
+  "fat": 14,
+  "gi": 47,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "chicken_breast",
+  "names": [
+   "grilled chicken",
+   "chicken breast"
+  ],
+  "heldout_names": [],
+  "units": {
+   "piece": 1,
+   "serving": 1
+  },
+  "carbs": 0,
+  "fiber": 0,
+  "protein": 36,
+  "fat": 4,
+  "gi": 0,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "fried_chicken",
+  "names": [
+   "fried chicken"
+  ],
+  "heldout_names": [],
+  "units": {
+   "piece": 1
+  },
+  "carbs": 8,
+  "fiber": 0.3,
+  "protein": 20,
+  "fat": 15,
+  "gi": 50,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "salmon",
+  "names": [
+   "salmon",
+   "salmon fillet"
+  ],
+  "heldout_names": [],
+  "units": {
+   "fillet": 1,
+   "piece": 1
+  },
+  "carbs": 0,
+  "fiber": 0,
+  "protein": 34,
+  "fat": 14,
+  "gi": 0,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "steak",
+  "names": [
+   "steak"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1,
+   "piece": 1
+  },
+  "carbs": 0,
+  "fiber": 0,
+  "protein": 40,
+  "fat": 18,
+  "gi": 0,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "lentil_soup",
+  "names": [
+   "lentil soup",
+   "dal"
+  ],
+  "heldout_names": [
+   "daal"
+  ],
+  "units": {
+   "bowl": 1,
+   "cup": 0.7
+  },
+  "carbs": 30,
+  "fiber": 9,
+  "protein": 12,
+  "fat": 4,
+  "gi": 30,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "chickpea_curry",
+  "names": [
+   "chickpea curry",
+   "chana masala"
+  ],
+  "heldout_names": [],
+  "units": {
+   "bowl": 1,
+   "cup": 0.7
+  },
+  "carbs": 45,
+  "fiber": 12,
+  "protein": 15,
+  "fat": 12,
+  "gi": 33,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "caesar_salad",
+  "names": [
+   "caesar salad"
+  ],
+  "heldout_names": [],
+  "units": {
+   "bowl": 1,
+   "plate": 1
+  },
+  "carbs": 10,
+  "fiber": 2,
+  "protein": 7,
+  "fat": 15,
+  "gi": 20,
+  "cat": "main",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "turkey_sandwich",
+  "names": [
+   "turkey sandwich",
+   "sandwich"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 34,
+  "fiber": 3,
+  "protein": 22,
+  "fat": 9,
+  "gi": 55,
+  "cat": "main",
+  "plural": "sandwiches",
+  "tags": []
+ },
+ {
+  "key": "white_rice",
+  "names": [
+   "white rice",
+   "rice"
+  ],
+  "heldout_names": [
+   "steamed rice"
+  ],
+  "units": {
+   "cup": 1,
+   "bowl": 1.5,
+   "plate": 2
+  },
+  "carbs": 45,
+  "fiber": 0.6,
+  "protein": 4.3,
+  "fat": 0.4,
+  "gi": 73,
+  "cat": "side",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "brown_rice",
+  "names": [
+   "brown rice"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "bowl": 1.5
+  },
+  "carbs": 45,
+  "fiber": 3.5,
+  "protein": 5,
+  "fat": 1.8,
+  "gi": 68,
+  "cat": "side",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "white_bread",
+  "names": [
+   "white bread",
+   "toast"
+  ],
+  "heldout_names": [],
+  "units": {
+   "slice": 1
+  },
+  "carbs": 13,
+  "fiber": 0.6,
+  "protein": 2.7,
+  "fat": 1,
+  "gi": 75,
+  "cat": "side",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "wholewheat_bread",
+  "names": [
+   "whole wheat bread",
+   "wheat toast"
+  ],
+  "heldout_names": [],
+  "units": {
+   "slice": 1
+  },
+  "carbs": 12,
+  "fiber": 2,
+  "protein": 4,
+  "fat": 1,
+  "gi": 69,
+  "cat": "side",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "roti",
+  "names": [
+   "roti",
+   "chapati"
+  ],
+  "heldout_names": [
+   "chapatis"
+  ],
+  "units": {
+   "piece": 1
+  },
+  "carbs": 15,
+  "fiber": 2,
+  "protein": 3,
+  "fat": 3.5,
+  "gi": 62,
+  "cat": "side",
+  "plural": "rotis",
+  "tags": []
+ },
+ {
+  "key": "naan",
+  "names": [
+   "naan"
+  ],
+  "heldout_names": [],
+  "units": {
+   "piece": 1
+  },
+  "carbs": 45,
+  "fiber": 2,
+  "protein": 9,
+  "fat": 5,
+  "gi": 71,
+  "cat": "side",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "french_fries",
+  "names": [
+   "french fries",
+   "fries"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1,
+   "portion": 1
+  },
+  "carbs": 44,
+  "fiber": 4,
+  "protein": 4,
+  "fat": 17,
+  "gi": 64,
+  "cat": "side",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "baked_potato",
+  "names": [
+   "baked potato",
+   "potato"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 37,
+  "fiber": 3.8,
+  "protein": 4.3,
+  "fat": 0.2,
+  "gi": 78,
+  "cat": "side",
+  "plural": "potatoes",
+  "tags": []
+ },
+ {
+  "key": "green_salad",
+  "names": [
+   "green salad",
+   "salad"
+  ],
+  "heldout_names": [],
+  "units": {
+   "bowl": 1
+  },
+  "carbs": 5,
+  "fiber": 2,
+  "protein": 1.5,
+  "fat": 0.2,
+  "gi": 15,
+  "cat": "side",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "oatmeal",
+  "names": [
+   "oatmeal",
+   "oats",
+   "porridge"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "bowl": 1.3
+  },
+  "carbs": 27,
+  "fiber": 4,
+  "protein": 6,
+  "fat": 3.2,
+  "gi": 55,
+  "cat": "breakfast",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "cornflakes",
+  "names": [
+   "cornflakes",
+   "cereal"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "bowl": 1.5
+  },
+  "carbs": 24,
+  "fiber": 1,
+  "protein": 2,
+  "fat": 0.1,
+  "gi": 81,
+  "cat": "breakfast",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "egg",
+  "names": [
+   "egg",
+   "boiled egg"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 0.6,
+  "fiber": 0,
+  "protein": 6.3,
+  "fat": 5.3,
+  "gi": 0,
+  "cat": "breakfast",
+  "plural": "eggs",
+  "tags": []
+ },
+ {
+  "key": "pancake",
+  "names": [
+   "pancake"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 11,
+  "fiber": 0.4,
+  "protein": 2,
+  "fat": 2,
+  "gi": 67,
+  "cat": "breakfast",
+  "plural": "pancakes",
+  "tags": []
+ },
+ {
+  "key": "waffle",
+  "names": [
+   "waffle"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 25,
+  "fiber": 1,
+  "protein": 5,
+  "fat": 7,
+  "gi": 76,
+  "cat": "breakfast",
+  "plural": "waffles",
+  "tags": []
+ },
+ {
+  "key": "bagel",
+  "names": [
+   "bagel"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 48,
+  "fiber": 2,
+  "protein": 10,
+  "fat": 1.5,
+  "gi": 72,
+  "cat": "breakfast",
+  "plural": "bagels",
+  "tags": []
+ },
+ {
+  "key": "croissant",
+  "names": [
+   "croissant"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 26,
+  "fiber": 1.5,
+  "protein": 5,
+  "fat": 12,
+  "gi": 67,
+  "cat": "breakfast",
+  "plural": "croissants",
+  "tags": []
+ },
+ {
+  "key": "idli",
+  "names": [
+   "idli"
+  ],
+  "heldout_names": [],
+  "units": {
+   "piece": 1
+  },
+  "carbs": 8,
+  "fiber": 0.5,
+  "protein": 2,
+  "fat": 0.2,
+  "gi": 69,
+  "cat": "breakfast",
+  "plural": "idlis",
+  "tags": []
+ },
+ {
+  "key": "dosa",
+  "names": [
+   "dosa",
+   "masala dosa"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 29,
+  "fiber": 1,
+  "protein": 4,
+  "fat": 4,
+  "gi": 77,
+  "cat": "breakfast",
+  "plural": "dosas",
+  "tags": []
+ },
+ {
+  "key": "greek_yogurt",
+  "names": [
+   "greek yogurt",
+   "yogurt"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "bowl": 1
+  },
+  "carbs": 9,
+  "fiber": 0,
+  "protein": 23,
+  "fat": 1,
+  "gi": 11,
+  "cat": "breakfast",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "apple",
+  "names": [
+   "apple"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 25,
+  "fiber": 4.4,
+  "protein": 0.5,
+  "fat": 0.3,
+  "gi": 36,
+  "cat": "fruit",
+  "plural": "apples",
+  "tags": []
+ },
+ {
+  "key": "banana",
+  "names": [
+   "banana"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 27,
+  "fiber": 3.1,
+  "protein": 1.3,
+  "fat": 0.4,
+  "gi": 51,
+  "cat": "fruit",
+  "plural": "bananas",
+  "tags": []
+ },
+ {
+  "key": "orange",
+  "names": [
+   "orange"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 15,
+  "fiber": 3,
+  "protein": 1.2,
+  "fat": 0.2,
+  "gi": 43,
+  "cat": "fruit",
+  "plural": "oranges",
+  "tags": []
+ },
+ {
+  "key": "grapes",
+  "names": [
+   "grapes"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "bowl": 1.5,
+   "handful": 0.5
+  },
+  "carbs": 27,
+  "fiber": 1.4,
+  "protein": 1.1,
+  "fat": 0.3,
+  "gi": 59,
+  "cat": "fruit",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "mango",
+  "names": [
+   "mango"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "serving": 1
+  },
+  "carbs": 25,
+  "fiber": 2.6,
+  "protein": 1.4,
+  "fat": 0.6,
+  "gi": 51,
+  "cat": "fruit",
+  "plural": "mangoes",
+  "tags": []
+ },
+ {
+  "key": "donut",
+  "names": [
+   "donut",
+   "doughnut"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 25,
+  "fiber": 0.8,
+  "protein": 3,
+  "fat": 12,
+  "gi": 76,
+  "cat": "snack",
+  "plural": "donuts",
+  "tags": []
+ },
+ {
+  "key": "cookie",
+  "names": [
+   "chocolate chip cookie",
+   "cookie"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 10,
+  "fiber": 0.4,
+  "protein": 0.7,
+  "fat": 3,
+  "gi": 55,
+  "cat": "snack",
+  "plural": "cookies",
+  "tags": []
+ },
+ {
+  "key": "chocolate_bar",
+  "names": [
+   "chocolate bar",
+   "chocolate"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1,
+   "bar": 1
+  },
+  "carbs": 26,
+  "fiber": 1.5,
+  "protein": 3,
+  "fat": 13,
+  "gi": 43,
+  "cat": "snack",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "ice_cream",
+  "names": [
+   "ice cream"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "scoop": 0.5,
+   "bowl": 1
+  },
+  "carbs": 32,
+  "fiber": 1,
+  "protein": 5,
+  "fat": 14,
+  "gi": 51,
+  "cat": "snack",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "granola_bar",
+  "names": [
+   "granola bar"
+  ],
+  "heldout_names": [],
+  "units": {
+   "serving": 1
+  },
+  "carbs": 20,
+  "fiber": 1,
+  "protein": 2,
+  "fat": 4,
+  "gi": 61,
+  "cat": "snack",
+  "plural": "granola bars",
+  "tags": []
+ },
+ {
+  "key": "almonds",
+  "names": [
+   "almonds",
+   "nuts"
+  ],
+  "heldout_names": [],
+  "units": {
+   "handful": 1,
+   "serving": 1
+  },
+  "carbs": 6,
+  "fiber": 3.5,
+  "protein": 6,
+  "fat": 14,
+  "gi": 15,
+  "cat": "snack",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "chips",
+  "names": [
+   "tortilla chips",
+   "chips"
+  ],
+  "heldout_names": [],
+  "units": {
+   "handful": 1,
+   "bag": 2,
+   "serving": 1
+  },
+  "carbs": 18,
+  "fiber": 1.5,
+  "protein": 2,
+  "fat": 7,
+  "gi": 63,
+  "cat": "snack",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "cola",
+  "names": [
+   "cola",
+   "coke",
+   "soda"
+  ],
+  "heldout_names": [
+   "pepsi"
+  ],
+  "units": {
+   "can": 1,
+   "bottle": 1.7,
+   "glass": 0.7
+  },
+  "carbs": 39,
+  "fiber": 0,
+  "protein": 0,
+  "fat": 0,
+  "gi": 63,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "diet_cola",
+  "names": [
+   "diet coke",
+   "diet soda"
+  ],
+  "heldout_names": [],
+  "units": {
+   "can": 1,
+   "bottle": 1.7
+  },
+  "carbs": 0,
+  "fiber": 0,
+  "protein": 0,
+  "fat": 0,
+  "gi": 0,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "orange_juice",
+  "names": [
+   "orange juice",
+   "juice"
+  ],
+  "heldout_names": [
+   "oj"
+  ],
+  "units": {
+   "glass": 1,
+   "cup": 1,
+   "bottle": 1.5
+  },
+  "carbs": 26,
+  "fiber": 0.5,
+  "protein": 1.7,
+  "fat": 0.5,
+  "gi": 50,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "milk",
+  "names": [
+   "milk"
+  ],
+  "heldout_names": [],
+  "units": {
+   "glass": 1,
+   "cup": 1
+  },
+  "carbs": 12,
+  "fiber": 0,
+  "protein": 8,
+  "fat": 5,
+  "gi": 31,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "latte",
+  "names": [
+   "latte",
+   "cappuccino"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1,
+   "serving": 1
+  },
+  "carbs": 18,
+  "fiber": 0,
+  "protein": 12,
+  "fat": 7,
+  "gi": 30,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "sweet_tea",
+  "names": [
+   "sweet tea",
+   "iced tea"
+  ],
+  "heldout_names": [],
+  "units": {
+   "glass": 1,
+   "bottle": 1.6
+  },
+  "carbs": 25,
+  "fiber": 0,
+  "protein": 0,
+  "fat": 0,
+  "gi": 65,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "smoothie",
+  "names": [
+   "fruit smoothie",
+   "smoothie"
+  ],
+  "heldout_names": [],
+  "units": {
+   "glass": 1,
+   "cup": 1,
+   "bottle": 1.3
+  },
+  "carbs": 50,
+  "fiber": 4,
+  "protein": 3,
+  "fat": 1,
+  "gi": 45,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "beer",
+  "names": [
+   "beer"
+  ],
+  "heldout_names": [],
+  "units": {
+   "can": 1,
+   "bottle": 1,
+   "pint": 1.3
+  },
+  "carbs": 13,
+  "fiber": 0,
+  "protein": 1.6,
+  "fat": 0,
+  "gi": 66,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "coffee_sugar",
+  "names": [
+   "coffee with sugar",
+   "sweet coffee"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1
+  },
+  "carbs": 8,
+  "fiber": 0,
+  "protein": 1,
+  "fat": 1,
+  "gi": 60,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ },
+ {
+  "key": "black_coffee",
+  "names": [
+   "black coffee",
+   "coffee"
+  ],
+  "heldout_names": [],
+  "units": {
+   "cup": 1
+  },
+  "carbs": 0,
+  "fiber": 0,
+  "protein": 0.3,
+  "fat": 0,
+  "gi": 0,
+  "cat": "drink",
+  "plural": null,
+  "tags": []
+ }
+]

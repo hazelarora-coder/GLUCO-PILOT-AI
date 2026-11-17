@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Prediction{% endblock %}
+{% block heading %}Diabetes Prediction{% endblock %}
+{% block subheading %}We analyze your health data to estimate your risk level.{% endblock %}
+{% block content %}
+<div id="content">
+  <!-- input data (editable): the six values used by the prediction model -->
+  <form class="card anim" id="pred-form" autocomplete="off" style="margin-bottom:18px">
+    <div class="card-head"><h3>Your Input Data</h3><button type="button" class="link" id="fill-example">Fill an example</button></div>
+    <div class="input-grid">
+      <label class="data-item">Pregnancies<input name="pregnancies" type="number" min="0" max="20" placeholder="e.g. 2"></label>
+      <label class="data-item">Glucose (mg/dL)<input name="glucose" type="number" min="40" max="600" placeholder="e.g. 150"></label>
+      <label class="data-item">Blood Pressure (mmHg)<input name="bp" type="number" min="30" max="150" placeholder="e.g. 80"></label>
+      <label class="data-item">Insulin (μU/mL)<input name="insulin" type="number" min="0" max="900" placeholder="e.g. 150"></label>
+      <label class="data-item">BMI<input name="bmi" type="number" step="0.1" min="10" max="80" required placeholder="e.g. 29"></label>
+      <label class="data-item">Age (years)<input name="age" type="number" min="18" max="100" required placeholder="e.g. 35"></label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn primary" type="submit" id="predict-btn">Predict my risk →</button>
+    </div>
+  </form>
+
+  <section id="result" hidden>
+    <div class="result anim" id="result-box">
+      <div class="gauge" id="gauge"></div>
+      <div><h2 id="r-title"></h2><p id="r-msg"></p></div>
+    </div>
+
+    <div class="card anim" style="margin-top:18px">
+      <div class="card-head"><h3>Key Factors Influencing Result</h3></div>
+      <div class="factors" id="factors"></div>
+    </div>
+
+    <div class="card anim next-card" style="margin-top:18px">
+      <div class="card-head"><h3>✅ What to do next</h3></div>
+      <ol class="next-steps" id="next-steps"></ol>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <a class="btn primary" href="/consult">📋 Get my full health consultation</a>
+        <a class="btn soft" href="/careteam">📞 Talk to a doctor</a>
+      </div>
+    </div>
+
+    <details class="card analysis anim" id="analysis" style="margin-top:18px">
+      <summary class="btn soft block"><svg><use href="#i-trend"/></svg>View Detailed Analysis</summary>
+      <div class="analysis-body">
+        <div><small class="muted">AI model</small><b class="big" id="a-ml">–</b><span id="a-ml-d"></span></div>
+        <div><small class="muted">ADA risk test</small><b class="big" id="a-ada">–</b><span id="a-ada-d"></span></div>
+        <div><small class="muted">Glucose check</small><b class="big" id="a-lab">–</b><span id="a-lab-d"></span></div>
+      </div>
+      <p class="muted small" style="margin:14px 0 0">This is a screening estimate, not a diagnosis. Only a doctor can diagnose diabetes.</p>
+    </details>
+
+    <div class="anim" style="display:flex;justify-content:flex-end;margin-top:18px">
+      <a class="btn primary" href="/recommendations">See my recommendations →</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

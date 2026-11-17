@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Health Consultation{% endblock %}
+{% block heading %}Deep Health Consultation{% endblock %}
+{% block subheading %}Your full personal health report, based on your Prediction.{% endblock %}
+{% block content %}
+<div id="content">
+  <!-- ================= questionnaire ================= -->
+  <div class="card" id="no-pred" hidden style="text-align:center;padding:36px">
+    <h2 style="margin:0 0 8px">Do your Prediction first</h2>
+    <p class="muted" style="margin:0 0 18px">Your health consultation is made from your Prediction result.</p>
+    <a class="btn primary" href="/prediction">Go to Prediction →</a>
+  </div>
+
+  <form class="card" id="consult-form" autocomplete="off" hidden>
+    <div class="wiz-top"><div class="wiz-bar"><i id="c-fill" style="width:25%"></i></div><small id="c-count">Part 1 of 4</small></div>
+
+    <section class="wiz-step" data-step="1">
+      <h2>👋 About you</h2><p>Some of this is filled in from your profile. Check it's right.</p>
+      <div class="num-grid">
+        <label class="field">Age<input name="age" type="number" min="18" max="100" required></label>
+        <label class="field">Height (cm)<input name="height" type="number" min="120" max="230" required></label>
+        <label class="field">Weight (kg)<input name="weight" type="number" step="0.1" min="30" max="300" required></label>
+        <label class="field">Waist (cm) <small>optional, measured at the belly button</small><input name="waist" type="number" min="40" max="200"></label>
+        <label class="field">Latest HbA1c (%) <small>optional</small><input name="hba1c" type="number" step="0.1" min="3" max="20"></label>
+        <label class="field">Fasting glucose (mg/dL) <small>optional</small><input name="fpg" type="number" min="40" max="600"></label>
+      </div>
+      <div class="q" style="margin-top:18px"><b>Sex</b><div class="tiles">
+        <label><input type="radio" name="sex" value="F" checked><span>👩 Female</span></label><label><input type="radio" name="sex" value="M"><span>👨 Male</span></label></div></div>
+      <div class="q"><b>Has a doctor told you that you have diabetes?</b><div class="tiles">
+        <label><input type="radio" name="status" value="none" checked><span>No</span></label>
+        <label><input type="radio" name="status" value="prediabetes"><span>Prediabetes</span></label>
+        <label><input type="radio" name="status" value="T2"><span>Type 2 diabetes</span></label>
+        <label><input type="radio" name="status" value="T1"><span>Type 1 diabetes</span></label>
+        <label><input type="radio" name="status" value="unsure"><span>Not sure</span></label></div></div>
+    </section>
+
+    <section class="wiz-step" data-step="2" hidden>
+      <h2>🩺 How you feel</h2><p>Tick everything you've noticed in the last few weeks.</p>
+      <div class="tiles checks">
+        {% for v, l in [("thirst","😫 Very thirsty"),("urine","🚻 Passing urine often"),("tired","😴 Tired all the time"),("vision","👓 Blurred vision"),
+                         ("wounds","🩹 Cuts heal slowly"),("feet","🦶 Tingling or numb feet"),("weightloss","⚖️ Losing weight without trying"),
+                         ("infections","🦠 Frequent infections"),("hypo","😵 Shaky, sweaty or dizzy spells"),("none","🙂 None of these")] %}
+          <label><input type="checkbox" name="symptoms" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}
+      </div>
+      <div class="q" style="margin-top:20px"><b>Other health conditions</b> <small class="muted">(tick all that apply)</small>
+        <div class="tiles checks">
+          {% for v, l in [("bp","High blood pressure"),("chol","High cholesterol"),("heart","Heart disease"),("kidney","Kidney disease"),
+                           ("pcos","PCOS"),("thyroid","Thyroid problem"),("gdm","Diabetes in pregnancy (past)")] %}
+            <label><input type="checkbox" name="conditions" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}
+        </div></div>
+      <div class="q"><b>Does a parent, brother or sister have diabetes?</b><div class="tiles">
+        <label><input type="radio" name="family" value="none" checked><span>No / not sure</span></label>
+        <label><input type="radio" name="family" value="one"><span>Yes, one</span></label>
+        <label><input type="radio" name="family" value="two"><span>Yes, two or more</span></label></div></div>
+    </section>
+
+    <section class="wiz-step" data-step="3" hidden>
+      <h2>💊 Medicines</h2><p>We never suggest medicines. This only helps us give safe advice and a good summary for your doctor.</p>
+      <div class="q"><b>Which of these do you take?</b> <small class="muted">(tick all that apply)</small><div class="tiles checks">
+        {% for v, l in [("none","None"),("metformin","Metformin"),("insulin","Insulin"),("sulfonylurea","Gliclazide / glimepiride"),
+                         ("other_dm","Other diabetes tablets"),("bp_med","Blood pressure tablets"),("statin","Cholesterol tablets")] %}
+          <label><input type="checkbox" name="meds" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}</div></div>
+      <div class="q"><b>Do you sometimes miss doses?</b><div class="tiles">
+        <label><input type="radio" name="missdose" value="no" checked><span>No / not on medicines</span></label>
+        <label><input type="radio" name="missdose" value="sometimes"><span>Sometimes</span></label>
+        <label><input type="radio" name="missdose" value="often"><span>Often</span></label></div></div>
+    </section>
+
+    <section class="wiz-step" data-step="4" hidden>
+      <h2>🥗 Daily life</h2><p>Be honest. There are no wrong answers.</p>
+      <div class="q"><b>How much do you move in a week?</b> <small class="muted">(walking fast, sport, cycling…)</small><div class="tiles">
+        <label><input type="radio" name="activity" value="0"><span>Hardly at all</span></label>
+        <label><input type="radio" name="activity" value="60" checked><span>About 1 hour</span></label>
+        <label><input type="radio" name="activity" value="120"><span>About 2 hours</span></label>
+        <label><input type="radio" name="activity" value="180"><span>3 hours or more</span></label></div></div>
+      <div class="q"><b>Sugary drinks a day</b> <small class="muted">(soda, juice, sweet tea / coffee)</small><div class="tiles">
+        <label><input type="radio" name="sugary" value="0" checked><span>None</span></label><label><input type="radio" name="sugary" value="1"><span>1</span></label>
+        <label><input type="radio" name="sugary" value="2"><span>2 or more</span></label></div></div>
+      <div class="q"><b>Servings of vegetables or fruit a day</b><div class="tiles">
+        <label><input type="radio" name="veg" value="1"><span>0–1</span></label><label><input type="radio" name="veg" value="3" checked><span>2–3</span></label>
+        <label><input type="radio" name="veg" value="5"><span>4 or more</span></label></div></div>
+      <div class="q"><b>Sleep a night</b><div class="tiles">
+        <label><input type="radio" name="sleep" value="5"><span>Less than 6 h</span></label><label><input type="radio" name="sleep" value="7" checked><span>6–8 h</span></label>
+        <label><input type="radio" name="sleep" value="9"><span>More than 8 h</span></label></div></div>
+      <div class="q"><b>Stress</b><div class="tiles">
+        <label><input type="radio" name="stress" value="low" checked><span>Low</span></label><label><input type="radio" name="stress" value="medium"><span>Medium</span></label>
+        <label><input type="radio" name="stress" value="high"><span>High</span></label></div></div>
+      <div class="q"><b>Smoking</b><div class="tiles">
+        <label><input type="radio" name="smoke" value="no" checked><span>No</span></label><label><input type="radio" name="smoke" value="yes"><span>Yes</span></label></div></div>
+      <div class="q"><b>Alcohol</b><div class="tiles">
+        <label><input type="radio" name="alcohol" value="none" checked><span>None</span></label><label><input type="radio" name="alcohol" value="some"><span>1–7 drinks a week</span></label>
+        <label><input type="radio" name="alcohol" value="lots"><span>More than 7 a week</span></label></div></div>
+    </section>
+
+    <div class="wiz-nav">
+      <button type="button" class="btn soft" id="c-back">← Back</button>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn primary" id="c-next">Next →</button>
+        <button type="submit" class="btn primary" id="c-submit" hidden>Create my report ✨</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- ================= report ================= -->
+  <section id="report" hidden>
+    <div class="report-head card">
+      <div><div class="gauge" id="r-gauge"></div><span class="muted small" style="display:block;text-align:center">risk score</span></div>
+      <div style="flex:1;min-width:240px">
+        <small class="muted" id="r-date"></small>
+        <h2 id="r-title" style="font-size:24px;font-weight:800;margin:2px 0 6px"></h2>
+        <p id="r-summary" style="margin:0;line-height:1.6"></p>
+      </div>
+      <div class="report-actions no-print">
+        <button class="btn primary" id="r-send">📤 Send to my doctor</button>
+        <button class="btn soft" id="r-print">🖨️ Print / save PDF</button>
+        <button class="btn soft" id="r-redo">↺ Update my prediction</button>
+      </div>
+    </div>
+    <p class="small" id="r-sent" style="margin:-8px 0 14px;color:var(--green)" hidden></p>
+    <div id="r-alert"></div>
+    <div class="card stage-card" id="r-stage"></div>
+    <div class="tabs report-tabs no-print" id="r-tabs"></div>
+    <div id="r-panels"></div>
+    <p class="muted small" style="margin-top:14px">This report is general guidance based on the ADA Standards of Care and your answers. It is not a diagnosis
+      and never replaces your doctor. Don't start, stop or change any medicine without your doctor.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

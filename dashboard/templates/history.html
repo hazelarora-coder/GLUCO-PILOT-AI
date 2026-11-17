@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block heading %}History{% endblock %}
+{% block subheading %}See how your results change over time. A falling line means your risk is going down.{% endblock %}
+{% block content %}
+<div id="content">
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h3>Your risk score over time</h3><small class="muted">lower is better</small></div>
+    <svg class="chart short" id="risk-chart"></svg>
+    <div class="empty" id="risk-empty" hidden>No results yet. <a href="/prediction">Do your first risk check</a>.</div>
+    <p class="muted small" id="risk-tip" style="margin:8px 0 0">Tip: do the risk check again every few months, or when your weight or test results change, to see your progress.</p>
+  </div>
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h3>All my risk checks</h3><button class="btn danger" id="clear-preds" style="padding:8px 14px"><svg><use href="#i-trash"/></svg>Delete all</button></div>
+    <table class="tbl" id="pred-table"></table>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>What I ate, day by day</h3></div>
+    <table class="tbl" id="food-table"></table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

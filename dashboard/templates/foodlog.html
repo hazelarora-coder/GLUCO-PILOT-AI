@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Diet Log{% endblock %}
+{% block heading %}Diet Log{% endblock %}
+{% block subheading %}Type your meals in plain words. The AI turns them into carbs, fibre and glycaemic load.{% endblock %}
+{% block content %}
+<div id="content">
+  <div class="grid g-32">
+    <div>
+      <div class="card" style="margin-bottom:18px">
+        <form class="analyze-box" id="analyze-form">
+          <label class="field" style="font-size:14px">What did you eat?<textarea class="input" id="meal-text" placeholder="Type like you'd text a friend, e.g. &quot;2 slices of pizza and a cola&quot;"></textarea></label>
+          <div><small class="muted">Or try an example:</small>
+            <div class="chip-row" id="examples" style="margin-top:6px">
+              <button type="button">a bowl of oatmeal and a banana</button><button type="button">chicken breast with brown rice and salad</button>
+              <button type="button">2 slices of pizza and a cola</button><button type="button">1 cup of dal with 2 roti</button></div></div>
+          <button class="btn primary" type="submit"><svg><use href="#i-spark"/></svg>Check this meal</button>
+        </form>
+        <div id="analysis" hidden style="margin-top:16px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>What I've eaten</h3><input class="input" id="search" placeholder="Search…" style="padding:7px 10px;font-size:13px"></div>
+        <div id="logs"></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card">
+        <div class="card-head"><h3>Today so far</h3><small class="muted" id="today-date"></small></div>
+        <div class="macro-grid" style="grid-template-columns:1fr 1fr" id="today"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>How to read this</h3></div>
+        <ul class="tips">
+          <li><span class="ib green"><svg><use href="#i-drop"/></svg></span><div><b>Blood sugar impact</b><small><span class="pill green">Low</span> best choice · <span class="pill amber">Medium</span> OK sometimes · <span class="pill red">High</span> try to eat less often</small></div></li>
+          <li><span class="ib amber"><svg><use href="#i-food"/></svg></span><div><b>Carbs</b><small>Bread, rice, pasta, fruit, sweets and sugary drinks. Carbs are what raise blood sugar the most.</small></div></li>
+          <li><span class="ib violet"><svg><use href="#i-leaf"/></svg></span><div><b>Fibre</b><small>Found in vegetables, beans and whole grains. More fibre means a slower, smaller rise.</small></div></li>
+          <li><span class="ib blue"><svg><use href="#i-alert"/></svg></span><div><b>Food not recognised?</b><small>Try simpler words, e.g. "rice" instead of a brand name.</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

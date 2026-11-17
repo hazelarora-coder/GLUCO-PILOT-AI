@@ -1,0 +1,12 @@
+# keep binary files byte-for-byte (no line-ending conversion)
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.zip     binary
+*.parquet binary
+*.onnx    binary
+*.pkl     binary
+*.pt      binary
+*.joblib  binary
+*.bin     binary
+*.safetensors binary

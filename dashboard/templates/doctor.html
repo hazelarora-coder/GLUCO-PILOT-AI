@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Portal · GLUCO-PILOT AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <style>
+    main.portal { margin: 0 auto; max-width: 1200px; padding: 22px; }
+    .threads { display: flex; flex-direction: column; gap: 6px; max-height: 600px; overflow-y: auto; }
+    .thread { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 14px; cursor: pointer; font: inherit; }
+    .thread.on { border-color: var(--primary-2); background: var(--primary-l); }
+    .thread b { display: flex; justify-content: space-between; gap: 8px; }
+    .thread small { color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: inline-block; }
+  </style>
+</head>
+<body data-page="doctor">
+{% include "_icons.html" %}
+<main class="portal">
+  <header class="topbar">
+    <div><h1>🩺 Doctor Portal</h1><p>Answer patient questions from the GLUCO-PILOT app. Your replies appear in the patient's chat.</p></div>
+    <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;position:relative;z-index:1">
+      <label class="field" style="color:#fff;min-width:190px">Your name (shown to patients)<input id="doc-name" placeholder="e.g. Dr. Priya Shah"></label>
+      <label class="field" style="color:#fff;min-width:200px">24/7 on-call number for patients<input id="doc-phone" type="tel" placeholder="blank = 104 helpline"></label>
+      <button class="btn" id="duty-btn" type="button" style="background:#fff;color:var(--primary)">Save number</button>
+      <small id="duty-now" style="color:#fff;opacity:.9;width:100%"></small>
+    </div>
+  </header>
+  <div class="notice warn" style="margin-bottom:18px"><svg><use href="#i-alert"/></svg>
+    <span>Prototype: before real use, this page needs a clinician login, and messages need encrypted storage.</span></div>
+  <div class="grid g-12">
+    <div class="card"><div class="card-head"><h3>Conversations</h3><small class="muted" id="count"></small></div><div class="threads" id="threads"></div></div>
+    <div class="card">
+      <div class="card-head"><h3 id="who">Pick a conversation</h3></div>
+      <div id="pinfo" class="muted small" style="margin:-6px 0 10px"></div>
+      <details class="more" id="brief-box" hidden style="margin:0 0 12px"><summary>📋 Clinical summary for this patient</summary><div class="brief" id="brief" style="margin-top:8px"></div></details>
+      <div class="chat">
+        <div class="chat-log" id="chat-log"><div class="sys">No conversation selected.</div></div>
+        <form class="chat-form" id="reply-form"><textarea id="reply" placeholder="Write your reply…" disabled></textarea><button class="btn primary" disabled id="send">Reply</button></form>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="{{ url_for('static', filename='common.js') }}"></script>
+<script>
+  let cur = null, shown = -1;
+  const when = (t) => new Date(t * 1000).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  $("doc-name").value = store.get("doctor_name", "");
+  $("doc-phone").value = store.get("doctor_phone", "");
+  $("doc-phone").oninput = (e) => store.set("doctor_phone", e.target.value);
+  // always-on doctor line shown to every patient ("Call a doctor now")
+  const showLine = (d) => { $("duty-now").textContent = `Patients now see: 📞 ${d.name} · ${d.phone}${d.is_default ? " (default)" : ""}`; };
+  fetch("/api/duty").then((r) => r.json()).then((d) => { showLine(d); if (!d.is_default) $("doc-phone").value = d.phone; });
+  $("duty-btn").onclick = async () => {
+    const phone = $("doc-phone").value.trim();
+    const body = { name: phone ? `${$("doc-name").value.trim() || "Clinic doctor"} (24/7)` : "", phone };
+    const r = await fetch("/api/duty", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    showLine(await r.json());
+  };
+  $("doc-name").oninput = (e) => store.set("doctor_name", e.target.value);
+
+  async function loadThreads() {
+    const rows = await (await fetch("/api/chat")).json();
+    const urg = rows.filter((r) => r.urgent).length;
+    $("count").innerHTML = `${rows.length} total · ${rows.filter((r) => r.unread).length} waiting` + (urg ? ` · <b style="color:#C62F44">${urg} URGENT</b>` : "");
+    $("threads").innerHTML = rows.map((r) => `<button class="thread ${r.id === cur ? "on" : ""}" data-id="${r.id}">
+      <b>${esc(r.patient.name || "Patient")} ${r.urgent ? '<span class="pill red">URGENT</span>' : r.callback ? '<span class="pill amber">CALL BACK</span>' : r.unread ? '<span class="dot" title="waiting for reply"></span>' : ""}</b>
+      <small>${esc(r.patient.result || "")}</small><small>${r.last.from === "patient" ? "" : "You: "}${esc(r.last.text)} · ${when(r.last.ts)}</small></button>`).join("")
+      || `<div class="empty">No messages yet. When a patient writes from the Doctor Review page, it appears here.</div>`;
+    $("threads").querySelectorAll(".thread").forEach((b) => (b.onclick = () => open(b.dataset.id, rows.find((r) => r.id === b.dataset.id))));
+  }
+  function draw(msgs) {
+    if (msgs.length === shown) return;
+    shown = msgs.length;
+    $("chat-log").innerHTML = msgs.map((m) => m.from === "doctor"
+      ? `<div class="bubble me">${esc(m.text)}<small>${esc(m.name)} · ${when(m.ts)}</small></div>`
+      : m.from === "assistant"
+      ? `<div class="bubble them ai"><b>🤖 AI helper (automatic answer the patient saw)</b>${esc(m.text)}<small>${when(m.ts)}</small></div>`
+      : `<div class="bubble them"${m.urgent ? ' style="background:#FBE7EA;border:1px solid #F3B8C0"' : ""}><b>Patient${m.urgent ? " · ⚠️ URGENT (danger signs detected)" : ""}${m.kind === "callback" ? " · 📞 CALL-BACK REQUEST" : ""}</b>${esc(m.text)}${m.kind === "callback" && m.phone ? `<br><a class="btn primary" style="margin-top:8px;padding:8px 14px" href="tel:${esc(m.phone.replace(/[^0-9+]/g, ""))}">📞 Call ${esc(m.phone)}</a>` : ""}<small>${when(m.ts)}</small></div>`).join("");
+    $("chat-log").scrollTop = $("chat-log").scrollHeight;
+  }
+  async function open(id, row) {
+    cur = id; shown = -1;
+    const p = row?.patient || {};
+    $("who").textContent = p.name || "Patient";
+    $("pinfo").textContent = [p.age && `${p.age} y`, { F: "female", M: "male" }[p.sex], p.result && `Risk check: ${p.result}`].filter(Boolean).join(" · ");
+    $("reply").disabled = $("send").disabled = false;
+    const t = await (await fetch(`/api/chat/${id}`)).json();
+    $("brief-box").hidden = !t.brief;
+    $("brief").innerHTML = (t.brief || "").split("\n").filter(Boolean).map((l) => `<p>${esc(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^#+ /, "")}</p>`).join("");
+    draw(t.messages);
+    loadThreads();
+  }
+  $("reply-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const text = $("reply").value.trim();
+    if (!cur || !text) return;
+    if (!$("doc-name").value.trim()) { alert("Please enter your name first. Patients see who replied."); $("doc-name").focus(); return; }
+    const r = await fetch(`/api/chat/${cur}/reply`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, doctor: $("doc-name").value }) });
+    if (r.ok) { $("reply").value = ""; draw((await r.json()).messages); loadThreads(); }
+  };
+  loadThreads();
+  setInterval(() => { loadThreads(); if (cur) fetch(`/api/chat/${cur}`).then((r) => r.json()).then((d) => draw(d.messages)); }, 5000);
+</script>
+</body>
+</html>

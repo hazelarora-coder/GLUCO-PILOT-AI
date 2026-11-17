@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# local-only files (not part of the project)
+backups/
+dashboard/data/chats.json
+dashboard/data/duty.json
+*.log
+*.tmp

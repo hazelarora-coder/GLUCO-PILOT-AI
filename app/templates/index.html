@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diabetes Risk Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Diabetes Risk Predictor</h1>
+    <p class="sub">Enter patient measurements. Use 0 for values that weren't measured (glucose, blood pressure, skin thickness, insulin, BMI); the model fills them in.</p>
+
+    <form method="post">
+      {% for name, (label, min, step) in fields.items() %}
+      <label>
+        <span>{{ label }}</span>
+        <input type="number" name="{{ name }}" min="{{ min }}" step="{{ step }}" required
+               value="{{ values.get(name, '') }}">
+      </label>
+      {% endfor %}
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if error %}
+    <div class="result error">{{ error }}</div>
+    {% elif result %}
+    <div class="result {{ 'pos' if result.prediction else 'neg' }}">
+      <strong>{{ 'Likely diabetic' if result.prediction else 'Unlikely diabetic' }}</strong>
+      <progress class="bar" max="100" value="{{ (result.probability * 100) | round(1) }}"></progress>
+      <span>Estimated probability: {{ '%.1f' % (result.probability * 100) }}% &middot; model: {{ result.model }}</span>
+    </div>
+    {% endif %}
+
+    <p class="note">This is an educational ML demo trained on the Pima Indians Diabetes dataset. It is not a medical diagnosis.</p>
+  </main>
+</body>
+</html>

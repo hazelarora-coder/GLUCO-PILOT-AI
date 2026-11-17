@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Glucose Forecast{% endblock %}
+{% block heading %}Glucose Forecast{% endblock %}
+{% block subheading %}Your glucose readings (CGM or manual) and the AI forecast of spikes 1–4 hours ahead, plus your HbA1c trend.{% endblock %}
+{% block content %}
+<div id="loading" class="loading"><div><div class="spinner"></div>Loading your blood sugar readings… (the first time can take about 30 seconds)</div></div>
+<div id="content" hidden>
+  <div class="demo-banner"><svg><use href="#i-info"/></svg>
+    <span>These are <b>example readings</b> from a person similar to you, because no blood sugar sensor is connected yet.</span>
+    <a href="/settings">Change example</a></div>
+
+  <div class="grid g3">
+    <div class="card"><small class="muted">Right now</small><div><span class="big-num" id="now">–</span> <span class="muted">mg/dL</span></div><span class="mood" id="now-word"></span></div>
+    <div class="card"><small class="muted">Average</small><div><span class="big-num" id="avg">–</span> <span class="muted">mg/dL</span></div><span class="mood" id="avg-word"></span></div>
+    <div class="card"><small class="muted">Time in healthy range
+        <i class="help" tabindex="0" data-tip="How much of the day your blood sugar stayed between 70 and 180 mg/dL. The goal is more than 70%.">?</i></small>
+      <div><span class="big-num" id="tir">–</span></div><span class="mood" id="tir-d"></span></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-head"><h3>✍️ Add my own reading</h3><small class="muted">from a finger-prick meter</small></div>
+      <form id="read-form" style="display:flex;gap:10px;flex-wrap:wrap">
+        <input class="input" name="value" type="number" min="20" max="600" required placeholder="mg/dL" style="width:110px">
+        <select class="input" name="when"><option value="before">Before a meal</option><option value="after">1–2 h after a meal</option>
+          <option value="fasting">Fasting (morning)</option><option value="bedtime">Bedtime</option></select>
+        <button class="btn primary" type="submit">Save</button>
+      </form>
+      <div id="my-readings" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>🔮 Next 3 months</h3><i class="help" tabindex="0" data-tip="HbA1c is your average blood sugar over 3 months. Below 5.7% is normal; below 7% is the usual goal with diabetes.">?</i></div>
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><small class="muted">HbA1c</small><span class="big-num" id="a1c-now">–</span><span class="muted">now →</span>
+        <span class="big-num" id="a1c-90">–</span><span class="muted">in 3 months</span><span class="pill" id="a1c-pill"></span></div>
+      <div class="setting" style="padding-bottom:0"><div><b>Risk of long-term problems</b><small>heart, kidney and eye problems linked to diabetes</small></div><span class="pill" id="comp-pill"></span></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="range-tabs"><button data-days="7" class="on">Last 7 days</button><button data-days="14">Last 14 days</button><button data-days="30">Last 30 days</button></div>
+
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h3>Your blood sugar over time</h3></div>
+    <div class="chart-wrap"><svg class="chart tall" id="gchart"></svg><div class="tip" hidden></div></div>
+    <div class="legend"><span><i style="background:#1F8A8A"></i>Your blood sugar</span><span><i style="background:#CDEBDC;height:10px"></i>Healthy range (70–180)</span>
+      <span><i style="background:#DE9530;height:8px;width:8px;border-radius:50%"></i>Too high (above 250)</span><span><i style="background:#D9505B;height:8px;width:8px;border-radius:50%"></i>Too low (below 70)</span></div>
+    <p class="muted small" style="margin:8px 0 0">Tip: move your mouse over the line to see the exact reading and time.</p>
+  </div>
+
+  <div class="grid g-32">
+    <div class="card">
+      <div class="card-head"><h3>Next 4 hours: what the AI expects</h3></div>
+      <div class="chart-wrap"><svg class="chart" id="fchart"></svg><div class="tip" hidden></div></div>
+      <div class="legend"><span><i style="background:#1F8A8A"></i>Last 12 hours</span><span><i style="background:#7766F0"></i>Most likely</span><span><i style="background:#DAD4FB;height:10px"></i>Could be anywhere in here</span></div>
+      <div class="fc-boxes" id="fc-boxes" style="margin-top:14px"></div>
+      <div class="notice" id="fc-insight" style="margin-top:14px"><svg><use href="#i-bulb"/></svg><span></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Where your readings fell</h3></div>
+      <div class="stack" id="stack"></div>
+      <ul class="range-list" id="ranges"></ul>
+      <div class="explain"><svg><use href="#i-info"/></svg><span id="swing"></span></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

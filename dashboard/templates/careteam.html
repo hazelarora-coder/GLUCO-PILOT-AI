@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Doctor Review{% endblock %}
+{% block heading %}Doctor Review{% endblock %}
+{% block subheading %}Talk to a doctor any time, day or night. Real doctors, not the AI.{% endblock %}
+{% block content %}
+<div id="loading" class="loading"><div><div class="spinner"></div>Loading… (the first time can take about 30 seconds)</div></div>
+<div id="content" hidden>
+  <div class="card no-print doctor-now" id="duty-box">
+    <div class="doc-avatar">👩‍⚕️</div>
+    <div style="flex:1;min-width:240px">
+      <span class="live-pill"><i></i>Doctors available 24/7</span>
+      <h2>Talk to a doctor now</h2>
+      <p id="duty-text">A doctor answers straight away, any time of day or night. No waiting, no appointment.</p>
+    </div>
+    <a class="btn primary big-call" id="duty-call" href="tel:104">📞 Call a doctor now</a>
+  </div>
+
+  <div class="notice red no-print" style="margin-bottom:18px"><svg><use href="#i-alert"/></svg>
+    <span><b>Emergency? Don't use chat. Call your local emergency number</b> if you feel confused, shaky or faint and something sweet doesn't help, or you are vomiting with very high blood sugar.</span>
+    <button class="sos-btn" type="button" onclick="openEmergency()" style="margin-left:auto;white-space:nowrap">🚨 Emergency help</button></div>
+
+  <div class="grid g-21">
+    <div class="card no-print">
+      <div class="card-head"><h3>💬 Message your care team</h3><small class="muted">for questions that aren't urgent</small></div>
+      <div class="chat">
+        <div class="chat-log" id="chat-log"></div>
+        <div class="quick" id="quick">
+          <button type="button">Is my result serious?</button><button type="button">What should I eat?</button>
+          <button type="button">Do I need medicine?</button><button type="button">How do I book a blood test?</button></div>
+        <form class="chat-form" id="chat-form">
+          <textarea id="chat-text" placeholder="Type your question for the doctor…" maxlength="2000"></textarea>
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card no-print">
+        <div class="card-head"><h3>🩺 Does a doctor need to look?</h3></div>
+        <div id="case" class="case" style="margin:0"></div>
+        <small class="muted" style="display:block;margin-top:8px">Based on your risk check and your blood sugar readings (example readings for now).</small>
+      </div>
+      <div class="card" id="share">
+        <div class="card-head"><h3>📄 Summary for your doctor</h3><button class="btn soft no-print" id="print" style="padding:8px 14px"><svg><use href="#i-printer"/></svg>Print</button></div>
+        <div id="share-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px"><div class="card-head"><h3>Your week in simple words</h3></div><p id="patient-summary" style="margin:0;line-height:1.7"></p></div>
+  <details class="card more no-print" style="border-style:solid">
+    <summary>Technical report for your doctor (medical terms)</summary>
+    <div class="brief" id="brief" style="margin-top:10px"></div>
+  </details>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

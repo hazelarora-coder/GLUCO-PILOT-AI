@@ -1,0 +1,43 @@
+/* =====================================================================
+   Landing page hero (left panel of welcome.html): floating CGM sensor.
+   Light version: keeps the page's pale teal panel. Only CSS animations are used
+   (transform / opacity), so it stays smooth.
+   ===================================================================== */
+
+/* ---------- size and layout ---------- */
+.welcome-art svg.hero-art { width: min(340px, 100%); height: auto; margin-top: 14px; overflow: visible; }
+.hero-art * { transform-box: fill-box; transform-origin: center; }   /* each part animates around its own centre */
+
+/* ---------- which part does what ---------- */
+.hg-float   { animation: hgFloat 6s ease-in-out infinite; }                    /* sensor floats up and down   */
+.hg-pulse   { animation: hgPulse 3.2s ease-out infinite; opacity: 0; }         /* rings spread out from it    */
+.hg-pulse.p2 { animation-delay: 1.6s; }
+.hg-arc     { animation: hgSpin 9s linear infinite; }                          /* green "in range" arc turns  */
+.hg-blink   { animation: hgBlink 1.6s ease-in-out infinite; }                  /* little status light         */
+.hg-breathe { animation: hgBreathe 5s ease-in-out infinite; }                  /* soft glow behind it         */
+.hg-orbit   { transform-box: view-box; transform-origin: 160px 124px; animation: hgSpin 18s linear infinite; }  /* particles circle the sensor */
+.hg-orbit.rev { animation-duration: 26s; animation-direction: reverse; }
+.hg-stream  { stroke-dasharray: 3 7; animation: hgFlow 1.4s linear infinite; opacity: .85; }                /* data flowing in */
+.hg-stream.d2 { animation-delay: -.5s; } .hg-stream.d3 { animation-delay: -.9s; }
+.hg-node    { animation: hgBob 4.5s ease-in-out infinite; }                    /* AI / activity / meal nodes bob */
+.hg-node.d2 { animation-delay: -1.5s; } .hg-node.d3 { animation-delay: -3s; }
+.hg-chip    { animation: hgBob 5.5s ease-in-out infinite; animation-delay: -2s; filter: drop-shadow(0 6px 12px rgba(11,60,73,.12)); }
+.hg-trace   { stroke-dasharray: 340; stroke-dashoffset: 340; animation: hgDraw 2.4s ease-out .3s forwards; }  /* wave draws itself in */
+
+/* ---------- the animations ---------- */
+@keyframes hgFloat   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes hgPulse   { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes hgSpin    { to { transform: rotate(360deg); } }
+@keyframes hgBlink   { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes hgBreathe { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes hgFlow    { to { stroke-dashoffset: -20; } }
+@keyframes hgBob     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes hgDraw    { to { stroke-dashoffset: 0; } }
+
+/* ---------- phones and reduced motion ---------- */
+@media (max-width: 900px) { .welcome-art svg.hero-art { width: min(280px, 100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-art * { animation: none !important; }
+  .hg-trace { stroke-dashoffset: 0; }
+  .hg-pulse { opacity: 0; }
+}

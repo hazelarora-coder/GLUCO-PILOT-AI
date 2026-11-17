@@ -1,0 +1,800 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLUCO-PILOT Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: study notebook. Sticky chapter rail on the left (wide screens), long readable column on the right. */
+:root{
+  --bg:#F5F8F8; --paper:#FFFFFF; --fg:#16303A; --muted:#5B7480; --line:#DCE6E9;
+  --accent:#0E7C86; --accent-soft:#E2F2F2; --warm:#C8642B; --warm-soft:#FBEEE6; --good:#2E8B5E; --good-soft:#E5F4EC; --bad:#C2414F; --bad-soft:#FBE9EB;
+  --code-bg:#EEF4F5;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1A1F; --paper:#14242B; --fg:#E2EEF0; --muted:#94AEB7; --line:#24383F;
+  --accent:#4FC3C9; --accent-soft:#163338; --warm:#F0995F; --warm-soft:#3A2618; --good:#5DCB93; --good-soft:#15332A; --bad:#F07C88; --bad-soft:#3A1D22;
+  --code-bg:#0F2026; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A1F; --paper:#14242B; --fg:#E2EEF0; --muted:#94AEB7; --line:#24383F;
+  --accent:#4FC3C9; --accent-soft:#163338; --warm:#F0995F; --warm-soft:#3A2618; --good:#5DCB93; --good-soft:#15332A; --bad:#F07C88; --bad-soft:#3A1D22;
+  --code-bg:#0F2026; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.62;margin:0}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 80px}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14.5px}
+nav.rail .label{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+nav.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.rail a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:6px 10px;border-radius:8px}
+nav.rail a span{font-family:var(--mono);color:var(--accent);font-size:12.5px;min-width:20px}
+nav.rail a:hover{background:var(--accent-soft)}
+nav.rail a:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{min-width:0}
+header.top{padding-bottom:22px;border-bottom:2px solid var(--fg);margin-bottom:12px}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance;letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--muted);max-width:62ch;margin:0}
+section.ch{padding-top:40px;scroll-margin-top:20px}
+.ch-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.ch-num{font-family:var(--mono);font-size:14px;color:var(--accent)}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(25px,3.2vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:21px;margin:28px 0 8px;text-wrap:balance}
+h4{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:20px 0 6px}
+p,li{max-width:70ch}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:4px 0}
+strong{font-weight:700}
+code,.mono{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.formula{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;margin:10px 0 16px;overflow-x:auto;white-space:pre;max-width:100%}
+.simple{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:12px 0 16px;max-width:72ch}
+.simple b{color:var(--accent)}
+.say{background:var(--warm-soft);border-radius:10px;padding:14px 18px;margin:12px 0 16px;max-width:72ch}
+.say b{color:var(--warm)}
+.trap{background:var(--bad-soft);border-radius:10px;padding:14px 18px;margin:12px 0 16px;max-width:72ch}
+.trap b{color:var(--bad)}
+.tbl{overflow-x:auto;margin:10px 0 18px;max-width:100%}
+table{border-collapse:collapse;font-size:15px;min-width:520px;width:100%}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:14px}
+.flow{display:grid;gap:8px;margin:14px 0 20px}
+.flow div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.flow i{font-style:normal;font-family:var(--mono);font-weight:600;color:var(--paper);background:var(--accent);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:13px}
+.model{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px 22px 14px;margin:18px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 16px}
+.facts div{border-top:2px solid var(--accent);padding-top:6px}
+.facts b{display:block;font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--muted)}
+details.q{border-bottom:1px solid var(--line);padding:10px 2px}
+details.q summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:10px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"+";font-family:var(--mono);color:var(--accent);min-width:14px}
+details.q[open] summary::before{content:"–"}
+details.q > div{padding:8px 0 4px 24px}
+.qgroup{margin-top:22px}
+.tag{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle;font-weight:400}
+dl.gloss{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:8px 18px;margin:10px 0}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:0;color:var(--fg)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.toolbar button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+pre.mermaid{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.rail{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+  nav.rail ol{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  dl.gloss{grid-template-columns:minmax(0,1fr)}
+  dl.gloss dd{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="label">Chapters</p>
+  <ol>
+    <li><a href="#overview"><span>01</span>The project in one page</a></li>
+    <li><a href="#architecture"><span>02</span>Architecture</a></li>
+    <li><a href="#data"><span>03</span>Datasets</a></li>
+    <li><a href="#prep"><span>04</span>Preprocessing &amp; EDA</a></li>
+    <li><a href="#lr"><span>05</span>Model 0: Logistic Regression</a></li>
+    <li><a href="#lstm"><span>06</span>Model A: LSTM forecast</a></li>
+    <li><a href="#xgb"><span>07</span>Models A2 &amp; C: XGBoost</a></li>
+    <li><a href="#bert"><span>08</span>Model B: BERT food reader</a></li>
+    <li><a href="#ppo"><span>09</span>Model D: PPO coach</a></li>
+    <li><a href="#summary"><span>10</span>Module E: Summaries</a></li>
+    <li><a href="#shap"><span>11</span>Explainability (SHAP)</a></li>
+    <li><a href="#metrics"><span>12</span>Metrics &amp; results</a></li>
+    <li><a href="#website"><span>13</span>The website</a></li>
+    <li><a href="#safety"><span>14</span>Safety &amp; ethics</a></li>
+    <li><a href="#limits"><span>15</span>Limitations &amp; future</a></li>
+    <li><a href="#viva"><span>16</span>Viva question bank</a></li>
+    <li><a href="#pitch"><span>17</span>Pitch scripts</a></li>
+    <li><a href="#glossary"><span>18</span>Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="kicker">Study guide · Milestone-2 evaluation &amp; viva</p>
+  <h1>GLUCO-PILOT AI, explained from the ground up</h1>
+  <p class="lede">Everything in your project, chapter by chapter: what each part does, how it works inside, why it was chosen, the real numbers, and how to answer when the panel asks. Read one chapter at a time. The coloured boxes tell you what to remember and what to say.</p>
+  <div class="toolbar">
+    <button type="button" id="open-all">Open all viva answers</button>
+    <button type="button" id="close-all">Close all viva answers</button>
+  </div>
+</header>
+
+<p style="margin-top:16px;font-size:15px;color:var(--muted)">Box key: <span class="mono">teal</span> = understand it simply · <span class="mono">orange</span> = say this in the viva · <span class="mono">red</span> = tricky follow-up question.</p>
+
+<!-- ============================================================ 01 -->
+<section class="ch" id="overview">
+  <div class="ch-head"><span class="ch-num">01</span><h2>The project in one page</h2></div>
+
+  <h3>The problem</h3>
+  <ul>
+    <li>Diabetes is a <strong>silent, slow disease</strong>. Many people learn they have it years late, after damage to eyes, kidneys, nerves or heart has started.</li>
+    <li>Even after diagnosis, a doctor checks HbA1c (the 3-month sugar average) only every 3–6 months. Between visits the patient is alone, deciding every day what to eat and how much to move.</li>
+    <li>Doctors are overloaded. If every alert goes to a doctor, they cannot cope.</li>
+    <li>Most medical AI is a "black box": it gives a number but not the reason, so doctors don't trust it.</li>
+  </ul>
+
+  <h3>The solution: GLUCO-PILOT AI</h3>
+  <p>A system that <strong>predicts</strong> diabetes risk, <strong>forecasts</strong> blood sugar, <strong>reads</strong> what the patient ate from plain sentences, <strong>coaches</strong> daily lifestyle, <strong>explains</strong> every prediction, and <strong>sends serious cases to a real doctor</strong>. The AI never decides medicines.</p>
+
+  <div class="simple"><b>In one line:</b> "GLUCO-PILOT predicts the spike, nudges the patient, and escalates only what a doctor must see."</div>
+
+  <h3>The five things it does</h3>
+  <div class="tbl"><table>
+    <tr><th>Job</th><th>Model</th><th>Where you see it on the website</th></tr>
+    <tr><td>Chance of diabetes (%)</td><td>Logistic Regression</td><td>Prediction page</td></tr>
+    <tr><td>Blood sugar in the next 1–4 hours</td><td>LSTM (Model A)</td><td>Glucose Forecast</td></tr>
+    <tr><td>HbA1c in 1, 2, 3 months + health risk level</td><td>XGBoost (Models A2 and C)</td><td>Glucose Forecast, Health Consultation</td></tr>
+    <tr><td>Meal sentence → carbs, fibre, glycaemic load</td><td>BERT (Model B)</td><td>Diet Log</td></tr>
+    <tr><td>Best next lifestyle action ("walk 25 min")</td><td>PPO reinforcement learning (Model D)</td><td>Home tip, Lifestyle Plan</td></tr>
+    <tr><td>Patient summary + doctor report</td><td>Module E (template / LLM + verifier)</td><td>Home "daily summary", Doctor Review</td></tr>
+  </table></div>
+
+  <h3>UN Sustainable Development Goal</h3>
+  <p><strong>SDG 3: Good Health and Well-being</strong>, target <strong>3.4</strong>: by 2030, reduce by one third early deaths from non-communicable diseases (diabetes is one) through prevention and treatment. Also supports <strong>3.8</strong> (access to quality health care) through remote doctor review and the 24/7 doctor line.</p>
+  <div class="say"><b>Say:</b> "India has one of the largest numbers of people with diabetes in the world, and many are undiagnosed. Our project targets SDG 3.4 by finding risk early and keeping patients on track between doctor visits."</div>
+</section>
+
+<!-- ============================================================ 02 -->
+<section class="ch" id="architecture">
+  <div class="ch-head"><span class="ch-num">02</span><h2>Architecture: how data flows</h2></div>
+  <p>Learn this flow by heart. Almost every viva question can be answered by pointing to one step.</p>
+  <div class="flow">
+    <div><i>1</i><span><strong>Patient data (input).</strong> Health numbers (age, BMI, glucose, BP, insulin), glucose readings from a sensor or meter every 15 minutes, meals typed in words, medical history.</span></div>
+    <div><i>2</i><span><strong>Ingestion.</strong> Everything is put on one 15-minute time grid. Meal text is turned into grams of carbs and placed at the time it was eaten.</span></div>
+    <div><i>3</i><span><strong>Validation &amp; preprocessing.</strong> Impossible values (0 BMI) become "missing", missing values are filled, numbers are scaled, new features are made (BMI class, time in range, TyG index).</span></div>
+    <div><i>4</i><span><strong>ML ensemble.</strong> Five models, each doing one job (table in Chapter 01). "Ensemble" here means a team of specialised models, not voting.</span></div>
+    <div><i>5</i><span><strong>Prediction mechanism.</strong> Outputs: risk %, glucose 1–4 h ahead with a low/high range, HbA1c at +30/60/90 days, insulin resistance, risk tier, plus SHAP reasons.</span></div>
+    <div><i>6</i><span><strong>Risk gate.</strong> Hard safety rules run first (e.g. glucose below 54 = emergency). Then: low risk → automatic lifestyle tips; medium/high risk → doctor review; emergency → ambulance screen.</span></div>
+    <div><i>7</i><span><strong>Summary providing.</strong> A short plain summary for the patient and a detailed clinical brief for the doctor. Every number in the text is checked against the data.</span></div>
+    <div><i>8</i><span><strong>Dashboard.</strong> The Flask website (patient) and the Doctor Portal (doctor).</span></div>
+  </div>
+
+  <pre class="mermaid">
+flowchart TD
+  A[Patient data] --> B[Ingestion: 15-min grid]
+  B --> C[Validation and preprocessing]
+  C --> D[ML ensemble: LR, LSTM, BERT, XGBoost, PPO]
+  D --> E[Prediction mechanism + SHAP]
+  E --> F{Risk gate}
+  F -->|low| G[Lifestyle micro-intervention]
+  F -->|medium or high| H[Doctor-in-the-loop review]
+  F -->|emergency| X[Ambulance 112 / 108 + first aid]
+  G --> I[Summary providing]
+  H --> I
+  I --> J[Patient website + Doctor portal]
+  </pre>
+
+  <div class="simple"><b>Why split low-risk and high-risk?</b> Lifestyle tips (walk, eat vegetables) are safe for software to give automatically. Anything about medicines or diagnosis is a medical decision, so a licensed doctor must make it. This split keeps the AI useful <em>and</em> safe, and it is how real medical-software rules (FDA "software as a medical device") think about risk.</div>
+</section>
+
+<!-- ============================================================ 03 -->
+<section class="ch" id="data">
+  <div class="ch-head"><span class="ch-num">03</span><h2>Datasets</h2></div>
+
+  <h3>Dataset 1: Pima Indians Diabetes dataset</h3>
+  <div class="facts">
+    <div><b>768</b><span>women, age 21+</span></div>
+    <div><b>8</b><span>input features</span></div>
+    <div><b>34.9%</b><span>have diabetes (268)</span></div>
+    <div><b>1</b><span>target: Outcome (0/1)</span></div>
+  </div>
+  <p>Collected by the US National Institute of Diabetes, from Pima Indian women in Arizona, a population with very high diabetes rates. It is the classic benchmark dataset for diabetes prediction.</p>
+  <div class="tbl"><table>
+    <tr><th>Feature</th><th>Meaning</th></tr>
+    <tr><td>Pregnancies</td><td>Number of times pregnant</td></tr>
+    <tr><td>Glucose</td><td>Blood sugar 2 hours after a glucose drink (OGTT), mg/dL</td></tr>
+    <tr><td>BloodPressure</td><td>Diastolic (lower) blood pressure, mmHg</td></tr>
+    <tr><td>SkinThickness</td><td>Triceps skin-fold thickness, mm (measures body fat). Removed from the website form because few people know it.</td></tr>
+    <tr><td>Insulin</td><td>2-hour serum insulin, µU/mL</td></tr>
+    <tr><td>BMI</td><td>Weight (kg) / height (m)²</td></tr>
+    <tr><td>DiabetesPedigreeFunction</td><td>A score for diabetes in the family (genetic risk). On the website, "family history" is converted into this score.</td></tr>
+    <tr><td>Age</td><td>Years</td></tr>
+    <tr><td><strong>Outcome</strong></td><td>1 = diabetes within 5 years, 0 = no</td></tr>
+  </table></div>
+  <p>Link used: <span class="mono">github.com/jbrownlee/Datasets/blob/master/pima-indians-diabetes.csv</span></p>
+
+  <h3>Dataset 2: synthetic multimodal cohort (made by the project)</h3>
+  <div class="facts">
+    <div><b>1,000</b><span>virtual patients</span></div>
+    <div><b>30 days</b><span>each</span></div>
+    <div><b>2,880,000</b><span>glucose readings (every 15 min)</span></div>
+    <div><b>112,629</b><span>meals typed in plain words</span></div>
+    <div><b>47</b><span>profile columns</span></div>
+  </div>
+  <p><strong>Why synthetic?</strong> Real glucose + food diary + medical history data is private (patient data needs ethics approval and data agreements). We built a <strong>physiology simulator</strong> that creates realistic patients, so the full pipeline could be built and tested safely.</p>
+  <h4>How the simulator works</h4>
+  <ul>
+    <li><strong>Meals</strong> raise glucose following a curve (a "gamma kernel": rises, peaks after ~45–90 min, falls), bigger for more carbs and high-GI food.</li>
+    <li><strong>Insulin</strong> lowers glucose with its own delayed curve. Insulin users sometimes take it late or miss it, like real people.</li>
+    <li><strong>Exercise</strong> lowers glucose (only steps above normal background walking count).</li>
+    <li><strong>Body effects:</strong> the dawn phenomenon (morning rise), counter-regulation (the body pushes back against lows), daily drift.</li>
+    <li><strong>Sensor realism:</strong> noise and missing readings (dropouts), like a real CGM.</li>
+    <li><strong>Four patient types:</strong> no diabetes, prediabetes, type 2, type 1, with different insulin sensitivity.</li>
+    <li><strong>HbA1c labels</strong> at +30/60/90 days are computed from average glucose using the ADAG study formula: <span class="mono">average glucose = 28.7 × HbA1c − 46.7</span>.</li>
+    <li><strong>Meal sentences</strong> are generated in many styles ("munched on 1.5 bowls of mac and cheese lol") with correct word labels for training the NLP model. Some sentence styles are kept only for testing.</li>
+  </ul>
+  <p>The schemas (table columns) copy real public datasets:</p>
+  <div class="tbl"><table>
+    <tr><th>Real dataset</th><th>What we copied</th></tr>
+    <tr><td>OhioT1DM, DiaTrend, HUPA-UCM</td><td>CGM every 5–15 min, insulin doses, steps</td></tr>
+    <tr><td>GlucoBench</td><td>How to set up the forecasting task (history window, horizon, split by patient)</td></tr>
+    <tr><td>MIMIC-IV</td><td>Medical history flags, lab tests, medicine classes</td></tr>
+    <tr><td>USDA FoodData Central</td><td>Carbs, fibre, protein, fat, calories and glycaemic index per food (~60 foods)</td></tr>
+  </table></div>
+  <p><strong>Split:</strong> 70% train / 15% validation / 15% test, <strong>by patient</strong>. A patient's data is never in both train and test, so the test really measures new patients.</p>
+  <div class="trap"><b>Follow-up:</b> "Then your results are not real-world accuracy?" <br>Answer: "Correct. Synthetic results prove the pipeline works end to end. Real accuracy must be measured on real patients in a clinical study, which is our next stage."</div>
+</section>
+
+<!-- ============================================================ 04 -->
+<section class="ch" id="prep">
+  <div class="ch-head"><span class="ch-num">04</span><h2>Preprocessing &amp; EDA</h2></div>
+  <p>This is your uploaded notebook <span class="mono">GLUCO-PILOT_Preprocessing_EDA.ipynb</span>.</p>
+
+  <h3>Step 1: hidden missing values</h3>
+  <p>In Pima, a value of <strong>0</strong> for Glucose, BloodPressure, SkinThickness, Insulin or BMI is physically impossible (a living person cannot have BMI 0). So 0 really means "not measured".</p>
+  <div class="tbl"><table>
+    <tr><th>Column</th><th class="num">Zeros</th><th class="num">% missing</th></tr>
+    <tr><td>Insulin</td><td class="num">374</td><td class="num">48.7%</td></tr>
+    <tr><td>SkinThickness</td><td class="num">227</td><td class="num">29.6%</td></tr>
+    <tr><td>BloodPressure</td><td class="num">35</td><td class="num">4.6%</td></tr>
+    <tr><td>BMI</td><td class="num">11</td><td class="num">1.4%</td></tr>
+    <tr><td>Glucose</td><td class="num">5</td><td class="num">0.7%</td></tr>
+  </table></div>
+
+  <h3>Step 2: imputation (filling missing values)</h3>
+  <p>0 → NaN → filled with the <strong>median</strong> of that column.</p>
+  <ul>
+    <li><strong>Why median, not mean?</strong> Insulin and skin thickness are skewed (a few very high values). The mean gets pulled up by them; the median does not.</li>
+    <li><strong>Why not drop the rows?</strong> We would lose almost half the data (insulin), and the dataset is already small.</li>
+    <li><strong>No data leakage:</strong> the median is learned <em>only from the training set</em> inside a scikit-learn <span class="mono">Pipeline</span>, then applied to the test set. If we used the test data to compute it, the model would "peek" at the test.</li>
+  </ul>
+
+  <h3>Step 3: outliers</h3>
+  <p>Checked with the <strong>IQR rule</strong>: a value is an outlier if it is below Q1 − 1.5×IQR or above Q3 + 1.5×IQR (IQR = Q3 − Q1). We <strong>kept</strong> them because they are real, possible clinical values (some people really have very high insulin). Removing them would hide exactly the high-risk people we want to find.</p>
+
+  <h3>Step 4: scaling</h3>
+  <p><strong>StandardScaler:</strong> each feature becomes (value − mean) / standard deviation, so all features have mean 0 and similar spread. Logistic regression needs this, because otherwise a feature with big numbers (insulin ~150) would dominate one with small numbers (pedigree ~0.5). Tree models (XGBoost) do not need scaling.</p>
+
+  <h3>Step 5: feature engineering</h3>
+  <ul>
+    <li><strong>BMI class:</strong> underweight &lt;18.5, healthy 18.5–24.9, overweight 25–29.9, obese ≥30.</li>
+    <li><strong>Glucose class (2-hour test):</strong> normal &lt;140, prediabetes 140–199, diabetes ≥200 (ADA cut-offs).</li>
+    <li><strong>Age groups.</strong></li>
+    <li>In the engine: CGM metrics (time in range, average, variability, GMI), the <strong>TyG index</strong> (insulin-resistance marker), daily trend.</li>
+  </ul>
+
+  <h3>Step 6: train/test split</h3>
+  <p>80/20, <strong>stratified</strong> (both parts keep ~35% diabetic), random_state 42 for reproducibility.</p>
+
+  <h3>What EDA found</h3>
+  <div class="tbl"><table>
+    <tr><th>Feature</th><th class="num">Correlation with diabetes</th></tr>
+    <tr><td>Glucose</td><td class="num">0.493</td></tr>
+    <tr><td>BMI</td><td class="num">0.312</td></tr>
+    <tr><td>Age</td><td class="num">0.238</td></tr>
+    <tr><td>Pregnancies</td><td class="num">0.222</td></tr>
+    <tr><td>SkinThickness</td><td class="num">0.215</td></tr>
+    <tr><td>Insulin</td><td class="num">0.204</td></tr>
+    <tr><td>DiabetesPedigreeFunction</td><td class="num">0.174</td></tr>
+    <tr><td>BloodPressure</td><td class="num">0.166</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Class imbalance:</strong> 65% no diabetes, 35% diabetes. So accuracy alone is misleading (a model that always says "no diabetes" gets 65% accuracy). We report <strong>ROC-AUC and F1</strong>.</li>
+    <li><strong>Glucose is the strongest single predictor</strong>, then BMI and age. This matches medical knowledge, which is a good sanity check.</li>
+    <li>Diabetes rate rises sharply with glucose class, obesity and age group (bar charts in the notebook).</li>
+  </ul>
+  <div class="say"><b>Say:</b> "Our EDA confirmed the medical risk factors: glucose, BMI and age. The biggest data problem was hidden missing values coded as zero, especially insulin at 49%, which we handled with median imputation inside a pipeline to avoid data leakage."</div>
+</section>
+
+<!-- ============================================================ 05 -->
+<section class="ch" id="lr">
+  <div class="ch-head"><span class="ch-num">05</span><h2>Model 0: Logistic Regression (diabetes risk)</h2></div>
+  <div class="model">
+  <h3>What it does</h3>
+  <p>Takes the 6 values from the Prediction page (pregnancies, glucose, BP, insulin, BMI, age; family history becomes the pedigree score; skin thickness is filled as missing) and outputs the <strong>probability of diabetes</strong> (e.g. 41%).</p>
+
+  <h3>How it works inside</h3>
+  <p>It computes a weighted sum of the inputs, then squashes it into 0–1 with the sigmoid function:</p>
+  <div class="formula">z = w0 + w1·Glucose + w2·BMI + w3·Age + ...      (weighted sum)
+P(diabetes) = 1 / (1 + e^(−z))                        (sigmoid → between 0 and 1)</div>
+  <p>Training finds the weights <span class="mono">w</span> that minimise <strong>log-loss</strong> (binary cross-entropy): it punishes confident wrong answers heavily.</p>
+  <div class="formula">Loss = −[ y·log(p) + (1−y)·log(1−p) ]   averaged over all patients</div>
+  <p>Pipeline: <span class="mono">SimpleImputer(median) → StandardScaler → LogisticRegression</span>.</p>
+
+  <h3>Why this model?</h3>
+  <ul>
+    <li>The dataset is <strong>small (768 rows) and tabular</strong>; complex models overfit, simple ones do as well.</li>
+    <li>It gives a real <strong>probability</strong>, which we show as the % ring.</li>
+    <li>It is <strong>explainable</strong>: each weight says how a feature pushes risk up or down. Doctors trust it.</li>
+    <li>Fast, light, standard medical baseline.</li>
+  </ul>
+
+  <h3>Result</h3>
+  <div class="facts"><div><b>0.81</b><span>ROC-AUC on held-out test data</span></div><div><b>0.69</b><span>accuracy</span></div></div>
+
+  <h3>How the final result is decided (risk levels)</h3>
+  <p>The website combines three checks, in this order:</p>
+  <ol>
+    <li><strong>Lab cut-offs (ADA)</strong> decide first, because real test numbers beat estimates: HbA1c ≥6.5% / fasting ≥126 / 2-hour glucose ≥200 → <em>diabetes range</em>; HbA1c 5.7–6.4 / fasting 100–125 / 2-hour 140–199 → <em>prediabetes</em>.</li>
+    <li>Otherwise <strong>AI probability ≥50% or ADA score ≥5</strong> → <em>high chance</em>.</li>
+    <li><strong>Probability ≥30% or ADA score ≥3</strong> → <em>medium chance</em>; else <em>low chance</em>.</li>
+  </ol>
+  <p>The <strong>ADA Diabetes Risk Test</strong> is a validated 7-question score (0–11 points: age, sex, gestational diabetes, family, high BP, inactivity, BMI). 5 or more = high risk.</p>
+
+  <h3>Key Factors (+23%, −8%)</h3>
+  <p>For each input we ask: "how would the probability change if this value were typical?" We replace it with a typical value (the median), re-predict, and show the difference. <em>Glucose +23%</em> means your glucose raised your risk by 23 percentage points compared with a typical value. This is a simple <strong>counterfactual attribution</strong>, the same idea as SHAP.</p>
+  <div class="trap"><b>Follow-up:</b> "Why is BMI 28.8 shown as lowering risk?" <br>Answer: "The comparison is with a typical person in the training data, whose median BMI is about 32 (this population has high BMI). So 28.8 is lower than typical in that data, even though medically it is overweight. That's a dataset effect; the Health Consultation still advises weight loss."</div>
+  <div class="trap"><b>Follow-up:</b> "Accuracy is only 69%?" <br>Answer: "Accuracy depends on one threshold and on class imbalance. ROC-AUC (0.81) measures ranking across all thresholds and is the standard for medical screening. Screening also prefers catching more true cases, then a doctor confirms with a blood test."</div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 -->
+<section class="ch" id="lstm">
+  <div class="ch-head"><span class="ch-num">06</span><h2>Model A: LSTM glucose forecaster</h2></div>
+  <div class="model">
+  <h3>What it does</h3>
+  <p>Every 15 minutes, it predicts blood sugar for the next <strong>16 steps = 4 hours</strong>, giving three values per step: <strong>low (10th percentile), likely (50th), high (90th)</strong>. So the user sees a range, and the low end gives early warning of a hypo.</p>
+
+  <h3>What is an LSTM?</h3>
+  <div class="simple"><b>Simply:</b> an LSTM (Long Short-Term Memory) is a neural network that reads a sequence step by step and keeps a "memory" of what mattered. Blood sugar depends on <em>what happened in what order</em> (meal at 1 pm, walk at 2 pm), which a normal regression can't see.</div>
+  <p>Inside, each step has a <strong>cell state</strong> (long memory) and three <strong>gates</strong>:</p>
+  <ul>
+    <li><strong>Forget gate</strong>: what old memory to throw away.</li>
+    <li><strong>Input gate</strong>: what new information to store.</li>
+    <li><strong>Output gate</strong>: what to output now.</li>
+  </ul>
+  <p>Gates solve the "vanishing gradient" problem of plain RNNs, so LSTMs remember hours back.</p>
+
+  <h3>Our architecture: encoder–decoder</h3>
+  <div class="flow">
+    <div><i>A</i><span><strong>Static encoder:</strong> patient profile (age, BMI, diabetes type, on insulin, usual steps; 8 numbers) → a small neural net → sets the LSTM's starting memory. So the model knows "this is a type 1 patient".</span></div>
+    <div><i>B</i><span><strong>Encoder LSTM:</strong> reads the last <strong>6 hours (24 steps)</strong> with 8 features per step: glucose, missing flag, glucose change, carbs, insulin, steps, time of day (sin, cos).</span></div>
+    <div><i>C</i><span><strong>Decoder LSTM:</strong> rolls forward 16 steps using "known-future" inputs: time of day, plus (if the user plans it) a meal, insulin or a walk. This is the "what if I walk after lunch?" feature.</span></div>
+    <div><i>D</i><span><strong>Output head:</strong> 3 numbers per step (low/likely/high change from the current reading).</span></div>
+  </div>
+  <p>Size: hidden 64, 2 layers, dropout 0.1. Trained 8 epochs with Adam. Exported to <strong>ONNX</strong> for fast serving.</p>
+  <p>Time of day is encoded with <span class="mono">sin(2π·t/96)</span> and <span class="mono">cos(2π·t/96)</span> so 23:45 and 00:00 are close (a plain number 95 vs 0 would look far apart).</p>
+
+  <h3>Quantile (pinball) loss</h3>
+  <p>Normal loss (MSE) predicts only an average. Quantile loss predicts a chosen percentile:</p>
+  <div class="formula">error = actual − predicted
+loss_q = max( q·error , (q−1)·error )      q = 0.1, 0.5, 0.9</div>
+  <p>For q = 0.9, under-predicting is punished 9× more than over-predicting, so the model learns a high line that the real value stays below 90% of the time. We check this: the real value fell inside the 10–90% band <strong>78–80%</strong> of the time (target 80%).</p>
+
+  <h3>Results (test patients)</h3>
+  <div class="tbl"><table>
+    <tr><th>Horizon</th><th class="num">MAE (mg/dL)</th><th class="num">RMSE</th><th class="num">"Same as now" baseline MAE</th><th class="num">Clarke zone A+B</th></tr>
+    <tr><td>1 hour</td><td class="num">9.9</td><td class="num">16.1</td><td class="num">16.9</td><td class="num">99.4%</td></tr>
+    <tr><td>2 hours</td><td class="num">17.0</td><td class="num">28.6</td><td class="num">27.8</td><td class="num">98.3%</td></tr>
+    <tr><td>3 hours</td><td class="num">21.9</td><td class="num">35.3</td><td class="num">35.0</td><td class="num">97.7%</td></tr>
+    <tr><td>4 hours</td><td class="num">25.1</td><td class="num">39.4</td><td class="num">39.1</td><td class="num">97.3%</td></tr>
+  </table></div>
+  <ul>
+    <li>When the meal is <strong>announced</strong> in advance: 8.6 mg/dL at 1 h and 16.7 at 4 h, because the model then knows what's coming.</li>
+    <li>Low-sugar (hypo) alert 1 hour ahead: catches <strong>66%</strong> of lows (80% when meals are announced), precision about 33%.</li>
+  </ul>
+  <div class="trap"><b>Follow-up:</b> "Why not ARIMA or a Transformer?" <br>Answer: "ARIMA handles one series and struggles with outside inputs like meals, insulin and exercise. A Transformer (TFT) is an option and our decoder uses the same 'known-future inputs' idea, but on our data size an LSTM is lighter, trains fast on a CPU and is well proven in glucose forecasting studies."</div>
+  <div class="trap"><b>Follow-up:</b> "Why does error grow with time?" <br>Answer: "The further ahead, the more unknown events (unplanned snacks, activity) can happen. Persistence error grows even faster, so the model's advantage stays."</div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 -->
+<section class="ch" id="xgb">
+  <div class="ch-head"><span class="ch-num">07</span><h2>Models A2 &amp; C: XGBoost (HbA1c trend and risk profile)</h2></div>
+  <div class="model">
+  <h3>What is XGBoost?</h3>
+  <div class="simple"><b>Simply:</b> many small decision trees built one after another. Each new tree fixes the mistakes of the trees before it. The final answer is the sum of all trees. This is called <b>gradient boosting</b>.</div>
+  <div class="formula">prediction = tree1(x) + tree2(x) + ... + treeN(x)
+each new tree is trained on the remaining errors (the gradient of the loss)</div>
+  <p>XGBoost adds regularisation (to avoid overfitting), handles missing values natively, and is very fast. It is the most common winner on tabular data.</p>
+
+  <h3>Model A2: HbA1c trajectory</h3>
+  <ul>
+    <li><strong>Inputs:</strong> 30 days of CGM summary metrics (average, time in range, time below/above range, variability, GMI, low/high-glucose risk indices, daily trend, last week vs first week), current HbA1c, labs, profile, and the horizon (30, 60 or 90 days).</li>
+    <li><strong>Output:</strong> HbA1c (%) at +30/+60/+90 days. One model serves all three because the horizon is an input.</li>
+    <li>600 trees, depth 4, learning rate 0.03.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Horizon</th><th class="num">Model MAE</th><th class="num">"No change" baseline MAE</th></tr>
+    <tr><td>+30 days</td><td class="num">0.22</td><td class="num">0.52</td></tr>
+    <tr><td>+60 days</td><td class="num">0.31</td><td class="num">0.82</td></tr>
+    <tr><td>+90 days</td><td class="num">0.35</td><td class="num">1.10</td></tr>
+  </table></div>
+  <p>(Units are HbA1c percentage points: 0.35 means e.g. predicting 7.2% when the truth is 7.55%.)</p>
+
+  <h3>Model C: metabolic profiler</h3>
+  <ul>
+    <li><strong>C1 regressor:</strong> insulin-resistance index (HOMA-IR, trained on log scale). Bands: normal &lt;2.0, early resistance 2.0–2.9, significant ≥2.9.</li>
+    <li><strong>C2 classifier:</strong> cardiometabolic risk: low / moderate / high.</li>
+    <li>Uses the <strong>TyG index</strong>, a validated insulin-resistance marker that needs no insulin blood test:</li>
+  </ul>
+  <div class="formula">TyG = ln( triglycerides (mg/dL) × fasting glucose (mg/dL) / 2 )</div>
+  <div class="tbl"><table>
+    <tr><th>Model C result</th><th class="num">Value</th></tr>
+    <tr><td>Insulin resistance: Spearman rank correlation</td><td class="num">0.92</td></tr>
+    <tr><td>Insulin resistance: R² (log scale)</td><td class="num">0.85</td></tr>
+    <tr><td>Risk tier: macro F1</td><td class="num">0.80</td></tr>
+    <tr><td>Risk tier: accuracy / ROC-AUC</td><td class="num">0.81 / 0.95</td></tr>
+    <tr><td>Logistic-regression baseline: macro F1</td><td class="num">0.82</td></tr>
+  </table></div>
+  <h3>Why XGBoost here?</h3>
+  <ul>
+    <li>Tabular data with non-linear relationships (e.g. risk jumps above a BMI threshold).</li>
+    <li>Handles missing labs without imputation.</li>
+    <li>Works with <strong>TreeSHAP</strong>, which gives exact, fast explanations per patient.</li>
+  </ul>
+  <div class="trap"><b>Follow-up:</b> "The simple baseline beat XGBoost for risk tier. Why keep XGBoost?" <br>Answer: "We report it honestly. On this small test set (150 patients) the difference is small. XGBoost also gives the insulin-resistance score and fits the same explanation pipeline. With real data we would choose by validation; if the simpler model keeps winning, we'd use it. That's good scientific practice."</div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 -->
+<section class="ch" id="bert">
+  <div class="ch-head"><span class="ch-num">08</span><h2>Model B: BERT food reader (NLP)</h2></div>
+  <div class="model">
+  <h3>What it does</h3>
+  <p>The user types "I had 2 slices of pepperoni pizza and a cola". The model finds the <strong>quantity</strong>, <strong>unit</strong> and <strong>food</strong>, then a nutrition table gives carbs, fibre, protein, fat, calories and glycaemic load.</p>
+
+  <h3>Step 1: token classification with BIO tags</h3>
+  <p>The sentence is split into tokens, and each token gets a label:</p>
+  <div class="tbl"><table>
+    <tr><th>Token</th><td>I</td><td>had</td><td>2</td><td>slices</td><td>of</td><td>pepperoni</td><td>pizza</td><td>and</td><td>a</td><td>cola</td></tr>
+    <tr><th>Tag</th><td>O</td><td>O</td><td>B-QTY</td><td>B-UNIT</td><td>O</td><td>B-FOOD</td><td>I-FOOD</td><td>O</td><td>B-QTY</td><td>B-FOOD</td></tr>
+  </table></div>
+  <p><strong>B</strong> = beginning of an entity, <strong>I</strong> = inside (continues it), <strong>O</strong> = outside (not an entity). 3 entity types × B/I + O = 7 labels. This is called Named Entity Recognition (NER).</p>
+
+  <h3>Step 2: what is BERT?</h3>
+  <div class="simple"><b>Simply:</b> BERT is a Transformer model that reads the whole sentence at once and understands each word <b>using the words around it</b>. "Two" in "two rotis" is a quantity; "a" in "a cola" is also a quantity.</div>
+  <ul>
+    <li><strong>Self-attention:</strong> each word looks at every other word and decides which ones matter for its meaning.</li>
+    <li><strong>WordPiece tokenizer:</strong> splits rare words into pieces ("rotis" → "roti", "##s"), so it handles unseen words.</li>
+    <li>Our model: a small BERT (2 layers, hidden size 128, 4 attention heads), <strong>trained from scratch</strong> on 40,000 synthetic meal sentences for 3 epochs, with its own tokenizer. Optional switch: fine-tune <strong>BioBERT</strong> (a BERT pre-trained on medical text) for real data.</li>
+  </ul>
+
+  <h3>Step 3: food → nutrients</h3>
+  <ul>
+    <li>Each food span is matched to the nutrient table (exact name, then fuzzy matching, so "pizzas" → pizza).</li>
+    <li>Quantity × unit size × nutrients per unit = totals.</li>
+    <li><strong>Glycaemic load (GL)</strong> = how much a meal raises blood sugar:</li>
+  </ul>
+  <div class="formula">GL = GI × available carbs (g) / 100
+GL ≤ 10 low · 11–19 medium · ≥ 20 high</div>
+  <p>GI (glycaemic index) is how fast a food raises sugar (white bread high, lentils low); GL also counts how much you ate.</p>
+
+  <h3>Results</h3>
+  <div class="facts">
+    <div><b>0.92</b><span>entity F1 on sentence styles never seen in training</span></div>
+    <div><b>0.86 / 0.99</b><span>precision / recall</span></div>
+    <div><b>1.2 g</b><span>average carbs error</span></div>
+    <div><b>97%</b><span>of meals within 5 g carbs</span></div>
+  </div>
+  <div class="trap"><b>Follow-up:</b> "Why not just keyword matching?" <br>Answer: "People write in endless ways: 'had a couple of rotis', '2 slices', 'half a plate'. Keywords can't tell a quantity from a food or handle new phrasing. BERT uses context, and we proved it on held-out sentence styles (F1 0.92)."</div>
+  <div class="trap"><b>Follow-up:</b> "Limitation?" <br>Answer: "The nutrient table has about 60 foods. Foods not in the table are listed as 'not recognised' rather than guessed. Real deployment needs the full USDA / Indian food composition tables."</div>
+  </div>
+</section>
+
+<!-- ============================================================ 09 -->
+<section class="ch" id="ppo">
+  <div class="ch-head"><span class="ch-num">09</span><h2>Model D: PPO lifestyle coach (reinforcement learning)</h2></div>
+  <div class="model">
+  <h3>What is reinforcement learning?</h3>
+  <div class="simple"><b>Simply:</b> an <b>agent</b> learns by trial and error in an <b>environment</b>. It sees a <b>state</b>, takes an <b>action</b>, and gets a <b>reward</b>. Over thousands of tries it learns which actions lead to the most reward over time. Like training with points in a game.</div>
+
+  <h3>Our setup</h3>
+  <div class="tbl"><table>
+    <tr><th>RL part</th><th>In GLUCO-PILOT</th></tr>
+    <tr><td>Environment</td><td>The patient simulator (Chapter 03) + the LSTM forecaster</td></tr>
+    <tr><td>State (22 numbers)</td><td>Current glucose and trend, 1–4 h forecast (incl. low end), last meal carbs and GL, time since meal, insulin on board, insulin resistance, risk tier, time of day, steps today, remaining step budget, on insulin or not</td></tr>
+    <tr><td>Actions (6)</td><td>Nothing · walk 1,000 steps in 30 min · walk 2,500 in 90 min · walk 4,000 in 2 h · 15-min bodyweight exercise · eat 15 g fast sugar and re-check</td></tr>
+    <tr><td>Reward (each 15 min)</td><td>+1 if glucose 70–180 · −3 if below 70 · another −3 if below 54 · −0.5 if above 250 · small penalty for each request (don't nag) · −0.3 if the safety shield had to override</td></tr>
+  </table></div>
+
+  <h3>What is PPO?</h3>
+  <p><strong>Proximal Policy Optimization</strong> is a popular, stable RL algorithm. It learns a <strong>policy</strong> (a neural net: state → probability of each action). Its key trick is <strong>clipping</strong>: each update is limited so the policy cannot change too much at once, which keeps training stable.</p>
+  <div class="formula">ratio = π_new(action | state) / π_old(action | state)
+objective = min( ratio × advantage , clip(ratio, 0.8, 1.2) × advantage )</div>
+  <p><strong>Advantage</strong> = how much better this action was than average in that state. Settings: 150,000 training steps, network 64-64, discount γ = 0.97 (rewards soon count more than rewards far away).</p>
+
+  <h3>The safety shield</h3>
+  <p>Hard medical rules (ADA/ACSM) <strong>always override</strong> the agent:</p>
+  <ul>
+    <li>Glucose below 70 → never exercise; eat 15 g sugar first.</li>
+    <li>On insulin and glucose below 90, or a low predicted → snack before exercise.</li>
+    <li>Type 1 and glucose above 250 → check ketones, no exercise.</li>
+    <li>Daily activity limit reached → no more walking prompts.</li>
+    <li>Glucose above 150 → never suggest eating sugar.</li>
+  </ul>
+
+  <h3>Results (simulated test patients, 150 episodes)</h3>
+  <div class="tbl"><table>
+    <tr><th>Strategy</th><th class="num">Time in range</th><th class="num">Time below 70</th><th class="num">Extra steps/day</th></tr>
+    <tr><td>No coaching</td><td class="num">68.7%</td><td class="num">0.38%</td><td class="num">0</td></tr>
+    <tr><td>Simple rule: walk after every meal</td><td class="num">71.7%</td><td class="num">0.40%</td><td class="num">3,333</td></tr>
+    <tr><td><strong>PPO + safety shield</strong></td><td class="num"><strong>73.0%</strong></td><td class="num"><strong>0.35%</strong></td><td class="num">2,923</td></tr>
+  </table></div>
+  <p>+4.25 percentage points time in range vs no coaching, and better than the simple rule <strong>with fewer extra steps</strong> and fewer lows. It learned <em>when</em> a walk helps most.</p>
+  <div class="trap"><b>Follow-up:</b> "Why RL instead of fixed rules?" <br>Answer: "The best action depends on the situation (forecast, last meal, insulin, steps so far) and its effect shows up hours later. RL optimises for long-term outcome. We compared against a rule-based baseline and PPO won, and the safety shield means the agent can never do something medically unsafe."</div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="ch" id="summary">
+  <div class="ch-head"><span class="ch-num">10</span><h2>Module E: Summary Providing (generative part)</h2></div>
+  <div class="model">
+  <p>Turns all model outputs into two texts: a <strong>simple daily summary</strong> for the patient and a <strong>clinical brief</strong> for the doctor.</p>
+  <div class="flow">
+    <div><i>1</i><span><strong>Fact sheet:</strong> code computes every number (average glucose, time in range, forecast, HbA1c trend, action) and gives each a fact ID (F1, F2…).</span></div>
+    <div><i>2</i><span><strong>Writer:</strong> a template, or an LLM (Claude) that receives only the anonymous fact sheet, never raw patient data.</span></div>
+    <div><i>3</i><span><strong>Verifier:</strong> checks that every number in the text exists in the fact sheet and that sentences cite fact IDs. If anything fails, the safe template text is used instead.</span></div>
+  </div>
+  <div class="say"><b>Say:</b> "LLMs can hallucinate numbers, which is dangerous in healthcare. So the LLM never calculates anything; it only words facts our code computed, and a verifier rejects any number that isn't in the facts."</div>
+  </div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="ch" id="shap">
+  <div class="ch-head"><span class="ch-num">11</span><h2>Explainability: SHAP</h2></div>
+  <div class="simple"><b>Simply:</b> SHAP splits a prediction into contributions from each input, like splitting a team's score fairly among the players. "Your forecast is 10 mg/dL lower <i>because</i> of recent carbs −9.7, current glucose +5.8, time of day −2.9."</div>
+  <p>It comes from game theory (<strong>Shapley values</strong>): a feature's contribution is its average effect over all possible orders of adding features. The contributions add up exactly to (prediction − average prediction).</p>
+  <div class="tbl"><table>
+    <tr><th>Model</th><th>SHAP method</th><th>Why that method</th></tr>
+    <tr><td>XGBoost (A2, C)</td><td>TreeSHAP</td><td>Exact and fast for tree models</td></tr>
+    <tr><td>LSTM (A)</td><td>GradientExplainer (expected gradients)</td><td>Uses the neural network's gradients</td></tr>
+    <tr><td>BERT (B)</td><td>Partition explainer + text masker</td><td>Shows which <em>words</em> produced the carbs</td></tr>
+    <tr><td>PPO (D)</td><td>KernelSHAP</td><td>Model-agnostic; explains the chosen action</td></tr>
+    <tr><td>Prediction page (LR)</td><td>Replace-with-typical counterfactual</td><td>Simple, readable "+23% / −8%" for patients</td></tr>
+  </table></div>
+  <p><strong>Why it matters:</strong> doctors need to audit AI decisions, and regulators require transparency. Explanations are saved for every prediction (audit trail).</p>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="ch" id="metrics">
+  <div class="ch-head"><span class="ch-num">12</span><h2>Metrics explained &amp; all results</h2></div>
+  <dl class="gloss">
+    <dt>MAE</dt><dd>Mean Absolute Error: average size of the error. "9.9 mg/dL" = on average 9.9 off. Easy to understand.</dd>
+    <dt>RMSE</dt><dd>Root Mean Squared Error: squares errors first, so big misses count more. RMSE ≥ MAE; a big gap means some large errors.</dd>
+    <dt>Accuracy</dt><dd>% correct. Misleading with imbalanced classes.</dd>
+    <dt>Precision</dt><dd>Of those we flagged, how many were right (TP / (TP+FP)).</dd>
+    <dt>Recall (sensitivity)</dt><dd>Of the real cases, how many we caught (TP / (TP+FN)). Most important in screening: missing a diabetic is worse.</dd>
+    <dt>F1</dt><dd>Harmonic mean of precision and recall: 2PR / (P+R). Macro F1 = average F1 over classes (treats rare classes fairly).</dd>
+    <dt>ROC-AUC</dt><dd>Probability the model ranks a random diabetic higher than a random non-diabetic. 0.5 = guessing, 1.0 = perfect. Threshold-free.</dd>
+    <dt>Time in Range (TIR)</dt><dd>% of time glucose is 70–180 mg/dL. International goal &gt;70%. Each +5% is clinically meaningful.</dd>
+    <dt>Clarke Error Grid</dt><dd>Classifies glucose predictions by clinical danger: zone A = accurate, B = harmless error, C–E = could lead to wrong treatment. A+B ≥ 99% is the standard to aim for.</dd>
+    <dt>PI-80 coverage</dt><dd>How often the real value falls inside our predicted 10–90% band (target 80%).</dd>
+    <dt>Baseline</dt><dd>A simple reference: "same as now" for forecasting, "no change" for HbA1c, "no coaching" for RL. Beating it proves the model adds value.</dd>
+  </dl>
+
+  <h3>Results summary (all on held-out test data)</h3>
+  <div class="tbl"><table>
+    <tr><th>Model</th><th>Main metric</th><th class="num">Result</th><th class="num">Baseline</th></tr>
+    <tr><td>Logistic Regression (Pima)</td><td>ROC-AUC</td><td class="num">0.81</td><td class="num">0.50 (guess)</td></tr>
+    <tr><td>LSTM, 1 h</td><td>MAE mg/dL</td><td class="num">9.9</td><td class="num">16.9</td></tr>
+    <tr><td>LSTM, 4 h</td><td>MAE mg/dL</td><td class="num">25.1</td><td class="num">39.1</td></tr>
+    <tr><td>XGBoost HbA1c, 90 d</td><td>MAE %-points</td><td class="num">0.35</td><td class="num">1.10</td></tr>
+    <tr><td>BERT food reader</td><td>Entity F1</td><td class="num">0.92</td><td class="num">n/a</td></tr>
+    <tr><td>XGBoost risk tier</td><td>Macro F1</td><td class="num">0.80</td><td class="num">0.82 (LR)</td></tr>
+    <tr><td>PPO coach</td><td>Time in range</td><td class="num">73.0%</td><td class="num">68.7%</td></tr>
+  </table></div>
+  <p>Neural models are exported to <strong>ONNX</strong> (a standard model format, fast to run anywhere); the ONNX output matches PyTorch within 0.000004. Tree models are saved as <span class="mono">.pkl</span>.</p>
+  <p><strong>Testing:</strong> 50 automatic tests pass (31 website, 15 ML engine, 4 prediction model).</p>
+</section>
+
+<!-- ============================================================ 13 -->
+<section class="ch" id="website">
+  <div class="ch-head"><span class="ch-num">13</span><h2>The website (what you demo)</h2></div>
+  <h3>Technology</h3>
+  <ul>
+    <li><strong>Backend:</strong> Python + <strong>Flask</strong> (<span class="mono">dashboard/server.py</span>). It loads the models and serves pages and APIs.</li>
+    <li><strong>Frontend:</strong> HTML, CSS, JavaScript. Charts are drawn as SVG by our own code; animations in CSS.</li>
+    <li><strong>Storage:</strong> the patient's data stays in their <strong>browser (localStorage)</strong>. Only chat messages they send go to the server.</li>
+    <li><strong>Start:</strong> <span class="mono">START_WEBSITE.bat</span> → <span class="mono">http://127.0.0.1:8050</span>.</li>
+  </ul>
+  <h3>Main APIs (how pages talk to the models)</h3>
+  <div class="tbl"><table>
+    <tr><th>API</th><th>What it does</th></tr>
+    <tr><td class="mono">POST /api/assess</td><td>Prediction: risk %, level, key factors, ADA score, lab category</td></tr>
+    <tr><td class="mono">GET /api/dashboard</td><td>Runs the ML engine: glucose data, LSTM forecast, HbA1c, risk, PPO action, summaries</td></tr>
+    <tr><td class="mono">POST /api/parse_meal</td><td>BERT food reader on a typed meal</td></tr>
+    <tr><td class="mono">GET /api/meal_plan</td><td>Meal ideas with carbs/GL for a risk level</td></tr>
+    <tr><td class="mono">/api/chat …</td><td>Patient ↔ doctor chat, urgent flag, clinical brief</td></tr>
+    <tr><td class="mono">/api/duty</td><td>The 24/7 doctor phone line (default 104)</td></tr>
+  </table></div>
+  <h3>Pages</h3>
+  <div class="tbl"><table>
+    <tr><th>Page</th><th>What it shows</th><th>Behind it</th></tr>
+    <tr><td>Welcome</td><td>Animated sensor graphic, Get Started, demo profiles</td><td>CSS/SVG animation</td></tr>
+    <tr><td>Home</td><td>Result, today's sugar, time in range, steps, calories, daily summary, tip</td><td>Engine + Module E + PPO</td></tr>
+    <tr><td>Prediction</td><td>6 inputs, % ring, key factors, what to do next, detailed analysis</td><td>Logistic Regression + ADA + lab cut-offs</td></tr>
+    <tr><td>Health Consultation</td><td>Stage bar (Normal → At risk → Prediabetes → Diabetes on target / above target / urgent) and 6 tabs that change with the stage</td><td>Built from the Prediction result</td></tr>
+    <tr><td>Lifestyle Plan</td><td>Top 3 priorities, meals with carbs/GL, step goal, weekly workout, check-ups</td><td>Meal plan + PPO + guidelines</td></tr>
+    <tr><td>Glucose Forecast</td><td>7/14/30-day chart, own meter readings, next 4 h forecast, HbA1c in 3 months</td><td>LSTM + XGBoost</td></tr>
+    <tr><td>Diet Log</td><td>Type a meal → carbs, fibre, calories, blood-sugar impact</td><td>BERT</td></tr>
+    <tr><td>Doctor Review</td><td>24/7 doctor call, emergency box, chat, "does a doctor need to look?", printable summary</td><td>Doctor-in-the-loop</td></tr>
+    <tr><td>Doctor Portal</td><td>Doctor sees conversations (urgent first), clinical brief, replies</td><td>Chat API</td></tr>
+    <tr><td>Every page</td><td>📞 Doctor 24/7 button and 🚨 Emergency screen (112/108 + first aid for low/high sugar)</td><td>Works even if the server is down</td></tr>
+  </table></div>
+  <h3>Smart safety features</h3>
+  <ul>
+    <li><strong>Danger-word detection:</strong> if the patient types "faint", "chest pain" or a sugar like "45" or "420", the emergency screen opens and the message reaches the doctor marked URGENT.</li>
+    <li><strong>Triage tiers:</strong> urgent (a low predicted within an hour, repeated lows) vs routine (time in range falling, HbA1c rising, high risk).</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 14 -->
+<section class="ch" id="safety">
+  <div class="ch-head"><span class="ch-num">14</span><h2>Safety, ethics &amp; regulation</h2></div>
+  <ul>
+    <li><strong>Not a medical device yet.</strong> It is a research prototype. Software that analyses patient signals to guide treatment is regulated as "Software as a Medical Device" (FDA in the US, CDSCO in India). We designed for an intended Class II pathway.</li>
+    <li><strong>Doctor-in-the-loop:</strong> the AI never prescribes or changes medicine; only lifestyle tips are automatic.</li>
+    <li><strong>Privacy:</strong> data stays in the browser; the LLM gets only an anonymous fact sheet; real deployment needs HIPAA / GDPR / India DPDP Act compliance, encryption and a doctor login.</li>
+    <li><strong>Explainability:</strong> SHAP on every prediction, so decisions can be audited.</li>
+    <li><strong>Bias:</strong> Pima has only women of one population; models must be checked on Indian and male patients before use.</li>
+    <li><strong>Honesty:</strong> we report synthetic results as synthetic and show where a simple model beat a complex one.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 15 -->
+<section class="ch" id="limits">
+  <div class="ch-head"><span class="ch-num">15</span><h2>Limitations &amp; future work</h2></div>
+  <h3>Limitations</h3>
+  <ul>
+    <li>Engine models trained on synthetic data; real-world accuracy unknown.</li>
+    <li>Pima: 768 women from one population, so it may not generalise.</li>
+    <li>Food table has about 60 foods.</li>
+    <li>No real CGM sensor connected yet (example readings are shown).</li>
+    <li>Doctor portal has no login or encrypted storage yet.</li>
+    <li>Website runs locally (127.0.0.1), not yet online.</li>
+  </ul>
+  <h3>Roadmap</h3>
+  <ol>
+    <li><strong>MVP</strong> (done): models + website + tests.</li>
+    <li><strong>Clinical trial:</strong> retrain and validate on real CGM and food-diary data with ethics approval.</li>
+    <li><strong>EHR integration:</strong> connect to hospital records (FHIR standard), real sensors (Dexcom, Libre), security certification.</li>
+    <li><strong>Global distribution:</strong> mobile app, Hindi and regional languages, Indian food database, low-internet mode.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ 16 -->
+<section class="ch" id="viva">
+  <div class="ch-head"><span class="ch-num">16</span><h2>Viva question bank</h2></div>
+  <p>Click a question to see the answer. Practise saying the answer aloud before opening it.</p>
+
+  <div class="qgroup"><h3>About the project <span class="tag">basics</span></h3>
+  <details class="q"><summary>Explain your project in one minute.</summary><div>GLUCO-PILOT AI is a diabetes prediction and management system. It predicts diabetes risk from simple health values, forecasts blood sugar for the next 4 hours, reads meals typed in plain words, gives a personalised lifestyle plan, and explains every prediction with SHAP. Serious cases go to a real doctor through chat or a 24/7 call; medicines are never decided by the AI. It uses five ML models, Logistic Regression, LSTM, BERT, XGBoost and PPO, and a Flask website.</div></details>
+  <details class="q"><summary>Why did you choose this topic?</summary><div>Diabetes is one of the biggest health problems in India, many people are undiagnosed, and patients get little daily guidance between doctor visits. AI can help with early risk detection and daily coaching, and it fits SDG 3.</div></details>
+  <details class="q"><summary>What makes your project different from existing apps?</summary><div>Most apps only log data or give one prediction. Ours combines several data types (numbers, time series, text), forecasts ahead, explains every prediction, adapts the whole consultation to the patient's stage, and keeps a doctor in the loop with urgent triage and emergency handling.</div></details>
+  <details class="q"><summary>Who are the users?</summary><div>Patients (people at risk, with prediabetes or diabetes) use the website; doctors use the Doctor Portal. Later: clinics and insurers (B2B) and patients directly (B2C freemium).</div></details>
+  <details class="q"><summary>Which SDG and why?</summary><div>SDG 3, Good Health and Well-being, target 3.4: reduce premature deaths from non-communicable diseases like diabetes through prevention and treatment. Also 3.8, access to health care, via remote doctor review.</div></details>
+  </div>
+
+  <div class="qgroup"><h3>Data &amp; preprocessing <span class="tag">methodology</span></h3>
+  <details class="q"><summary>Which datasets did you use and why?</summary><div>Pima Indians Diabetes (768 people, 8 features) for risk prediction, because it is the standard benchmark with labelled outcomes. A synthetic 1,000-patient dataset (CGM every 15 min for 30 days, 112,629 typed meals, profiles) for forecasting, NLP and RL, because real combined data is private. Its schema follows OhioT1DM, DiaTrend, HUPA-UCM, GlucoBench, MIMIC-IV and USDA FoodData Central.</div></details>
+  <details class="q"><summary>How did you handle missing values?</summary><div>Zeros in Glucose, BloodPressure, SkinThickness, Insulin and BMI are impossible, so we treated them as missing (insulin 48.7%, skin 29.6%). We filled them with the median, learned only from the training data inside a pipeline, to avoid leakage. Median because the data is skewed.</div></details>
+  <details class="q"><summary>What is data leakage and how did you avoid it?</summary><div>Leakage is when information from the test set influences training, giving falsely good results. We split first, then fit the imputer and scaler only on training data (sklearn Pipeline). In the engine, we split by patient, so the same person is never in train and test.</div></details>
+  <details class="q"><summary>Why didn't you remove outliers?</summary><div>The IQR check found outliers, but they are clinically possible values (e.g. high insulin). Removing them would remove exactly the high-risk patients we want to detect.</div></details>
+  <details class="q"><summary>Is your data balanced? What did you do about it?</summary><div>No: 65% no diabetes, 35% diabetes. We used a stratified split and evaluated with ROC-AUC and F1 instead of accuracy alone.</div></details>
+  <details class="q"><summary>What did your EDA show?</summary><div>Glucose has the strongest correlation with diabetes (0.49), then BMI (0.31) and age (0.24). Diabetes rate rises with glucose class, obesity and age. This matches medical knowledge.</div></details>
+  <details class="q"><summary>Why is synthetic data acceptable?</summary><div>It lets us build and test the full pipeline without privacy risk, and it follows real physiology and real dataset schemas. We clearly state results are synthetic; real validation is the next stage.</div></details>
+  </div>
+
+  <div class="qgroup"><h3>Model selection &amp; justification <span class="tag">most asked</span></h3>
+  <details class="q"><summary>Why Logistic Regression for the prediction?</summary><div>Small tabular dataset, outputs a probability, interpretable for doctors, low overfitting risk, fast. ROC-AUC 0.81.</div></details>
+  <details class="q"><summary>Why not a deep neural network for the Pima prediction?</summary><div>768 rows is too few; a deep network would overfit and be harder to explain. On small tabular data, simple models match or beat deep ones.</div></details>
+  <details class="q"><summary>Why LSTM for glucose?</summary><div>Glucose is a time series where order matters (meal then walk). LSTM memory handles this, and our encoder–decoder uses future known inputs (planned meals/walks). It beat the persistence baseline: 9.9 vs 16.9 mg/dL at 1 hour.</div></details>
+  <details class="q"><summary>Why quantile loss instead of MSE?</summary><div>We want a range, not just one number. Quantile loss gives 10th/50th/90th percentile forecasts; the low end warns of hypos. Coverage was 78–80% for an 80% band.</div></details>
+  <details class="q"><summary>Why BERT for food logs?</summary><div>Free text varies endlessly; BERT understands each word in context and labels quantity, unit and food (NER with BIO tags). F1 0.92 on sentence styles not seen in training.</div></details>
+  <details class="q"><summary>Why XGBoost for HbA1c and risk?</summary><div>Best for tabular data, captures non-linear effects, handles missing values, regularised, and supports exact TreeSHAP. HbA1c MAE 0.35 vs 1.10 baseline.</div></details>
+  <details class="q"><summary>Why reinforcement learning (PPO)?</summary><div>Choosing a lifestyle action is a sequential decision with delayed effects. PPO is a stable RL algorithm, and a safety shield of medical rules always overrides it. +4.25 percentage points time in range vs no coaching.</div></details>
+  <details class="q"><summary>Why not one big model for everything?</summary><div>Each task has a different data type and output (probability, time series, text labels, decisions). Specialised models are more accurate, easier to test, and easier to explain and replace.</div></details>
+  <details class="q"><summary>Which model was hardest and why?</summary><div>The LSTM forecaster: time-series windows, missing sensor data, future inputs and quantile outputs all had to line up, and longer horizons are naturally harder.</div></details>
+  <details class="q"><summary>Did any model disappoint?</summary><div>Yes. For the risk tier, a simple logistic regression (macro F1 0.82) slightly beat XGBoost (0.80). We report it honestly; simpler can be enough on small data.</div></details>
+  </div>
+
+  <div class="qgroup"><h3>Training &amp; evaluation <span class="tag">technical</span></h3>
+  <details class="q"><summary>What loss functions did you use?</summary><div>Log-loss for logistic regression; pinball (quantile) loss for the LSTM; squared error for XGBoost regressors and multi-class log-loss for the classifier; cross-entropy per token for BERT; the PPO clipped objective for RL.</div></details>
+  <details class="q"><summary>What optimiser and hyperparameters?</summary><div>LSTM: Adam, hidden 64, 2 layers, dropout 0.1, 8 epochs, 6 h history, 4 h horizon. XGBoost: 600 trees, depth 4, learning rate 0.03 with early stopping. BERT: 2 layers, hidden 128, 4 heads, 3 epochs. PPO: 150k steps, network 64-64, γ 0.97.</div></details>
+  <details class="q"><summary>How do you know the models aren't overfitting?</summary><div>Patient-level train/validation/test split, early stopping, dropout and regularisation, and all results are on held-out test patients. BERT is tested on sentence styles it never saw.</div></details>
+  <details class="q"><summary>Explain ROC-AUC.</summary><div>The chance the model gives a random diabetic a higher score than a random non-diabetic. 0.5 is guessing, 1 is perfect. It doesn't depend on one threshold, which is why it's preferred in medical screening.</div></details>
+  <details class="q"><summary>What is the Clarke Error Grid?</summary><div>A clinical grid that rates glucose predictions by how dangerous the error would be. Zone A accurate, B harmless; C–E could lead to wrong treatment. Our 1-hour forecast had 99.4% in A+B.</div></details>
+  <details class="q"><summary>What is ONNX and why use it?</summary><div>Open Neural Network Exchange: a standard model file format that runs fast in many environments (servers, phones) without PyTorch. We verified ONNX outputs match the original models.</div></details>
+  </div>
+
+  <div class="qgroup"><h3>Explainability, safety, ethics <span class="tag">healthcare</span></h3>
+  <details class="q"><summary>What is SHAP?</summary><div>A method from game theory (Shapley values) that splits a prediction into each feature's contribution; contributions add up to the difference from the average prediction. We use TreeSHAP, GradientExplainer, a text explainer and KernelSHAP depending on the model.</div></details>
+  <details class="q"><summary>Why is explainability important here?</summary><div>Doctors must understand and trust AI before acting, regulators require transparency, and patients understand advice better when they see the reason.</div></details>
+  <details class="q"><summary>Can your AI prescribe medicine?</summary><div>No. Only lifestyle coaching is automatic. Anything clinical goes to a licensed doctor through the doctor-in-the-loop path.</div></details>
+  <details class="q"><summary>What happens in an emergency?</summary><div>Rules run before any model. The Emergency button (on every page) shows ambulance numbers 112/108 and first-aid steps (15-15 rule for low sugar). Danger words in the chat open the emergency screen and mark the message URGENT.</div></details>
+  <details class="q"><summary>How do you protect privacy?</summary><div>Personal data stays in the browser; only chosen messages go to the doctor; the LLM sees only anonymous facts. Real deployment needs encryption, doctor login and compliance with data-protection laws (DPDP Act, HIPAA, GDPR).</div></details>
+  <details class="q"><summary>How do you stop the LLM from hallucinating?</summary><div>The LLM only words facts computed by code; a verifier checks every number against the fact sheet and falls back to a template if anything fails.</div></details>
+  <details class="q"><summary>Is it a medical device?</summary><div>Not yet; it's a prototype. A real product would follow the Software-as-a-Medical-Device pathway with clinical validation.</div></details>
+  </div>
+
+  <div class="qgroup"><h3>Implementation &amp; demo <span class="tag">practical</span></h3>
+  <details class="q"><summary>What technologies did you use?</summary><div>Python, PyTorch, Hugging Face Transformers, XGBoost, scikit-learn, Stable-Baselines3 + Gymnasium, SHAP, ONNX Runtime, Flask, HTML/CSS/JavaScript, ReportLab.</div></details>
+  <details class="q"><summary>How does the website connect to the models?</summary><div>Flask loads the trained models at startup. Pages call APIs (e.g. /api/assess for prediction, /api/parse_meal for the food reader, /api/dashboard for forecasts) and display the JSON results.</div></details>
+  <details class="q"><summary>How does the Health Consultation change by stage?</summary><div>It takes the Prediction result and maps it to a stage: Normal, At risk, Prediabetes, or Diabetes (on target, above target, urgent). Each of the six tabs shows advice written for that stage, plus stage-specific questions.</div></details>
+  <details class="q"><summary>How did you test your code?</summary><div>50 automated tests (pytest): page loads, prediction logic, meal plans, chat, urgent sorting, doctor line, data generation, model outputs and ONNX parity.</div></details>
+  <details class="q"><summary>What is left to do?</summary><div>Real patient data and clinical validation, sensor integration, doctor login and encryption, hosting online, and a mobile app with regional languages.</div></details>
+  </div>
+</section>
+
+<!-- ============================================================ 17 -->
+<section class="ch" id="pitch">
+  <div class="ch-head"><span class="ch-num">17</span><h2>Pitch scripts</h2></div>
+  <h3>30 seconds</h3>
+  <div class="say">"Our project is GLUCO-PILOT AI, a diabetes copilot. It predicts diabetes risk, forecasts blood sugar 4 hours ahead, reads meals typed in normal sentences, and gives a personalised lifestyle plan. Every prediction is explained with SHAP. Serious cases go to a real doctor, and the AI never decides medicines. It supports SDG 3."</div>
+  <h3>2 minutes (for the demo opening)</h3>
+  <div class="say">"Diabetes is often found late, and patients get little daily guidance between doctor visits. We built GLUCO-PILOT AI to fix that.<br><br>
+  The data flows in five steps: input, preprocessing, AI models, a risk decision, and output. We used the Pima dataset for risk prediction and a synthetic 1,000-patient dataset for glucose, meals and coaching, because real combined data is private.<br><br>
+  We have five models: Logistic Regression predicts the chance of diabetes with ROC-AUC 0.81; an LSTM forecasts glucose with about 10 mg/dL error at one hour; BERT reads meal sentences with F1 0.92; XGBoost predicts HbA1c three months ahead; and a PPO reinforcement-learning agent chooses lifestyle actions inside medical safety rules, improving time in range by over 4 points.<br><br>
+  Low-risk users get an automatic lifestyle plan; medium and high risk go to a doctor; emergencies show ambulance numbers. Let me show you the website."</div>
+</section>
+
+<!-- ============================================================ 18 -->
+<section class="ch" id="glossary">
+  <div class="ch-head"><span class="ch-num">18</span><h2>Glossary</h2></div>
+  <dl class="gloss">
+    <dt>HbA1c</dt><dd>Average blood sugar over ~3 months, in %. Normal &lt;5.7, prediabetes 5.7–6.4, diabetes ≥6.5. Goal with diabetes &lt;7.</dd>
+    <dt>Fasting glucose</dt><dd>Sugar after 8+ hours without food. Normal &lt;100, prediabetes 100–125, diabetes ≥126 mg/dL.</dd>
+    <dt>OGTT / 2-hour glucose</dt><dd>Sugar 2 hours after a sugar drink. Normal &lt;140, prediabetes 140–199, diabetes ≥200.</dd>
+    <dt>CGM</dt><dd>Continuous Glucose Monitor: a skin sensor that reads glucose every few minutes.</dd>
+    <dt>mg/dL</dt><dd>Unit of blood sugar. Divide by 18 for mmol/L.</dd>
+    <dt>Hypoglycaemia</dt><dd>Low sugar, below 70 (dangerous below 54).</dd>
+    <dt>Type 1 / Type 2</dt><dd>Type 1: body makes no insulin (needs insulin). Type 2: body doesn't use insulin well (most common, linked to weight and activity).</dd>
+    <dt>Insulin resistance</dt><dd>Cells respond poorly to insulin, so more is needed. Measured by HOMA-IR; TyG index is a proxy.</dd>
+    <dt>GI / GL</dt><dd>Glycaemic index: how fast a food raises sugar. Glycaemic load: GI × carbs / 100, the meal's real impact.</dd>
+    <dt>GMI</dt><dd>Glucose Management Indicator: HbA1c estimated from CGM average.</dd>
+    <dt>Feature</dt><dd>An input variable to a model (e.g. BMI).</dd>
+    <dt>Imputation</dt><dd>Filling in missing values.</dd>
+    <dt>Overfitting</dt><dd>Model memorises training data and fails on new data.</dd>
+    <dt>Epoch</dt><dd>One full pass through the training data.</dd>
+    <dt>Baseline</dt><dd>Simple reference method a model must beat.</dd>
+    <dt>Transformer / attention</dt><dd>Neural architecture where each token weighs every other token (used by BERT).</dd>
+    <dt>NER</dt><dd>Named Entity Recognition: labelling words as entities (quantity, unit, food).</dd>
+    <dt>Policy</dt><dd>In RL, the rule (network) mapping a state to an action.</dd>
+    <dt>Doctor-in-the-loop</dt><dd>A human clinician reviews and decides anything medical.</dd>
+    <dt>SaMD</dt><dd>Software as a Medical Device: health software regulated like a device.</dd>
+  </dl>
+</section>
+
+<footer>Prepared from the GLUCO-PILOT project files (engine metrics, notebook, website). All engine results are from synthetic test patients; Pima results from the public dataset. This is a study aid, not medical advice.</footer>
+</main>
+</div>
+
+<script>
+document.getElementById("open-all").addEventListener("click", () => document.querySelectorAll("details.q").forEach((d) => (d.open = true)));
+document.getElementById("close-all").addEventListener("click", () => document.querySelectorAll("details.q").forEach((d) => (d.open = false)));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script><script>try{mermaid.initialize({startOnLoad:true})}catch(e){}</script></html>

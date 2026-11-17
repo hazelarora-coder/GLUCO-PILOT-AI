@@ -1,0 +1,448 @@
+{
+  "engine": "DME diabetes multi-modal engine",
+  "version": "0.1.0",
+  "step_minutes": 15,
+  "steps_per_day": 96,
+  "intended_use": "research / decision-support prototype; not a cleared medical device",
+  "artifacts": [
+    {
+      "path": "explain_background.npz",
+      "bytes": 34875,
+      "sha256": "b85215b30ca3cf83528e2241e4ed18f694d0ced39e0ddfe1b26674b81c0b4629"
+    },
+    {
+      "path": "food_table.json",
+      "bytes": 16899,
+      "sha256": "58a2b507911778937d703d66a89f92a34a2c0e26825cf260f3c13c4c159b38a7"
+    },
+    {
+      "path": "model_a2_hba1c_xgb.json",
+      "bytes": 1027921,
+      "sha256": "9362a8502f155d89a3d8869027ce8bcc010dca996e558927ae48ad3c28c6faaf"
+    },
+    {
+      "path": "model_a2_hba1c_xgb.pkl",
+      "bytes": 916297,
+      "sha256": "a84b83d4cdf8d9361579d372efc8f155f5f3cfd0f76455c63c72953a2f5c248b"
+    },
+    {
+      "path": "model_a_forecaster.onnx",
+      "bytes": 511737,
+      "sha256": "c72e4e1a6344ea7d66256f042a091dc071f6b398a0ce52ba624e97bbe9fa12fa"
+    },
+    {
+      "path": "model_a_forecaster.pt",
+      "bytes": 511221,
+      "sha256": "d8404d272011f4af5776b15c2e12be69e9205cb145bd42f57dbd30e805493913"
+    },
+    {
+      "path": "model_a_meta.json",
+      "bytes": 722,
+      "sha256": "de9bffe0c6e8eae98cb211db78bbcfe6747951fe8c9a59edeff490b5d68cd5eb"
+    },
+    {
+      "path": "model_b_ner/config.json",
+      "bytes": 1005,
+      "sha256": "83bd319555e4bdc044eae399376621b7e4cd9abfbb5c93a2122ea35360816111"
+    },
+    {
+      "path": "model_b_ner/model.safetensors",
+      "bytes": 1368796,
+      "sha256": "17b868a0af6a45a77952e9512267084b61e48a95be55c199fb69d95c71bc3c5e"
+    },
+    {
+      "path": "model_b_ner/tokenizer.json",
+      "bytes": 12479,
+      "sha256": "286dfc673316cc7aa723a556e2b8043b8fbddd3ec3b847eae82846ce99d30763"
+    },
+    {
+      "path": "model_b_ner/tokenizer_config.json",
+      "bytes": 230,
+      "sha256": "900bb700297dc6d0fc13abc9a3b754eaaa2f7462868beafba0c0888f1e3a5413"
+    },
+    {
+      "path": "model_b_ner.onnx",
+      "bytes": 1414716,
+      "sha256": "81e0ce9b32f91b6a4f0d895c2ec41cb1c6b6244fa0b77c06ec8c6eeb3eb5b6d1"
+    },
+    {
+      "path": "model_c_ir_xgb.json",
+      "bytes": 357412,
+      "sha256": "15d96cedb0a91e143aced78002bfbe3757c8cab2aa4b78df0a1b3959047a8bf9"
+    },
+    {
+      "path": "model_c_profiler.pkl",
+      "bytes": 2144782,
+      "sha256": "2685e79e86d9142e8f2bccadedc4297b4b58dbfb639ed1bfddbc4474ec582129"
+    },
+    {
+      "path": "model_c_risk_xgb.json",
+      "bytes": 1776107,
+      "sha256": "4cb3e0644d6de1822ccbfb5b0ef5ce9313cdafbff9db651b08fe4ee36039ded5"
+    },
+    {
+      "path": "model_d_policy.onnx",
+      "bytes": 25429,
+      "sha256": "f1719cf82c08d12192794f22901d33631955c29f43e2e9d2c92cd3a6b6732bba"
+    },
+    {
+      "path": "model_d_ppo.zip",
+      "bytes": 173665,
+      "sha256": "7665f1cabec9f77a8c3ad001758bf4a646008ff7d17b7f0406e277ac26e3c973"
+    },
+    {
+      "path": "policy_obs_bank.npy",
+      "bytes": 440128,
+      "sha256": "8fb3369d9c4b6f9e7cd785e8fae6a0c7a38ac83a831346b2d6647e8457a23296"
+    }
+  ],
+  "parity_checks_max_abs_diff": {
+    "model_a_forecaster.onnx": 1.430511474609375e-06,
+    "model_b_ner.onnx": 3.337860107421875e-06,
+    "model_b_ner.onnx (dynamic shape)": 4.291534423828125e-06,
+    "model_d_policy.onnx": 3.5762786865234375e-07,
+    "model_a2_hba1c_xgb.pkl": 0.0,
+    "model_c_profiler.pkl": 0.0
+  },
+  "library_versions": {
+    "torch": "2.14.0+cpu",
+    "transformers": "5.17.0",
+    "xgboost": "3.4.1",
+    "scikit-learn": "1.9.1",
+    "stable-baselines3": "2.9.0",
+    "shap": "0.52.0",
+    "onnx": "1.23.0",
+    "onnxruntime": "1.30.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  },
+  "metrics": {
+    "run_size": {
+      "n_patients": 1000,
+      "days": 30,
+      "lstm_epochs": 8,
+      "lstm_stride": 8,
+      "ner_epochs": 3,
+      "ner_max_logs": 40000,
+      "ppo_timesteps": 150000,
+      "policy_eval_episodes": 150,
+      "shap_samples": 60
+    },
+    "model_b_food_nlp": {
+      "val_in_distribution": {
+        "QTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UNIT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "FOOD": {
+          "precision": 0.9998,
+          "recall": 0.9998,
+          "f1": 0.9998
+        },
+        "ALL": {
+          "precision": 0.9999,
+          "recall": 0.9999,
+          "f1": 0.9999
+        }
+      },
+      "test_heldout_phrasing": {
+        "QTY": {
+          "precision": 0.8872,
+          "recall": 0.9999,
+          "f1": 0.9402
+        },
+        "UNIT": {
+          "precision": 0.8356,
+          "recall": 0.9989,
+          "f1": 0.91
+        },
+        "FOOD": {
+          "precision": 0.8514,
+          "recall": 0.9716,
+          "f1": 0.9075
+        },
+        "ALL": {
+          "precision": 0.8602,
+          "recall": 0.9872,
+          "f1": 0.9193
+        }
+      },
+      "test_nutrients": {
+        "carbs_mae_g": 1.179,
+        "fiber_mae_g": 0.044,
+        "protein_mae_g": 0.14,
+        "fat_mae_g": 0.078,
+        "gl_mae": 0.65,
+        "carbs_within_5g_pct": 97.1,
+        "unresolved_food_rate_pct": 25.62
+      },
+      "n_train_logs": 40000,
+      "backbone": "bert-mini-from-scratch (2x128)"
+    },
+    "model_a1_forecaster": {
+      "n_test_windows": 102293,
+      "unannounced": {
+        "1h": {
+          "mae": 9.909,
+          "rmse": 16.107,
+          "mard_pct": 6.48,
+          "n": 100696,
+          "persistence_mae": 16.861,
+          "pi80_coverage_pct": 78.0,
+          "clarke": {
+            "A": 95.23,
+            "B": 4.15,
+            "C": 0.0,
+            "D": 0.62,
+            "E": 0.0
+          }
+        },
+        "2h": {
+          "mae": 17.022,
+          "rmse": 28.573,
+          "mard_pct": 10.46,
+          "n": 100616,
+          "persistence_mae": 27.778,
+          "pi80_coverage_pct": 79.99,
+          "clarke": {
+            "A": 86.35,
+            "B": 11.96,
+            "C": 0.02,
+            "D": 1.67,
+            "E": 0.01
+          }
+        },
+        "3h": {
+          "mae": 21.93,
+          "rmse": 35.307,
+          "mard_pct": 13.29,
+          "n": 100415,
+          "persistence_mae": 34.992,
+          "pi80_coverage_pct": 79.65,
+          "clarke": {
+            "A": 79.18,
+            "B": 18.55,
+            "C": 0.04,
+            "D": 2.21,
+            "E": 0.02
+          }
+        },
+        "4h": {
+          "mae": 25.095,
+          "rmse": 39.372,
+          "mard_pct": 15.11,
+          "n": 100176,
+          "persistence_mae": 39.133,
+          "pi80_coverage_pct": 79.76,
+          "clarke": {
+            "A": 74.29,
+            "B": 22.99,
+            "C": 0.05,
+            "D": 2.65,
+            "E": 0.02
+          }
+        },
+        "hypo_alert_1h": {
+          "events": 720,
+          "sensitivity_pct": 66.11,
+          "precision_pct": 33.15
+        }
+      },
+      "announced": {
+        "1h": {
+          "mae": 8.577,
+          "rmse": 13.367,
+          "mard_pct": 5.62,
+          "n": 100696,
+          "persistence_mae": 16.861,
+          "pi80_coverage_pct": 77.13,
+          "clarke": {
+            "A": 97.36,
+            "B": 2.29,
+            "C": 0.0,
+            "D": 0.34,
+            "E": 0.0
+          }
+        },
+        "2h": {
+          "mae": 12.439,
+          "rmse": 20.763,
+          "mard_pct": 7.69,
+          "n": 100616,
+          "persistence_mae": 27.778,
+          "pi80_coverage_pct": 78.12,
+          "clarke": {
+            "A": 93.63,
+            "B": 5.58,
+            "C": 0.0,
+            "D": 0.78,
+            "E": 0.0
+          }
+        },
+        "3h": {
+          "mae": 14.876,
+          "rmse": 24.79,
+          "mard_pct": 9.0,
+          "n": 100415,
+          "persistence_mae": 34.992,
+          "pi80_coverage_pct": 77.17,
+          "clarke": {
+            "A": 90.76,
+            "B": 8.22,
+            "C": 0.0,
+            "D": 1.01,
+            "E": 0.0
+          }
+        },
+        "4h": {
+          "mae": 16.662,
+          "rmse": 27.393,
+          "mard_pct": 10.02,
+          "n": 100176,
+          "persistence_mae": 39.133,
+          "pi80_coverage_pct": 75.81,
+          "clarke": {
+            "A": 88.1,
+            "B": 10.68,
+            "C": 0.01,
+            "D": 1.2,
+            "E": 0.01
+          }
+        },
+        "hypo_alert_1h": {
+          "events": 720,
+          "sensitivity_pct": 79.58,
+          "precision_pct": 36.43
+        }
+      }
+    },
+    "model_a2_hba1c": {
+      "+30d": {
+        "model": {
+          "mae": 0.221,
+          "rmse": 0.293,
+          "mard_pct": 3.12,
+          "n": 150
+        },
+        "baseline_last_a1c_mae": 0.521,
+        "baseline_gmi_mae": 0.589
+      },
+      "+60d": {
+        "model": {
+          "mae": 0.311,
+          "rmse": 0.412,
+          "mard_pct": 4.74,
+          "n": 150
+        },
+        "baseline_last_a1c_mae": 0.816,
+        "baseline_gmi_mae": 0.814
+      },
+      "+90d": {
+        "model": {
+          "mae": 0.353,
+          "rmse": 0.51,
+          "mard_pct": 6.52,
+          "n": 150
+        },
+        "baseline_last_a1c_mae": 1.101,
+        "baseline_gmi_mae": 1.043
+      }
+    },
+    "model_c_profiler": {
+      "insulin_resistance": {
+        "mae_homa_units": 0.661,
+        "r2_log": 0.846,
+        "spearman": 0.923,
+        "ir_ge_2.9_f1": 0.909
+      },
+      "risk_category": {
+        "macro_f1": 0.7994,
+        "weighted_f1": 0.8157,
+        "per_class_f1": {
+          "low": 0.8971,
+          "moderate": 0.72,
+          "high": 0.7812
+        },
+        "accuracy": 0.8133,
+        "auc_ovr_macro": 0.9451,
+        "confusion_matrix": [
+          [
+            61,
+            8,
+            0
+          ],
+          [
+            6,
+            36,
+            4
+          ],
+          [
+            0,
+            10,
+            25
+          ]
+        ],
+        "baseline_logreg_macro_f1": 0.8239
+      },
+      "n_test_patients": 150
+    },
+    "model_d_policy": {
+      "no_coaching": {
+        "tir": 68.74,
+        "tbr70": 0.38,
+        "tbr54": 0.05,
+        "tar180": 30.88,
+        "tar250": 10.23,
+        "mean": 164.89,
+        "prompts_per_day": 0.27,
+        "shield_overrides_per_day": 0.27,
+        "extra_steps_per_day": 0.0,
+        "patient_days_with_hypo_pct": 10.0
+      },
+      "rule_based_post_meal_walk": {
+        "tir": 71.69,
+        "tbr70": 0.4,
+        "tbr54": 0.05,
+        "tar180": 27.92,
+        "tar250": 9.35,
+        "mean": 160.32,
+        "prompts_per_day": 2.39,
+        "shield_overrides_per_day": 3.27,
+        "extra_steps_per_day": 3333.0,
+        "patient_days_with_hypo_pct": 10.67
+      },
+      "ppo_shielded": {
+        "tir": 72.99,
+        "tbr70": 0.35,
+        "tbr54": 0.05,
+        "tar180": 26.66,
+        "tar250": 8.33,
+        "mean": 158.29,
+        "prompts_per_day": 3.21,
+        "shield_overrides_per_day": 1.32,
+        "extra_steps_per_day": 2923.0,
+        "patient_days_with_hypo_pct": 10.0
+      },
+      "tir_improvement": {
+        "ppo_vs_none_pp": 4.25,
+        "ppo_vs_none_relative_pct": 6.18,
+        "rule_vs_none_pp": 2.95,
+        "ppo_vs_rule_pp": 1.3,
+        "episodes": 150
+      }
+    },
+    "explainability": {
+      "model_c": "150 test patients (all)",
+      "model_a2": "450 test predictions (all)",
+      "model_a1": "60 sampled test windows (GradientExplainer; served per request in predict.py)",
+      "model_b": "40 sampled test logs (Partition/Text masker)",
+      "model_d": "30 sampled test decisions (KernelSHAP)"
+    }
+  }
+}

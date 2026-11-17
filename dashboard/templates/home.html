@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block heading %}Hello{% endblock %}
+{% block subheading %}Your health at a glance. Follow the 3 steps below.{% endblock %}
+{% block content %}
+<div id="loading" class="loading"><div><div class="spinner"></div>Getting your summary ready… (the first time can take about 30 seconds)</div></div>
+<div id="content" hidden>
+  <div class="steps" id="steps"></div>
+
+  <div class="grid g-32">
+    <div class="card hello-card" id="health-card"></div>
+    <div class="card glu-card">
+      <div><small class="muted">Your blood sugar today (average)
+          <i class="help" tabindex="0" data-tip="Blood sugar (glucose) is the sugar in your blood. It is measured in mg/dL. For most people with diabetes, 70 to 180 is the healthy range.">?</i></small>
+        <div><b class="big" id="today-avg">–</b> <span class="muted">mg/dL</span></div>
+        <span class="pill green" id="today-pill">Healthy</span></div>
+      <svg class="spark" id="spark"></svg>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h3>📝 Your daily summary</h3><small class="muted">written by the AI, every number checked</small></div>
+    <p id="daily-summary" style="margin:0;line-height:1.7"></p>
+  </div>
+
+  <div class="demo-banner"><svg><use href="#i-info"/></svg>
+    <span>No blood sugar sensor is connected, so the blood sugar and step numbers are <b>example readings</b> from a person similar to you.</span>
+    <a href="/help#demo">What does this mean?</a></div>
+
+  <div class="grid g3">
+    <div class="card stat"><span class="ib violet"><svg><use href="#i-target"/></svg></span>
+      <div><small>Time in healthy range (last 7 days)
+          <i class="help" tabindex="0" data-tip="How much of the day your blood sugar stayed between 70 and 180 mg/dL. The goal is more than 70% of the day (about 17 hours).">?</i></small>
+        <b id="st-tir">–</b><span class="sub" id="st-tir-d"></span></div></div>
+    <div class="card stat"><span class="ib blue"><svg><use href="#i-walk"/></svg></span>
+      <div><small>Steps today</small><b id="st-steps">–</b><span class="sub" id="st-steps-d"></span></div></div>
+    <div class="card stat"><span class="ib amber"><svg><use href="#i-flame"/></svg></span>
+      <div><small>Calories eaten today
+          <i class="help" tabindex="0" data-tip="Energy from the food you logged in your Diet Log. About 2,000 a day is a common guide for adults.">?</i></small>
+        <b id="st-kcal">–</b><span class="sub" id="st-kcal-d"></span></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h3>Your average blood sugar each day <span class="muted" style="font-weight:500">(last 7 days)</span></h3>
+      <a class="link" href="/glucose">See more <svg><use href="#i-arrow"/></svg></a></div>
+    <svg class="chart" id="trend"></svg>
+    <div class="legend"><span><i style="background:#2E9E6A"></i>Your daily average</span><span><i style="background:#CDEBDC;height:10px"></i>Healthy range (70–180 mg/dL)</span></div>
+    <div class="notice" id="insight" style="margin-top:12px"><svg><use href="#i-leaf"/></svg><span></span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3><svg style="color:var(--amber)"><use href="#i-bulb"/></svg>Tip for right now</h3>
+      <a class="link" href="/recommendations">See my full plan <svg><use href="#i-arrow"/></svg></a></div>
+    <div class="big-action" id="rec-action">–</div>
+    <p class="muted" id="rec-why" style="margin:0"></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='pages.js') }}"></script>{% endblock %}

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLUCO-PILOT Technical Progress</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: evaluation brief. Chapter rail + reading column; status shown as chips; demo script as a numbered timeline. */
+:root{
+  --bg:#F5F8F8; --paper:#FFFFFF; --fg:#16303A; --muted:#5B7480; --line:#DCE6E9;
+  --accent:#0E7C86; --accent-soft:#E2F2F2; --warm:#C8642B; --warm-soft:#FBEEE6;
+  --done:#2E8B5E; --done-soft:#E5F4EC; --part:#B7791F; --part-soft:#FBF1DF; --plan:#6B6FB3; --plan-soft:#ECEDF8;
+  --code-bg:#0F2229; --code-fg:#DCEBEE;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1A1F; --paper:#14242B; --fg:#E2EEF0; --muted:#94AEB7; --line:#24383F; --accent:#4FC3C9; --accent-soft:#163338;
+  --warm:#F0995F; --warm-soft:#3A2618; --done:#5DCB93; --done-soft:#15332A; --part:#E6B45A; --part-soft:#3A2E14; --plan:#A5A9F0; --plan-soft:#23264A; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A1F; --paper:#14242B; --fg:#E2EEF0; --muted:#94AEB7; --line:#24383F; --accent:#4FC3C9; --accent-soft:#163338;
+  --warm:#F0995F; --warm-soft:#3A2618; --done:#5DCB93; --done-soft:#15332A; --part:#E6B45A; --part-soft:#3A2E14; --plan:#A5A9F0; --plan-soft:#23264A; color-scheme:dark}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.62}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 80px}
+nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14.5px}
+nav p{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:6px 10px;border-radius:8px}
+nav a span{font-family:var(--mono);color:var(--accent);font-size:12.5px;min-width:20px}
+nav a:hover{background:var(--accent-soft)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{min-width:0}
+header{border-bottom:2px solid var(--fg);padding-bottom:20px}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.lede{font-size:19px;color:var(--muted);max-width:64ch;margin:0}
+section{padding-top:40px;scroll-margin-top:16px}
+.h{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.h span{font-family:var(--mono);color:var(--accent);font-size:14px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(25px,3.2vw,32px);margin:0;line-height:1.15;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:21px;margin:28px 0 8px}
+p,li{max-width:72ch} p{margin:0 0 12px} ul,ol{margin:0 0 14px;padding-left:22px} li{margin:4px 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:14px;line-height:1.55;padding:14px 16px;border-radius:10px;overflow-x:auto;margin:10px 0 14px}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.chip{display:inline-block;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.done{background:var(--done-soft);color:var(--done)} .part{background:var(--part-soft);color:var(--part)} .plan{background:var(--plan-soft);color:var(--plan)}
+.say{background:var(--warm-soft);border-radius:10px;padding:14px 18px;margin:12px 0 16px;max-width:76ch}
+.say b{color:var(--warm)}
+.note{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:12px 0 16px;max-width:76ch}
+.note b{color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0 20px}
+.kpis div{border-top:3px solid var(--accent);background:var(--paper);padding:10px 12px;border-radius:0 0 10px 10px}
+.kpis b{display:block;font-family:var(--mono);font-size:22px;font-variant-numeric:tabular-nums}
+.kpis span{font-size:14px;color:var(--muted)}
+.demo{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px;counter-reset:d}
+.demo li{counter-increment:d;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:none}
+.demo li::before{content:counter(d);font-family:var(--mono);font-weight:600;color:var(--paper);background:var(--accent);border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.demo .t{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.demo b.do{display:block;margin:2px 0}
+.demo .line{display:block;color:var(--warm);font-style:italic;margin-top:4px}
+details{border-bottom:1px solid var(--line);padding:10px 2px}
+summary{cursor:pointer;font-weight:700}
+details > div{padding:8px 0 4px 18px}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:12px}nav ol{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Chapters"><p>Chapters</p><ol>
+  <li><a href="#glance"><span>01</span>Progress at a glance</a></li>
+  <li><a href="#stack"><span>02</span>Technology stack</a></li>
+  <li><a href="#pipeline"><span>03</span>The ML pipeline, stage by stage</a></li>
+  <li><a href="#components"><span>04</span>How each part was built</a></li>
+  <li><a href="#web"><span>05</span>Website implementation</a></li>
+  <li><a href="#evidence"><span>06</span>Evidence to show</a></li>
+  <li><a href="#demo"><span>07</span>Demonstration script</a></li>
+  <li><a href="#challenges"><span>08</span>Problems we solved</a></li>
+  <li><a href="#next"><span>09</span>What's left</a></li>
+  <li><a href="#qa"><span>10</span>Implementation questions</a></li>
+</ol></nav>
+
+<main>
+<header>
+  <p class="kicker">Evaluation point 3 · Project Implementation / Demonstration</p>
+  <h1>GLUCO-PILOT AI: technical progress made</h1>
+  <p class="lede">What has been built, how each part was implemented, the measured results, where the proof is on your laptop, and a timed demo script with what to say at every step.</p>
+</header>
+
+<!-- 01 -->
+<section id="glance">
+  <div class="h"><span>01</span><h2>Progress at a glance</h2></div>
+  <div class="kpis">
+    <div><b>6</b><span>AI components trained and working</span></div>
+    <div><b>1,000</b><span>synthetic patients generated</span></div>
+    <div><b>2.88 M</b><span>glucose readings processed</span></div>
+    <div><b>14</b><span>website pages + doctor portal</span></div>
+    <div><b>50</b><span>automatic tests, all passing</span></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Component</th><th>Status</th><th>What exists today</th></tr>
+    <tr><td>Problem study, architecture, regulatory plan</td><td><span class="chip done">done</span></td><td>Architecture diagram, blueprint document, 2-page pitch PDF</td></tr>
+    <tr><td>Dataset collection &amp; synthetic data generator</td><td><span class="chip done">done</span></td><td>Pima dataset + 1,000-patient simulator (glucose, meals, profiles)</td></tr>
+    <tr><td>Preprocessing &amp; EDA</td><td><span class="chip done">done</span></td><td>Notebook with 10 charts, 0 errors</td></tr>
+    <tr><td>Risk prediction (Logistic Regression)</td><td><span class="chip done">done</span></td><td>Trained, ROC-AUC 0.81, live on the Prediction page</td></tr>
+    <tr><td>Model A: LSTM glucose forecast</td><td><span class="chip done">done</span></td><td>Trained, ONNX exported, live on Glucose Forecast</td></tr>
+    <tr><td>Model A2: XGBoost HbA1c trend</td><td><span class="chip done">done</span></td><td>Trained, live ("next 3 months" card)</td></tr>
+    <tr><td>Model B: BERT food reader</td><td><span class="chip done">done</span></td><td>Trained, ONNX exported, live on Diet Log</td></tr>
+    <tr><td>Model C: XGBoost metabolic profiler</td><td><span class="chip done">done</span></td><td>Trained, live (risk tier, insulin resistance)</td></tr>
+    <tr><td>Model D: PPO lifestyle coach</td><td><span class="chip done">done</span></td><td>Trained in simulator with safety shield, live (tips)</td></tr>
+    <tr><td>Module E: summaries + verifier</td><td><span class="chip done">done</span></td><td>Template + optional LLM, number checker, live (daily summary, doctor brief)</td></tr>
+    <tr><td>SHAP explainability</td><td><span class="chip done">done</span></td><td>For every model; plots saved; Key Factors on website</td></tr>
+    <tr><td>API + website + doctor portal</td><td><span class="chip done">done</span></td><td>Flask app, 14 pages, chat, 24/7 call, emergency screen</td></tr>
+    <tr><td>Real patient data / clinical validation</td><td><span class="chip plan">next stage</span></td><td>Needs ethics approval and partner clinic</td></tr>
+    <tr><td>Real CGM sensor connection</td><td><span class="chip plan">next stage</span></td><td>Example readings used for now</td></tr>
+    <tr><td>Doctor login, encryption, online hosting</td><td><span class="chip part">prototype</span></td><td>Works locally; security hardening pending</td></tr>
+  </table></div>
+  <div class="say"><b>Say:</b> "We have a working end-to-end prototype. All six AI components are trained, evaluated against baselines, explained with SHAP, exported, and integrated into a working website with a doctor portal. What remains is validation on real patient data and production security."</div>
+</section>
+
+<!-- 02 -->
+<section id="stack">
+  <div class="h"><span>02</span><h2>Technology stack</h2></div>
+  <div class="tbl"><table>
+    <tr><th>Layer</th><th>Tools</th><th>Used for</th></tr>
+    <tr><td>Language</td><td>Python 3.13, JavaScript</td><td>All ML code and server; website behaviour</td></tr>
+    <tr><td>Data</td><td>pandas, NumPy, Parquet files</td><td>Tables, time series, fast storage of 2.88 M rows</td></tr>
+    <tr><td>Classical ML</td><td>scikit-learn</td><td>Logistic Regression, imputer, scaler, pipelines, metrics</td></tr>
+    <tr><td>Deep learning</td><td>PyTorch</td><td>LSTM forecaster</td></tr>
+    <tr><td>NLP</td><td>Hugging Face Transformers</td><td>BERT token classifier, WordPiece tokenizer</td></tr>
+    <tr><td>Boosting</td><td>XGBoost</td><td>HbA1c trend, insulin resistance, risk tier</td></tr>
+    <tr><td>Reinforcement learning</td><td>Stable-Baselines3, Gymnasium</td><td>PPO agent and the simulated environment</td></tr>
+    <tr><td>Explainability</td><td>SHAP</td><td>TreeSHAP, GradientExplainer, text and Kernel explainers</td></tr>
+    <tr><td>Deployment format</td><td>ONNX, ONNX Runtime, joblib (.pkl)</td><td>Fast model serving, saved tree models</td></tr>
+    <tr><td>Web</td><td>Flask, Jinja, HTML, CSS, JavaScript (SVG charts)</td><td>Server, APIs, pages, animations</td></tr>
+    <tr><td>LLM (optional)</td><td>Anthropic Claude API</td><td>Writing summaries from verified facts</td></tr>
+    <tr><td>Reports</td><td>matplotlib, seaborn, Jupyter, ReportLab</td><td>Charts, EDA notebook, pitch PDF, architecture image</td></tr>
+    <tr><td>Testing</td><td>pytest</td><td>50 automatic tests</td></tr>
+  </table></div>
+</section>
+
+<!-- 03 -->
+<section id="pipeline">
+  <div class="h"><span>03</span><h2>The ML pipeline, stage by stage</h2></div>
+  <p>One command builds everything from scratch: <code>engine\.venv\Scripts\python engine\run_pipeline.py</code>. It runs 8 stages in order (a quick 5-minute version exists with <code>--quick</code>).</p>
+  <div class="tbl"><table>
+    <tr><th>Stage</th><th>What happens</th><th>Main file</th><th>Output</th></tr>
+    <tr><td><code>data</code></td><td>Simulates 1,000 patients for 30 days: profiles, glucose every 15 min, meals with text, HbA1c labels; splits 70/15/15 by patient</td><td><code>dme/data_gen.py</code>, <code>simulator.py</code>, <code>foods.py</code></td><td><code>profiles</code>, <code>timeseries</code>, <code>meals</code> .parquet (31 MB)</td></tr>
+    <tr><td><code>b</code></td><td>Trains the BERT food reader on 40,000 meal sentences, then reads every meal to get carbs</td><td><code>dme/food_nlp.py</code></td><td><code>model_b_ner/</code>, annotated meals</td></tr>
+    <tr><td><code>a</code></td><td>Builds 6 h → 4 h windows, trains the LSTM (quantile loss); trains XGBoost for HbA1c</td><td><code>dme/forecaster.py</code>, <code>features.py</code></td><td><code>model_a_forecaster.pt</code>, <code>model_a2_hba1c_xgb.pkl</code></td></tr>
+    <tr><td><code>c</code></td><td>Builds patient tables (CGM metrics + labs + TyG), trains insulin-resistance and risk models + baseline</td><td><code>dme/profiler.py</code></td><td><code>model_c_profiler.pkl</code></td></tr>
+    <tr><td><code>d</code></td><td>Trains PPO in the simulator for 150,000 steps; compares with no coaching and a rule</td><td><code>dme/policy.py</code></td><td><code>model_d_ppo.zip</code></td></tr>
+    <tr><td><code>explain</code></td><td>Computes SHAP for all models; saves plots</td><td><code>dme/explain.py</code></td><td><code>reports/figures/shap_*.png</code></td></tr>
+    <tr><td><code>export</code></td><td>Converts LSTM, BERT and PPO to ONNX and checks outputs match</td><td><code>dme/export.py</code></td><td><code>*.onnx</code>, <code>manifest.json</code> (11 MB of artifacts)</td></tr>
+    <tr><td><code>smoke</code></td><td>Runs a full prediction on a test patient end to end</td><td><code>predict.py</code></td><td>Confirms everything loads and runs</td></tr>
+  </table></div>
+  <p>All results are written to <code>engine/reports/metrics.json</code> and <code>engine/reports/evaluation_summary.md</code>.</p>
+</section>
+
+<!-- 04 -->
+<section id="components">
+  <div class="h"><span>04</span><h2>How each part was built</h2></div>
+
+  <h3>Synthetic data generator</h3>
+  <ul>
+    <li>A physiology model: meals raise glucose along a delayed curve (gamma kernel), insulin lowers it, extra steps lower it, plus the dawn effect, counter-regulation against lows, random drift and CGM sensor noise with dropouts.</li>
+    <li>Four patient types (none, prediabetes, type 2, type 1) with different insulin sensitivity; realistic behaviour (late or missed insulin, unlogged meals).</li>
+    <li>Meal sentences generated in many styles with exact word labels; some styles kept only for testing.</li>
+    <li>HbA1c labels from average glucose (ADAG formula); risk categories from a clinical risk score.</li>
+    <li>Calibrated so type 1 patients look realistic (we recalibrated after the first version was too healthy).</li>
+  </ul>
+
+  <h3>Risk prediction (Logistic Regression)</h3>
+  <ul>
+    <li>scikit-learn pipeline: zeros → missing → median imputer → standard scaler → logistic regression; trained on an 80/20 stratified split; saved as <code>models/model.joblib</code>.</li>
+    <li>On the website it is combined with the ADA 7-question risk score and ADA lab cut-offs; Key Factors are computed by replacing each input with a typical value.</li>
+    <li>Result: ROC-AUC 0.81 on held-out data.</li>
+  </ul>
+
+  <h3>Model A: LSTM forecaster</h3>
+  <ul>
+    <li>Inputs: 24 past steps × 8 features, 16 future steps × 6 known features, 8 profile values.</li>
+    <li>Encoder–decoder LSTM (hidden 64, 2 layers); profile sets the initial memory; outputs 3 quantiles per step; pinball loss; Adam; 8 epochs.</li>
+    <li>Two modes: "unannounced" (no meal info) and "announced" (planned meal/walk), which powers the what-if "walk after lunch" feature.</li>
+    <li>Result: MAE 9.9 mg/dL at 1 h vs 16.9 baseline; 25.1 at 4 h vs 39.1; Clarke A+B 99.4%.</li>
+  </ul>
+
+  <h3>Model A2 &amp; C: XGBoost</h3>
+  <ul>
+    <li>15 CGM metrics per patient (time in range, GMI, variability, risk indices, trends) + labs + profile + TyG index.</li>
+    <li>A2: HbA1c at +30/60/90 days (horizon as an input), 600 trees. MAE 0.35 at 90 days vs 1.10 baseline.</li>
+    <li>C: insulin-resistance regressor (Spearman 0.92) and low/moderate/high risk classifier (macro F1 0.80, logistic baseline 0.82, reported honestly).</li>
+  </ul>
+
+  <h3>Model B: BERT food reader</h3>
+  <ul>
+    <li>Own WordPiece tokenizer; small BERT (2 layers, 128 hidden, 4 heads) trained from scratch for token classification with 7 BIO labels.</li>
+    <li>Predicted spans → food table lookup (exact then fuzzy) → nutrients × quantity → glycaemic load.</li>
+    <li>Result: entity F1 0.92 on unseen sentence styles; carbs error 1.2 g; 97% of meals within 5 g.</li>
+  </ul>
+
+  <h3>Model D: PPO coach</h3>
+  <ul>
+    <li>Gymnasium environment wraps the simulator + LSTM forecast; 22-number state, 6 actions, reward for time in range, big penalty for lows.</li>
+    <li>Deterministic safety shield (ADA/ACSM rules) overrides unsafe actions; overrides are also penalised so the agent learns to avoid them.</li>
+    <li>Result: time in range 73.0% vs 68.7% (no coaching) and 71.7% (walk-after-every-meal rule), with fewer lows.</li>
+  </ul>
+
+  <h3>Module E: summaries</h3>
+  <ul>
+    <li>Deterministic fact sheet with IDs → template or LLM writer → verifier that checks every number and citation → fallback to template on failure.</li>
+  </ul>
+
+  <h3>Explainability and export</h3>
+  <ul>
+    <li>SHAP for every model (TreeSHAP, GradientExplainer, text Partition explainer, KernelSHAP); plots saved; returned with every API prediction.</li>
+    <li>ONNX export with parity check (largest difference about 0.000004), so models run fast without PyTorch.</li>
+  </ul>
+
+  <h3>Inference API: <code>predict.py</code></h3>
+<pre>DiabetesEngine().handle(request)   # one call runs everything
+request  = patient profile + CGM readings + meals (text) + optional planned meal
+response = forecast (1–4 h, low/likely/high) + HbA1c trend + meal nutrients + risk profile
+           + recommended action (+ safety reason) + SHAP explanations + patient & doctor summaries</pre>
+  <p>Can also run as its own REST service: <code>python predict.py --serve</code> → <code>POST /predict</code>.</p>
+</section>
+
+<!-- 05 -->
+<section id="web">
+  <div class="h"><span>05</span><h2>Website implementation</h2></div>
+  <div class="tbl"><table>
+    <tr><th>Part</th><th>How it's implemented</th></tr>
+    <tr><td>Server</td><td>Flask (<code>dashboard/server.py</code>): page routes, JSON APIs, loads the engine once, caches results, warms up in the background, never-stale headers</td></tr>
+    <tr><td>Prediction logic</td><td><code>assess.py</code>: model + ADA score + lab cut-offs → level, title, message, Key Factors</td></tr>
+    <tr><td>Meal plans</td><td><code>recs.py</code>: meals built from the food table; smaller starch portions for higher risk</td></tr>
+    <tr><td>Pages</td><td>Jinja templates sharing one frame (<code>base.html</code>): Welcome, Home, Prediction, Health Consultation, Lifestyle Plan, Glucose Forecast, Diet Log, Profile, History, Doctor Review, Help, Settings, Doctor Portal</td></tr>
+    <tr><td>Behaviour</td><td><code>common.js</code> (storage, charts, gauge, emergency, danger words) and <code>pages.js</code> (one function per page)</td></tr>
+    <tr><td>Health Consultation</td><td>Built from the Prediction result; maps it to 6 stages; every tab (Overview, Food, Exercise, Monitoring, Stay safe, Questions) shows stage-specific advice</td></tr>
+    <tr><td>Doctor-in-the-loop</td><td>Chat stored on the server; doctor portal lists urgent first; patient report and clinical brief attached; 24/7 doctor line (104 default, clinic can set its own)</td></tr>
+    <tr><td>Safety</td><td>Emergency screen on every page (112/108, first aid); danger-word detection marks messages URGENT; AI never suggests medicine</td></tr>
+    <tr><td>Privacy</td><td>Personal data in browser localStorage; only chosen messages go to the server; all shown text escaped (XSS protection)</td></tr>
+    <tr><td>Look</td><td>Custom CSS design system, animated welcome graphic (SVG + CSS), animations, phone layout with ☰ menu</td></tr>
+    <tr><td>Running</td><td>Desktop icon + Windows auto-start launch the server invisibly; <code>http://127.0.0.1:8050</code></td></tr>
+  </table></div>
+</section>
+
+<!-- 06 -->
+<section id="evidence">
+  <div class="h"><span>06</span><h2>Evidence to show (files on your laptop)</h2></div>
+  <div class="tbl"><table>
+    <tr><th>Show this</th><th>Where</th><th>Proves</th></tr>
+    <tr><td>Architecture diagram</td><td><code>milestone2\GLUCO-PILOT_Architecture.png</code></td><td>System design</td></tr>
+    <tr><td>EDA notebook</td><td><code>milestone2\GLUCO-PILOT_Preprocessing_EDA.ipynb</code></td><td>Preprocessing and EDA done</td></tr>
+    <tr><td>All metrics</td><td><code>engine\reports\metrics.json</code>, <code>evaluation_summary.md</code></td><td>Models measured against baselines</td></tr>
+    <tr><td>Result charts</td><td><code>engine\reports\figures\</code>: <code>forecast_example.png</code>, <code>forecast_scatter_1h.png</code>, <code>policy_tir.png</code>, <code>shap_*.png</code></td><td>Forecast quality, RL improvement, explanations</td></tr>
+    <tr><td>Trained model files</td><td><code>engine\artifacts\</code>: <code>.onnx</code>, <code>.pkl</code>, <code>.pt</code>, <code>model_b_ner\</code>, <code>manifest.json</code></td><td>Models are trained and exported</td></tr>
+    <tr><td>Model code</td><td><code>engine\dme\</code> (13 modules), <code>run_pipeline.py</code>, <code>predict.py</code></td><td>Full implementation</td></tr>
+    <tr><td>Tests</td><td>run <code>engine\.venv\Scripts\python -m pytest dashboard\tests -q</code></td><td>"31 passed" on screen</td></tr>
+    <tr><td>Pitch PDF</td><td><code>pitch\Diabetes_AI_Copilot_Pitch.pdf</code></td><td>Project summary for judges</td></tr>
+    <tr><td>Live website</td><td><code>http://127.0.0.1:8050</code> + <code>/doctor</code></td><td>Everything working together</td></tr>
+  </table></div>
+</section>
+
+<!-- 07 -->
+<section id="demo">
+  <div class="h"><span>07</span><h2>Demonstration script (about 8 minutes)</h2></div>
+  <div class="note"><b>Before you start (10 minutes early):</b> double-click the desktop icon <b>GLUCO-PILOT AI</b> and wait 1 minute. Use one browser and press Ctrl + F5. Open 3 tabs: the website, <code>/doctor</code>, and the architecture image. Keep <code>engine\reports\figures</code> open in a folder window. No internet needed.</div>
+  <ol class="demo">
+    <li><div><span class="t">0:00 – 0:45 · architecture image</span><b class="do">Show the 5-step diagram.</b>
+      <span class="line">"Patient data goes through cleaning, five AI models, a risk decision, and comes out as a website for the patient and a portal for the doctor."</span></div></li>
+    <li><div><span class="t">0:45 – 1:15 · welcome page</span><b class="do">Show the animated sensor, then click "high diabetes example".</b>
+      <span class="line">"This loads a sample patient so we can see every feature."</span></div></li>
+    <li><div><span class="t">1:15 – 2:30 · Prediction</span><b class="do">Show the 6 inputs, the % ring, Key Factors and What to do next. Then change glucose to 100 and BMI to 21 and press Predict.</b>
+      <span class="line">"A logistic regression trained on the Pima dataset gives the risk. Key Factors explain why. When I enter healthy values, the risk drops to low, so the model responds correctly."</span></div></li>
+    <li><div><span class="t">2:30 – 3:30 · Health Consultation</span><b class="do">Open it, show the stage bar and click through 2–3 tabs.</b>
+      <span class="line">"The consultation is generated from the prediction. It places the patient on a stage, from normal to diabetes needing urgent care, and every tab changes: food, exercise, monitoring, safety and common questions."</span></div></li>
+    <li><div><span class="t">3:30 – 4:30 · Glucose Forecast</span><b class="do">Show the 30-day chart, the next-4-hours forecast with its range, and the HbA1c card.</b>
+      <span class="line">"An LSTM predicts blood sugar 4 hours ahead with a low-to-high range; its error is about 10 mg/dL at one hour, 40% better than the baseline. XGBoost projects HbA1c three months ahead."</span></div></li>
+    <li><div><span class="t">4:30 – 5:15 · Diet Log</span><b class="do">Type "2 roti and dal with a cola" and click Check this meal.</b>
+      <span class="line">"A BERT model reads normal sentences, finds the foods and amounts, and we calculate carbs and glycaemic load. F1 is 0.92 on sentences it never saw."</span></div></li>
+    <li><div><span class="t">5:15 – 5:45 · Lifestyle Plan / Home tip</span><b class="do">Show the top 3 priorities and the activity tip.</b>
+      <span class="line">"A PPO reinforcement-learning agent picks the activity tip inside medical safety rules; in simulation it raised time in range from 68.7% to 73%."</span></div></li>
+    <li><div><span class="t">5:45 – 7:00 · Doctor Review + Doctor Portal</span><b class="do">Show the 24/7 call card and Emergency button. Send a chat message, switch to the /doctor tab, reply, switch back. Then type "I feel faint".</b>
+      <span class="line">"Serious cases go to a real doctor; the AI never decides medicine. Danger words open the emergency screen and mark the message urgent for the doctor."</span></div></li>
+    <li><div><span class="t">7:00 – 8:00 · proof</span><b class="do">Open <code>reports\figures</code> (forecast and SHAP plots), <code>metrics.json</code>, and run the tests.</b>
+      <span class="line">"Every model is evaluated against a baseline and explained with SHAP. The models are exported to ONNX, and 50 automated tests pass."</span></div></li>
+  </ol>
+  <h3>If something goes wrong during the demo</h3>
+  <ul>
+    <li><b>Page says "can't reach"</b>: double-click the GLUCO-PILOT AI desktop icon, wait 30–60 s, refresh.</li>
+    <li><b>A page shows "Loading…" for long</b>: first load runs the AI models; wait 30 s, it's fast after that.</li>
+    <li><b>Old data appears</b>: press Ctrl + F5, or use the demo link on the welcome page again.</li>
+    <li><b>Backup plan</b>: show the pitch PDF and the figures folder; they work without the website.</li>
+  </ul>
+</section>
+
+<!-- 08 -->
+<section id="challenges">
+  <div class="h"><span>08</span><h2>Problems we faced and solved</h2></div>
+  <div class="tbl"><table>
+    <tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Type 1 virtual patients looked too healthy (average 126, 82% in range)</td><td>Simulator too forgiving</td><td>Recalibrated insulin dosing errors, variability and hypo treatment; only above-normal steps count as exercise</td></tr>
+    <tr><td>HbA1c model error 1.08 after a full run</td><td>Old cached features from a quick test run were reused (missing values for 920 patients)</td><td>Cache now checks patient IDs; old files deleted on regeneration; imputation added. Error dropped to 0.35</td></tr>
+    <tr><td>Text SHAP crashed</td><td>Empty mask token</td><td>Used <code>"..."</code> as the mask token</td></tr>
+    <tr><td>Exported models might differ from the originals</td><td>Conversion risk</td><td>Automatic ONNX parity check (difference &lt; 0.0001)</td></tr>
+    <tr><td>Consultation said "At risk" while Prediction said "Low"</td><td>Two different calculations</td><td>Consultation now follows the Prediction result</td></tr>
+    <tr><td>Website stopped when the window closed</td><td>Server tied to a window</td><td>Invisible launcher, desktop icon and Windows auto-start</td></tr>
+    <tr><td>First page load took ~30 s</td><td>Engine analysis on demand</td><td>Results cached and pre-computed in the background at start-up</td></tr>
+    <tr><td>Patients didn't understand medical terms</td><td>Technical wording</td><td>Plain-language labels, tooltips, Help glossary, stage explanations</td></tr>
+  </table></div>
+  <div class="say"><b>Say:</b> "The biggest technical lesson was data hygiene: a stale cache silently gave missing features and tripled our HbA1c error. We added validation so it can't happen again."</div>
+</section>
+
+<!-- 09 -->
+<section id="next">
+  <div class="h"><span>09</span><h2>What's left (next milestones)</h2></div>
+  <ol>
+    <li>Validate on real data: public CGM datasets (OhioT1DM, DiaTrend) first, then a clinical study with ethics approval.</li>
+    <li>Connect real sensors (Dexcom, FreeStyle Libre) and import meter readings.</li>
+    <li>Security: doctor login, encrypted storage, audit logs; host online.</li>
+    <li>Bigger Indian food database and Hindi/regional language support for the food reader.</li>
+    <li>Mobile app; hospital-record (FHIR) integration.</li>
+  </ol>
+</section>
+
+<!-- 10 -->
+<section id="qa">
+  <div class="h"><span>10</span><h2>Implementation questions the panel may ask</h2></div>
+  <details><summary>How long does training take?</summary><div>The full pipeline runs on a normal CPU laptop (no GPU). The quick version (80 patients, 14 days) takes about 5 minutes; the full run (1,000 patients, 30 days) takes considerably longer, mostly for PPO and BERT training.</div></details>
+  <details><summary>How do the models reach the website?</summary><div>The pipeline saves trained models to <code>engine/artifacts</code> (ONNX and .pkl). <code>predict.py</code>'s DiabetesEngine loads them once; the Flask server calls <code>engine.handle()</code> and sends the results to the pages as JSON.</div></details>
+  <details><summary>Why ONNX?</summary><div>A standard model format that runs fast with ONNX Runtime on any device without PyTorch, which makes deployment lighter. We verified outputs are identical.</div></details>
+  <details><summary>How did you make sure test results are honest?</summary><div>Patient-level split (no patient in both train and test), baselines for every model, unseen sentence styles for the NLP test, and we report where a simple model won.</div></details>
+  <details><summary>Is the website connected to the ML engine or is it fake data?</summary><div>Connected. Prediction uses the trained Logistic Regression; Diet Log runs the BERT model live on your text; Glucose Forecast, HbA1c, tips and summaries come from the engine running on an example patient's 30-day data (marked as "example readings" because no real sensor is connected).</div></details>
+  <details><summary>How is your code organised?</summary><div>Three parts: <code>engine/</code> (ML: data, models, evaluation, export, API), <code>dashboard/</code> (Flask website), <code>src/</code> (Pima model training). Each has its own tests. One command rebuilds the models; one double-click starts the website.</div></details>
+  <details><summary>What did you test automatically?</summary><div>Pages load, prediction levels for normal/prediabetes/diabetes inputs, no medicine doses in text, meal plan portions, chat both ways with urgent sorting, the 24/7 line, data generation, model outputs and ONNX parity: 50 tests.</div></details>
+</section>
+
+<footer>Numbers are from <code>engine/reports/metrics.json</code> and the project tests. Engine results are on synthetic held-out patients; Pima results on the public dataset.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome · GLUCO-PILOT AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='hero.css') }}">
+</head>
+<body class="welcome-body">
+{% include "_icons.html" %}
+<div class="welcome">
+  <div class="welcome-art">
+    <svg class="logo"><use href="#i-logo"/></svg>
+    <h1>GLUCO-PILOT AI</h1>
+    <div class="tag">Smarter Diabetes Care, Just for You</div>
+    <div class="tag2">Predict. Plan. Live Healthier.</div>
+    <!-- Animated hero: floating CGM sensor fed by AI data streams (pure SVG + CSS, no external assets) -->
+    <svg class="art hero-art" viewBox="0 0 320 290" role="img" aria-label="A glucose sensor connected to AI, showing 98 mg/dL in range">
+      <defs>
+        <radialGradient id="hg-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#7FE0B4" stop-opacity=".55"/><stop offset="100%" stop-color="#7FE0B4" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="hg-shell" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1A7F8E"/><stop offset="100%" stop-color="#0B3C49"/>
+        </linearGradient>
+        <linearGradient id="hg-face" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E4F5F2"/>
+        </linearGradient>
+        <linearGradient id="hg-trace" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#16957F" stop-opacity=".15"/><stop offset="45%" stop-color="#16957F"/><stop offset="100%" stop-color="#3A9FD8"/>
+        </linearGradient>
+        <filter id="hg-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        <filter id="hg-shadow" x="-30%" y="-30%" width="160%" height="170%">
+          <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#0B3C49" flood-opacity=".28"/>
+        </filter>
+        <path id="hg-wave" d="M18 250 C48 250 58 236 82 238 S118 258 146 248 S192 222 220 232 S266 252 302 240"/>
+      </defs>
+
+      <!-- soft background glow -->
+      <circle cx="160" cy="124" r="118" fill="url(#hg-glow)" class="hg-breathe"/>
+
+      <!-- data streams flowing from AI inputs into the sensor -->
+      <g fill="none" stroke-linecap="round">
+        <path class="hg-stream" d="M58 62 Q96 78 116 100" stroke="#16957F" stroke-width="2"/>
+        <path class="hg-stream d2" d="M266 60 Q228 76 206 98" stroke="#3A9FD8" stroke-width="2"/>
+        <path class="hg-stream d3" d="M56 196 Q88 176 112 154" stroke="#7766F0" stroke-width="2"/>
+      </g>
+
+      <!-- AI input nodes -->
+      <g class="hg-node">
+        <circle cx="46" cy="54" r="19" fill="#0B3C49"/>
+        <text x="46" y="58.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#7FE0B4">AI</text>
+      </g>
+      <g class="hg-node d2">
+        <circle cx="276" cy="52" r="17" fill="#FFFFFF" stroke="#BFE0EC"/>
+        <path d="M266 53h5l3-7 4 13 3-6h5" fill="none" stroke="#3A9FD8" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+      <g class="hg-node d3">
+        <circle cx="46" cy="204" r="17" fill="#FFFFFF" stroke="#D9D3FB"/>
+        <path d="M41 196v9a3 3 0 0 0 6 0v-9M44 205v7M51 196c-2 2-2 6 0 8v8" fill="none" stroke="#7766F0" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- orbiting glucose particles -->
+      <g class="hg-orbit">
+        <circle cx="160" cy="36" r="4" fill="#7FE0B4" filter="url(#hg-soft)"/><circle cx="160" cy="36" r="2.4" fill="#fff"/>
+        <circle cx="246" cy="124" r="3" fill="#3A9FD8" filter="url(#hg-soft)"/><circle cx="246" cy="124" r="1.8" fill="#fff"/>
+        <circle cx="96" cy="186" r="3.5" fill="#16957F" filter="url(#hg-soft)"/><circle cx="96" cy="186" r="2" fill="#fff"/>
+      </g>
+      <g class="hg-orbit rev">
+        <circle cx="160" cy="226" r="2.6" fill="#7FE0B4"/><circle cx="62" cy="124" r="2.2" fill="#3A9FD8"/>
+        <circle cx="236" cy="62" r="2" fill="#16957F"/><circle cx="238" cy="190" r="2.4" fill="#7766F0" opacity=".8"/>
+      </g>
+
+      <!-- floating CGM sensor -->
+      <g class="hg-float">
+        <circle cx="160" cy="124" r="58" fill="none" stroke="#16957F" stroke-width="2" class="hg-pulse"/>
+        <circle cx="160" cy="124" r="58" fill="none" stroke="#16957F" stroke-width="2" class="hg-pulse p2"/>
+        <circle cx="160" cy="124" r="58" fill="url(#hg-shell)" filter="url(#hg-shadow)"/>
+        <!-- in-range arc slowly sweeping around the rim -->
+        <circle cx="160" cy="124" r="51" fill="none" stroke="#7FE0B4" stroke-width="4" stroke-linecap="round"
+                stroke-dasharray="120 201" class="hg-arc"/>
+        <circle cx="160" cy="124" r="44" fill="url(#hg-face)"/>
+        <text x="160" y="126" text-anchor="middle" font-family="Inter,sans-serif" font-size="30" font-weight="800" fill="#0E5E6F" id="hg-val">98</text>
+        <text x="160" y="141" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#3F7F8C">mg/dL</text>
+        <rect x="136" y="147" width="48" height="13" rx="6.5" fill="#E3F6EC"/>
+        <text x="160" y="156.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#16875F" id="hg-trend">in range →</text>
+        <circle cx="160" cy="91" r="2.6" fill="#16957F" class="hg-blink"/>
+      </g>
+
+      <!-- AI forecast chip -->
+      <g class="hg-chip">
+        <rect x="214" y="168" width="94" height="36" rx="12" fill="#FFFFFF" stroke="#CFE6EA"/>
+        <text x="226" y="183" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#6E838B">AI forecast · 4 h</text>
+        <text x="226" y="197" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#0E5E6F" id="hg-fc">104 mg/dL ✓</text>
+      </g>
+
+      <!-- glucose wave with a travelling reading -->
+      <rect x="18" y="226" width="284" height="34" rx="10" fill="#E6F4EE" opacity=".7"/>
+      <use href="#hg-wave" fill="none" stroke="url(#hg-trace)" stroke-width="2.6" stroke-linecap="round" class="hg-trace"/>
+      <circle r="5" fill="#16957F" opacity=".25" class="hg-dot-halo">
+        <animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#hg-wave"/></animateMotion>
+      </circle>
+      <circle r="3" fill="#16957F" stroke="#fff" stroke-width="1.5">
+        <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#hg-wave"/></animateMotion>
+      </circle>
+    </svg>
+  </div>
+  <div class="welcome-form">
+    <div id="intro">
+      <h2>Your diabetes companion</h2>
+      <p class="muted">Find out your diabetes risk in a minute, then get a plan made for you.</p>
+      <ul>
+        <li><span class="ib teal"><svg><use href="#i-target"/></svg></span>Find out your chance of having diabetes</li>
+        <li><span class="ib green"><svg><use href="#i-leaf"/></svg></span>Get a simple plan for food, exercise and habits</li>
+        <li><span class="ib violet"><svg><use href="#i-trend"/></svg></span>See your blood sugar and what it will do next</li>
+        <li><span class="ib blue"><svg><use href="#i-users"/></svg></span>A real doctor checks anything serious</li>
+      </ul>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn primary block" id="start">Get Started</button>
+        <button class="btn outline block" id="login">Login</button>
+        <div style="align-self:center;margin-top:4px;font-size:13px" class="muted">or try a demo:
+          <a class="link" href="/?demo=1">prediabetes example</a> ·
+          <a class="link" href="/?demo=high">high diabetes example</a></div>
+      </div>
+    </div>
+    <form id="signup" hidden>
+      <h2 id="form-title">Create your profile</h2>
+      <p class="muted">Stored only on this device. No account or password needed.</p>
+      <label class="field">Your name<input name="name" required placeholder="e.g. Hazel Arora" autocomplete="name"></label>
+      <label class="field">Email <small>(optional)</small><input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+      <button class="btn primary block" type="submit">Continue to my risk check <svg><use href="#i-arrow"/></svg></button>
+      <button class="link" type="button" id="back">← Back</button>
+    </form>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='common.js') }}"></script>
+<script>
+  // Demo profile: fills a sample person + prediction so judges can explore every page in one click.
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("demo")) {
+    const high = qs.get("demo") === "high";
+    const answers = high
+      ? { age: "52", sex: "M", pregnancies: "0", height: "172", weight: "98", glucose: "260", hba1c: "8.4", fpg: "170", family: "two", htn: "1", active: "", gdm: "" }
+      : { age: "35", sex: "F", pregnancies: "2", height: "165", weight: "78.4", glucose: "150", family: "one", htn: "", active: "", gdm: "" };
+    store.clear();
+    store.set("profile", { name: high ? "Sam Rivera" : "Alex Morgan", email: "demo@glucopilot.app", createdAt: new Date().toISOString(),
+      age: +answers.age, sex: answers.sex, height: +answers.height, weight: +answers.weight, family: answers.family, htn: answers.htn, active: answers.active });
+    fetch("/api/assess", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answers) })
+      .then((r) => r.json()).then((res) => {
+        const rec = { ...res, answers, at: new Date().toISOString() };
+        store.set("assessment", rec); store.set("history", [rec]); store.set("pid", res.demo_patient.id);
+        location.replace(qs.get("next") || "/home");
+      });
+  }
+  // Hero: make the sensor look "live". Every 3 seconds show the next reading from this list.
+  const readings = [98, 101, 104, 106, 103, 100, 97, 99];
+  const forecasts = [104, 106, 108, 105, 102, 100, 101, 103];
+  let step = 0;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => {
+      const before = readings[step];
+      step = (step + 1) % readings.length;
+      const now = readings[step];
+      $("hg-val").textContent = now;
+      $("hg-trend").textContent = `in range ${now > before + 1 ? "↗" : now < before - 1 ? "↘" : "→"}`;
+      $("hg-fc").textContent = `${forecasts[step]} mg/dL ✓`;
+    }, 3200);
+  } else {
+    document.querySelector(".hero-art")?.pauseAnimations?.();   // also stop the moving dot
+  }
+
+  const p = profile();
+  const openForm = (title) => { $("intro").hidden = true; $("signup").hidden = false; $("form-title").textContent = title; $("signup").name.focus(); };
+  $("start").onclick = () => (p ? (location.href = assessment() ? "/home" : "/prediction") : openForm("Create your profile"));
+  if (p) { $("start").textContent = `Continue as ${p.name}`; }
+  $("login").onclick = () => (p ? (location.href = "/home") : openForm("Welcome back"));
+  $("back").onclick = () => { $("intro").hidden = false; $("signup").hidden = true; };
+  $("signup").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    store.set("profile", { ...(profile() || {}), name: f.name.value.trim(), email: f.email.value.trim(), createdAt: new Date().toISOString() });
+    location.href = "/prediction";
+  };
+</script>
+</body>
+</html>

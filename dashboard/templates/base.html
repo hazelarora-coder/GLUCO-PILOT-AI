@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · GLUCO-PILOT AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body data-page="{{ page }}">
+{% include "_icons.html" %}
+
+<div class="nav-scrim" id="nav-scrim"></div>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="/home">
+    <svg class="logo"><use href="#i-logo"/></svg>
+    <div><div class="brand-name">GLUCO-PILOT <span>AI</span></div><div class="brand-sub">Predict. Plan. Live healthier.</div></div>
+  </a>
+  <nav>
+    {% for key, icon, label in [
+      ("home", "i-home", "Home"),
+      ("prediction", "i-target", "Prediction"),
+      ("consult", "i-file", "Health Consultation"),
+      ("recommendations", "i-leaf", "Lifestyle Plan"),
+      ("glucose", "i-drop", "Glucose Forecast"),
+      ("foodlog", "i-food", "Diet Log"),
+      ("profile", "i-user", "My Profile"),
+      ("history", "i-clock", "History"),
+      ("careteam", "i-doctor", "Doctor Review"),
+    ] %}
+      <a href="/{{ key }}" class="{{ 'active' if page == key else '' }}"><svg><use href="#{{ icon }}"/></svg>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <div class="side-foot">
+    <nav>
+      <a href="/help" class="{{ 'active' if page == 'help' else '' }}"><svg><use href="#i-help"/></svg>Help &amp; Guide</a>
+      <a href="/settings" class="{{ 'active' if page == 'settings' else '' }}"><svg><use href="#i-settings"/></svg>Settings</a>
+    </nav>
+    <p class="side-note">This app helps you understand and lower your risk. It does not replace a doctor.</p>
+  </div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+    <div class="top-title">
+      <h1 id="page-title">{% block heading %}{% endblock %}</h1>
+      <p id="page-sub">{% block subheading %}{% endblock %}</p>
+    </div>
+    <div class="top-right">
+      <a class="doc-btn" id="doc-btn" href="tel:104" title="Talk to a doctor now, 24/7">📞 Doctor 24/7</a>
+      <button class="sos-btn" id="sos-btn" title="Emergency help">🚨 Emergency</button>
+      <button class="icon-btn" id="bell" title="Notifications"><svg><use href="#i-bell"/></svg><span class="badge" id="bell-count" hidden>0</span></button>
+      <div class="pop" id="alerts-pop" hidden></div>
+      <a class="me" href="/profile"><div class="avatar" id="avatar">–</div><div><b id="me-name">–</b><small id="me-sub">Patient</small></div></a>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+</main>
+
+
+<!-- Emergency screen: available on every page; never depends on the chat or a doctor reply -->
+<div class="sos-overlay" id="sos" hidden role="dialog" aria-modal="true" aria-labelledby="sos-title">
+  <div class="sos-card">
+    <div class="sos-head">
+      <h2 id="sos-title">🚨 Emergency help</h2>
+      <button class="sos-close" id="sos-close" aria-label="Close">×</button>
+    </div>
+    <p class="sos-reason" id="sos-reason" hidden></p>
+    <div class="sos-actions">
+      <a class="sos-call" id="sos-call" href="tel:112">📞 Call <span id="sos-num">112</span></a>
+      <a class="sos-doctor" id="sos-doctor" href="tel:104">👩‍⚕️ Talk to a doctor now</a>
+      <a class="sos-family" id="sos-family" href="#" hidden>👪 Call <span id="sos-family-name"></span></a>
+      <a class="sos-add" id="sos-add" href="/profile#emergency">+ Add a family emergency contact</a>
+    </div>
+    <label class="sos-picker">Emergency number
+      <select id="sos-number">
+        <option value="112">112 · India / Europe (all emergencies)</option>
+        <option value="108">108 · India ambulance</option>
+        <option value="911">911 · USA / Canada</option>
+        <option value="999">999 · UK</option>
+        <option value="000">000 · Australia</option>
+      </select></label>
+
+    <div class="sos-now">
+      <b>Call now if the person:</b>
+      <ul><li>has fainted, is very confused or can't be woken</li><li>is having a fit (seizure)</li>
+        <li>has chest pain or trouble breathing</li><li>keeps vomiting and blood sugar is very high</li>
+        <li>has low blood sugar that doesn't get better after 2 tries of the steps below</li></ul>
+    </div>
+
+    <div class="sos-grid">
+      <div class="sos-box low">
+        <h3>⬇️ Blood sugar LOW</h3><small>below 70 mg/dL, or shaky, sweaty, confused</small>
+        <ol><li>Eat or drink <b>15 g of fast sugar</b>: half a glass of juice, 1 tablespoon of sugar or honey, or 3–4 glucose tablets.</li>
+          <li><b>Wait 15 minutes</b>, then check again.</li>
+          <li>Still below 70? <b>Repeat</b> once.</li>
+          <li>Better? Eat a small snack or your next meal.</li>
+          <li>If they can't swallow safely, <b>don't give food or drink. Call now.</b></li></ol>
+      </div>
+      <div class="sos-box high">
+        <h3>⬆️ Blood sugar VERY HIGH</h3><small>above 300 mg/dL</small>
+        <ol><li>Drink <b>water</b>. Avoid sugary drinks.</li>
+          <li>If you take insulin, follow the plan your doctor gave you.</li>
+          <li>Check ketones if you have strips, and check again in 1–2 hours.</li>
+          <li><b>Don't exercise</b> until it comes down.</li>
+          <li>Vomiting, deep fast breathing, fruity breath or drowsy? <b>Call now.</b></li></ol>
+      </div>
+    </div>
+    <p class="muted small" style="margin:12px 0 0">This screen gives first-aid steps only. It does not replace emergency services or your doctor.</p>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

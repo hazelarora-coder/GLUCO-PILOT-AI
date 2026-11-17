@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Code Explained</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: chapter rail + long reading column; code blocks scroll sideways inside themselves. */
+:root{
+  --bg:#F5F8F8; --paper:#FFFFFF; --fg:#16303A; --muted:#5B7480; --line:#DCE6E9;
+  --accent:#0E7C86; --accent-soft:#E2F2F2; --warm:#C8642B; --warm-soft:#FBEEE6; --violet:#5B4FCF; --violet-soft:#EEECFB;
+  --code-bg:#0F2229; --code-fg:#DCEBEE; --code-c:#7FB3BC; --code-k:#6FD3C4; --code-s:#F2B880;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1A1F; --paper:#14242B; --fg:#E2EEF0; --muted:#94AEB7; --line:#24383F;
+  --accent:#4FC3C9; --accent-soft:#163338; --warm:#F0995F; --warm-soft:#3A2618; --violet:#A99DF5; --violet-soft:#241F45; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A1F; --paper:#14242B; --fg:#E2EEF0; --muted:#94AEB7; --line:#24383F;
+  --accent:#4FC3C9; --accent-soft:#163338; --warm:#F0995F; --warm-soft:#3A2618; --violet:#A99DF5; --violet-soft:#241F45; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.62}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 80px}
+nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14.5px}
+nav p{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav a{display:flex;gap:10px;color:var(--fg);text-decoration:none;padding:6px 10px;border-radius:8px}
+nav a span{font-family:var(--mono);color:var(--accent);font-size:12.5px;min-width:20px}
+nav a:hover{background:var(--accent-soft)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{min-width:0}
+header{border-bottom:2px solid var(--fg);padding-bottom:20px}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.lede{font-size:19px;color:var(--muted);max-width:62ch;margin:0}
+section{padding-top:40px;scroll-margin-top:16px}
+.h{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.h span{font-family:var(--mono);color:var(--accent);font-size:14px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(25px,3.2vw,32px);margin:0;line-height:1.15;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:21px;margin:28px 0 8px}
+p,li{max-width:70ch} p{margin:0 0 12px} ul,ol{margin:0 0 14px;padding-left:22px} li{margin:4px 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:14px;line-height:1.55;padding:14px 16px;border-radius:10px;overflow-x:auto;margin:10px 0 6px;max-width:100%}
+pre .c{color:var(--code-c)} pre .k{color:var(--code-k)} pre .s{color:var(--code-s)}
+.file{font-family:var(--mono);font-size:13px;color:var(--muted);margin:14px 0 0}
+.easy{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:12px 0 16px;max-width:74ch}
+.easy b{color:var(--accent)}
+.analogy{background:var(--violet-soft);border-radius:10px;padding:14px 18px;margin:12px 0 16px;max-width:74ch}
+.analogy b{color:var(--violet)}
+.say{background:var(--warm-soft);border-radius:10px;padding:14px 18px;margin:12px 0 16px;max-width:74ch}
+.say b{color:var(--warm)}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px}
+td code{white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:8px;margin:14px 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;max-width:none}
+.steps li::before{content:counter(s);font-family:var(--mono);font-weight:600;color:var(--paper);background:var(--accent);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:13px}
+details{border-bottom:1px solid var(--line);padding:10px 2px}
+summary{cursor:pointer;font-weight:700}
+details > div{padding:8px 0 4px 18px}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:12px}nav ol{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Chapters"><p>Chapters</p><ol>
+  <li><a href="#basics"><span>01</span>How a website works</a></li>
+  <li><a href="#folders"><span>02</span>The folder map</a></li>
+  <li><a href="#start"><span>03</span>Starting the website</a></li>
+  <li><a href="#server"><span>04</span>server.py (the brain)</a></li>
+  <li><a href="#assess"><span>05</span>assess.py (prediction)</a></li>
+  <li><a href="#recs"><span>06</span>recs.py (meal plans)</a></li>
+  <li><a href="#templates"><span>07</span>HTML templates</a></li>
+  <li><a href="#common"><span>08</span>common.js (shared tools)</a></li>
+  <li><a href="#pages"><span>09</span>pages.js (page logic)</a></li>
+  <li><a href="#css"><span>10</span>CSS (the look)</a></li>
+  <li><a href="#journey"><span>11</span>One click, start to end</a></li>
+  <li><a href="#tests"><span>12</span>Tests</a></li>
+  <li><a href="#viva"><span>13</span>Code viva questions</a></li>
+</ol></nav>
+
+<main>
+<header>
+  <p class="kicker">GLUCO-PILOT AI · code walkthrough</p>
+  <h1>Your website's code, explained simply</h1>
+  <p class="lede">Every file of the website, what it does, the important pieces of code, and what each piece means, in plain English. Read it top to bottom once, then use the chapters to revise.</p>
+</header>
+
+<p style="margin-top:16px;font-size:15px;color:var(--muted)">Box key: <b style="color:var(--accent)">teal</b> = simple meaning · <b style="color:var(--violet)">purple</b> = real-life comparison · <b style="color:var(--warm)">orange</b> = say this if asked.</p>
+
+<!-- 01 -->
+<section id="basics">
+  <div class="h"><span>01</span><h2>How a website works (the big idea)</h2></div>
+  <div class="analogy"><b>Think of a restaurant.</b><br>
+  The <b>browser</b> (Chrome/Edge) is the <b>customer</b>. The <b>server</b> (our <code>server.py</code>, using Flask) is the <b>waiter</b>. The <b>AI models</b> are the <b>kitchen</b>. An <b>API</b> request is an <b>order slip</b> ("predict my risk with these numbers"). The answer comes back as <b>JSON</b>, the <b>plate of food</b> (data the page can display).</div>
+  <p>Our website has two halves:</p>
+  <div class="tbl"><table>
+    <tr><th>Half</th><th>Language</th><th>Runs where</th><th>Job</th></tr>
+    <tr><td><b>Backend</b> (server)</td><td>Python + Flask</td><td>On your laptop, in the background</td><td>Loads the AI models, does calculations, sends pages and data</td></tr>
+    <tr><td><b>Frontend</b> (what you see)</td><td>HTML + CSS + JavaScript</td><td>Inside the browser</td><td>Shows pages, takes input, draws charts and animations</td></tr>
+  </table></div>
+  <ul>
+    <li><b>HTML</b> = the structure (boxes, text, buttons). Like the walls of a house.</li>
+    <li><b>CSS</b> = the look (colours, sizes, animations). Like the paint and furniture.</li>
+    <li><b>JavaScript</b> = the behaviour (what happens on a click). Like the electricity.</li>
+    <li><b>Python/Flask</b> = the server that answers the browser and runs the AI.</li>
+  </ul>
+  <p><b>127.0.0.1:8050</b>: <code>127.0.0.1</code> means "this same computer", and <code>8050</code> is the "door number" (port) our server listens on.</p>
+</section>
+
+<!-- 02 -->
+<section id="folders">
+  <div class="h"><span>02</span><h2>The folder map</h2></div>
+  <p>Everything for the website is in <code>D:\ml project\diabetes\dashboard</code>. The AI models live in <code>..\engine</code>.</p>
+  <div class="tbl"><table>
+    <tr><th>File</th><th class="n">Lines</th><th>What it is</th></tr>
+    <tr><td><code>server.py</code></td><td class="n">434</td><td>The Flask server: page addresses, APIs, chat storage, loads the AI engine</td></tr>
+    <tr><td><code>assess.py</code></td><td class="n">145</td><td>The diabetes prediction logic (Logistic Regression + ADA rules + lab cut-offs)</td></tr>
+    <tr><td><code>recs.py</code></td><td class="n">64</td><td>Meal ideas with carbs and glycaemic load</td></tr>
+    <tr><td><code>templates/*.html</code></td><td class="n">~1,000</td><td>One HTML file per page (Home, Prediction, Consultation…) + shared layout</td></tr>
+    <tr><td><code>static/common.js</code></td><td class="n">290</td><td>Shared JavaScript tools used on every page (storage, charts, emergency)</td></tr>
+    <tr><td><code>static/pages.js</code></td><td class="n">1,027</td><td>JavaScript for each page (what happens on that page)</td></tr>
+    <tr><td><code>static/app.css</code></td><td class="n">623</td><td>All colours, layout and animations</td></tr>
+    <tr><td><code>static/hero.css</code></td><td class="n">43</td><td>Animations of the welcome-page sensor graphic</td></tr>
+    <tr><td><code>tests/test_dashboard.py</code></td><td class="n">—</td><td>Automatic tests that check the website works</td></tr>
+    <tr><td><code>data/chats.json</code></td><td class="n">—</td><td>Saved chat messages between patient and doctor</td></tr>
+  </table></div>
+  <div class="easy"><b>"Static"</b> means files sent to the browser as they are (CSS, JS). <b>"Templates"</b> are HTML files the server fills in before sending (for example, which sidebar item is highlighted).</div>
+</section>
+
+<!-- 03 -->
+<section id="start">
+  <div class="h"><span>03</span><h2>Starting the website</h2></div>
+  <p class="file">START_WEBSITE.bat (the black-window starter)</p>
+<pre><span class="k">cd</span> /d <span class="s">"%~dp0"</span>                                   <span class="c">:: go to the folder this file is in</span>
+start <span class="s">""</span> /b cmd /c <span class="s">"timeout /t 6 &gt;nul &amp; start http://127.0.0.1:8050/"</span>   <span class="c">:: open browser after 6 s</span>
+<span class="s">"engine\.venv\Scripts\python.exe"</span> dashboard\server.py   <span class="c">:: run the server</span></pre>
+  <div class="easy"><b>Meaning:</b> go to the project folder, wait 6 seconds then open the browser, and run the server with our project's own Python (the <code>.venv</code> folder holds Python plus all the installed libraries, like PyTorch and Flask).</div>
+
+  <p class="file">OPEN_WEBSITE.vbs (the invisible starter behind your desktop icon and auto-start)</p>
+<pre>If Not IsUp() Then                              <span class="c">' is the website already answering?</span>
+  sh.Run <span class="s">"cmd /c ...python.exe dashboard\server.py ..."</span>, 0, False   <span class="c">' 0 = hidden window</span>
+  For i = 1 To 60 : WScript.Sleep 1000 : If IsUp() Then Exit For : Next  <span class="c">' wait up to 60 s</span>
+End If
+If openBrowser Then sh.Run <span class="s">"http://127.0.0.1:8050/"</span></pre>
+  <div class="easy"><b>Meaning:</b> "Check if the website is on. If not, start the server <b>hidden</b> and wait until it answers. Then open the browser." At Windows start-up it runs with <code>nobrowser</code>, so it only starts the server silently.</div>
+</section>
+
+<!-- 04 -->
+<section id="server">
+  <div class="h"><span>04</span><h2>server.py: the brain of the website</h2></div>
+  <div class="analogy"><b>The waiter.</b> It listens for requests from the browser, decides which page or data to send back, and asks the kitchen (AI engine) to cook when needed.</div>
+
+  <h3>1. Loading tools and the AI engine</h3>
+<pre><span class="k">from</span> flask <span class="k">import</span> Flask, jsonify, render_template, request
+ENGINE_DIR = Path(__file__).resolve().parent.parent / <span class="s">"engine"</span>
+sys.path.insert(0, str(ENGINE_DIR))               <span class="c"># let Python find our ML engine code</span>
+<span class="k">from</span> predict <span class="k">import</span> DiabetesEngine, example_request
+app = Flask(__name__)                             <span class="c"># create the web app</span></pre>
+  <div class="easy"><b>Meaning:</b> bring in Flask (the web framework), tell Python where the ML engine is, import the engine, and create the app.</div>
+  <p><code>eng()</code> loads the <b>DiabetesEngine</b> (all the AI models: LSTM, BERT, XGBoost, PPO) <b>only once</b> and keeps it in memory. A lock (<code>threading.Lock</code>) makes sure two visitors at the same moment don't load it twice.</p>
+
+  <h3>2. Page addresses (routes)</h3>
+<pre><span class="k">@app.get</span>(<span class="s">"/"</span>)
+<span class="k">def</span> index():
+    <span class="k">return</span> render_template(<span class="s">"welcome.html"</span>, page=<span class="s">"welcome"</span>)
+
+<span class="k">@app.get</span>(<span class="s">"/&lt;page&gt;"</span>)                               <span class="c"># e.g. /home, /prediction, /consult</span>
+<span class="k">def</span> page(page):
+    <span class="k">if</span> page <span class="k">not in</span> PAGES:                        <span class="c"># unknown address → welcome page with 404</span>
+        <span class="k">return</span> render_template(<span class="s">"welcome.html"</span>, page=<span class="s">"welcome"</span>), 404
+    <span class="k">return</span> render_template(<span class="s">f"{page}.html"</span>, page=page)</pre>
+  <div class="easy"><b>Meaning:</b> <code>@app.get("/")</code> is a <b>decorator</b>: it says "when someone visits this address, run this function". The second route handles every page with one function: <code>/prediction</code> sends <code>prediction.html</code>. <code>PAGES</code> is the list of allowed pages, so random addresses can't open files.</div>
+
+  <h3>3. The APIs (data, not pages)</h3>
+  <div class="tbl"><table>
+    <tr><th>Address</th><th>Function</th><th>What it does</th></tr>
+    <tr><td><code>POST /api/assess</code></td><td><code>api_assess</code></td><td>Gets the 6 prediction values, calls <code>assess()</code>, returns risk %, level, key factors</td></tr>
+    <tr><td><code>GET /api/dashboard</code></td><td><code>api_dashboard</code></td><td>Runs the full AI engine for a sample patient (glucose, forecast, HbA1c, tip, summaries)</td></tr>
+    <tr><td><code>POST /api/parse_meal</code></td><td><code>api_parse_meal</code></td><td>Sends typed meal text to the BERT food reader, returns carbs, GL, calories</td></tr>
+    <tr><td><code>GET /api/meal_plan</code></td><td><code>api_meal_plan</code></td><td>Meal ideas for a risk level</td></tr>
+    <tr><td><code>GET /api/patients</code></td><td><code>api_patients</code></td><td>List of example patients (for the Settings page)</td></tr>
+    <tr><td><code>/api/chat…</code></td><td><code>chat_get / chat_post / chat_threads / chat_reply</code></td><td>Patient–doctor chat</td></tr>
+    <tr><td><code>/api/duty</code></td><td><code>duty_get / duty_set</code></td><td>The 24/7 doctor phone number (default 104)</td></tr>
+  </table></div>
+<pre><span class="k">@app.post</span>(<span class="s">"/api/assess"</span>)
+<span class="k">def</span> api_assess():
+    <span class="k">from</span> assess <span class="k">import</span> assess
+    data = request.get_json(force=<span class="k">True</span>) <span class="k">or</span> {}        <span class="c"># the numbers the browser sent</span>
+    <span class="k">if not</span> data.get(<span class="s">"age"</span>):
+        <span class="k">return</span> jsonify({<span class="s">"error"</span>: <span class="s">"age is required"</span>}), 400   <span class="c"># 400 = bad request</span>
+    out = assess(data)                              <span class="c"># run the prediction</span>
+    out[<span class="s">"demo_patient"</span>] = ...                         <span class="c"># pick a similar example patient</span>
+    <span class="k">return</span> jsonify(out)                             <span class="c"># send the answer back as JSON</span></pre>
+  <div class="easy"><b>Meaning:</b> read the numbers, check age exists, run the prediction, attach an example patient with a similar result (for the glucose charts), and return everything as JSON.</div>
+
+  <h3>4. build(): preparing the dashboard data</h3>
+  <p>This is the biggest function. For one example patient it:</p>
+  <ol class="steps">
+    <li>Asks the engine for a full analysis of 30 days of data (<code>e.handle(req)</code>): forecast, HbA1c, risk, meal parsing, PPO tip, summaries, SHAP.</li>
+    <li>Runs a "what-if" a second time with a 2,500-step walk after the last meal, to show "a walk could keep it to X mg/dL".</li>
+    <li>Calculates glucose stats for the last 7 days and the 7 days before (for "better than last week").</li>
+    <li>Adds up steps, sets a step goal, and counts calories eaten today.</li>
+    <li>Works out a health score: <code>0.6 × time in range + 0.25 × step goal % + 0.15 × safety</code>.</li>
+    <li>Decides the doctor triage tier: <b>urgent</b> (low predicted within an hour, repeated lows) or <b>routine</b> (time in range falling, HbA1c rising, high risk).</li>
+    <li>Turns technical model names into friendly words (the <code>FRIENDLY</code> dictionary), e.g. <code>tbr70</code> → "time below 70".</li>
+  </ol>
+  <p>Results are kept in <code>_cache</code>, so the slow AI work runs only once per patient. <code>warm_up()</code> fills this cache in the background when the server starts, which is why pages are fast after the first minute.</p>
+
+  <h3>5. Chat storage</h3>
+<pre>msg = {<span class="s">"from"</span>: <span class="s">"patient"</span>, <span class="s">"text"</span>: text, <span class="s">"ts"</span>: time.time(), <span class="s">"urgent"</span>: urgent}
+t[<span class="s">"messages"</span>].append(msg)
+_save_chats(data)        <span class="c"># write to dashboard/data/chats.json (safely, via a temp file)</span></pre>
+  <div class="easy"><b>Meaning:</b> each conversation has an ID; messages are stored with who sent them, the text, the time, and an urgent flag. <code>chat_threads</code> sorts conversations <b>urgent first</b>, then call-backs, then newest. <code>_clean()</code> trims text to 2,000 characters, and a pattern check (<code>_CID</code>) blocks bad conversation IDs.</div>
+
+  <h3>6. Never show an old page</h3>
+<pre><span class="k">@app.after_request</span>
+<span class="k">def</span> no_stale_pages(resp):
+    resp.headers[<span class="s">"Cache-Control"</span>] = <span class="s">"no-cache"</span>       <span class="c"># browser must check for the newest version</span></pre>
+  <div class="easy"><b>Meaning:</b> after every response, tell the browser "don't trust your saved copy, check for updates", so code changes show up straight away.</div>
+</section>
+
+<!-- 05 -->
+<section id="assess">
+  <div class="h"><span>05</span><h2>assess.py: the diabetes prediction</h2></div>
+  <div class="tbl"><table>
+    <tr><th>Function</th><th>Job</th></tr>
+    <tr><td><code>_num(d, key)</code></td><td>Safely turns a typed value into a number (empty or wrong → None)</td></tr>
+    <tr><td><code>_model()</code></td><td>Loads the trained Logistic Regression file <code>models/model.joblib</code> once</td></tr>
+    <tr><td><code>lab_category()</code></td><td>Applies ADA cut-offs to HbA1c, fasting sugar and 2-hour glucose</td></tr>
+    <tr><td><code>ada_risk_score()</code></td><td>The ADA 7-question risk test, 0–11 points</td></tr>
+    <tr><td><code>ml_predict()</code></td><td>Runs the model and calculates the Key Factors</td></tr>
+    <tr><td><code>assess()</code></td><td>Combines everything into the final result</td></tr>
+  </table></div>
+
+  <h3>Key Factors: how "+23%" is calculated</h3>
+<pre>p = prob(raw)                                   <span class="c"># your real probability</span>
+<span class="k">for</span> f <span class="k">in</span> features:
+    typical = dict(raw)
+    typical[f] = <span class="c">typical value</span>                   <span class="c"># replace ONE input with a typical value</span>
+    delta = (p - prob(typical)) * 100           <span class="c"># how much did that input change the risk?</span>
+    factors.append({<span class="s">"label"</span>: ..., <span class="s">"delta_pts"</span>: round(delta, 1)})
+factors.sort(key=<span class="k">lambda</span> x: -abs(x[<span class="s">"delta_pts"</span>]))     <span class="c"># biggest effect first</span></pre>
+  <div class="easy"><b>Meaning:</b> for each input, ask "what if this one were normal?". If your risk drops from 41% to 18% when glucose is made typical, glucose added <b>+23%</b>. Sorted so the biggest reasons come first.</div>
+
+  <h3>The final decision</h3>
+<pre><span class="k">if</span> lab == <span class="s">"diabetes"</span>:        level = <span class="s">"diabetes"</span>      <span class="c"># real test numbers come first</span>
+<span class="k">elif</span> lab == <span class="s">"prediabetes"</span>:   level = <span class="s">"prediabetes"</span>
+<span class="k">elif</span> prob &gt;= 0.5 <span class="k">or</span> score &gt;= 5: level = <span class="s">"high"</span>
+<span class="k">elif</span> prob &gt;= 0.3 <span class="k">or</span> score &gt;= 3: level = <span class="s">"moderate"</span>
+<span class="k">else</span>:                         level = <span class="s">"low"</span></pre>
+  <div class="easy"><b>Meaning:</b> a real blood-test result in the diabetes or prediabetes range decides first. Otherwise, the AI probability and the ADA score decide high / medium / low. Each level gets a title ("Low chance of diabetes") and a friendly message.</div>
+  <p>Zeros mean "missing" (as in the dataset), so <code>row.replace(0, NaN)</code> is done before predicting, and the model's own pipeline fills them with the median.</p>
+</section>
+
+<!-- 06 -->
+<section id="recs">
+  <div class="h"><span>06</span><h2>recs.py: meal plans</h2></div>
+<pre>PLANS = { <span class="s">"breakfast"</span>: [(<span class="s">"Oatmeal with Greek yogurt &amp; apple"</span>, [(<span class="s">"oatmeal"</span>, 1, <span class="s">"cup"</span>), ...]), ...], ... }
+scale = 0.75 <span class="k">if</span> level <span class="k">in</span> (<span class="s">"diabetes"</span>, <span class="s">"prediabetes"</span>, <span class="s">"high"</span>) <span class="k">else</span> 1.0   <span class="c"># smaller starch portions</span>
+n = nutrients(items)                          <span class="c"># real carbs/fibre/GL from the food table</span></pre>
+  <div class="easy"><b>Meaning:</b> 3 ideas each for breakfast, lunch, dinner and snack. Each meal is a list of foods with amounts. For higher risk, starchy foods (rice, bread, potato) are cut to 75%. Nutrients are <b>calculated</b> from the engine's food table, not typed by hand, so numbers are consistent. Also returns "foods to avoid".</div>
+</section>
+
+<!-- 07 -->
+<section id="templates">
+  <div class="h"><span>07</span><h2>The HTML templates</h2></div>
+  <p>Flask uses <b>Jinja</b> templates: HTML with small fill-in-the-blank markers.</p>
+  <h3>base.html: the frame every page shares</h3>
+  <ul>
+    <li><b>Sidebar menu:</b> built with a loop, so each menu item is written once:</li>
+  </ul>
+<pre>{% for key, icon, label in [(<span class="s">"home"</span>, <span class="s">"i-home"</span>, <span class="s">"Home"</span>), (<span class="s">"prediction"</span>, <span class="s">"i-target"</span>, <span class="s">"Prediction"</span>), ...] %}
+  &lt;a href=<span class="s">"/{{ key }}"</span> class=<span class="s">"{{ 'active' if page == key else '' }}"</span>&gt;...{{ label }}&lt;/a&gt;
+{% endfor %}</pre>
+  <div class="easy"><b>Meaning:</b> for each (address, icon, name), make a link. If it's the current page, add the class <code>active</code>, which CSS highlights.</div>
+  <ul>
+    <li><b>Top bar:</b> page title, <b>📞 Doctor 24/7</b> button, <b>🚨 Emergency</b> button, notification bell, your name.</li>
+    <li><b>Emergency screen</b> (hidden until opened): call 112/108, the 24/7 doctor, first-aid steps for low and high sugar.</li>
+    <li><b>Blocks:</b> <code>{% block content %}{% endblock %}</code> is a hole each page fills with its own content. Pages start with <code>{% extends "base.html" %}</code>.</li>
+    <li>At the bottom it loads <code>common.js</code>, then each page loads <code>pages.js</code>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Template</th><th>What's in it</th></tr>
+    <tr><td><code>welcome.html</code></td><td>Landing page: animated sensor graphic (SVG), Get Started / Login, demo profile links. Standalone (doesn't use base.html).</td></tr>
+    <tr><td><code>home.html</code></td><td>3-step guide, result card, today's sugar, daily summary, stat tiles, 7-day chart, tip</td></tr>
+    <tr><td><code>prediction.html</code></td><td>6 input boxes, result ring, Key Factors, What to do next, Detailed Analysis</td></tr>
+    <tr><td><code>consult.html</code></td><td>Report header, stage bar, tabs container (filled by JavaScript), "do your prediction first" card</td></tr>
+    <tr><td><code>recommendations.html</code></td><td>Lifestyle Plan: priorities, 4 tabs (food, activity, habits, check-ups)</td></tr>
+    <tr><td><code>glucose.html</code></td><td>Glucose charts, add-my-reading form, next-3-months card, forecast</td></tr>
+    <tr><td><code>foodlog.html</code></td><td>Diet Log: meal text box, examples, list, today's totals</td></tr>
+    <tr><td><code>careteam.html</code></td><td>Doctor Review: 24/7 call card, emergency box, chat, triage, printable summary</td></tr>
+    <tr><td><code>doctor.html</code></td><td>Doctor Portal: conversation list (urgent first), chat, clinical brief, 24/7 number setting</td></tr>
+    <tr><td><code>profile / history / settings / help.html</code></td><td>Profile form, past results, settings, glossary and guide</td></tr>
+    <tr><td><code>_icons.html</code></td><td>All small icons as SVG "symbols", reused with <code>&lt;use href="#i-drop"/&gt;</code></td></tr>
+  </table></div>
+</section>
+
+<!-- 08 -->
+<section id="common">
+  <div class="h"><span>08</span><h2>common.js: tools used on every page</h2></div>
+
+  <h3>Small helpers</h3>
+<pre><span class="k">const</span> $ = (id) =&gt; document.getElementById(id);      <span class="c">// shortcut: $("gauge") finds the element with id="gauge"</span>
+<span class="k">const</span> esc = (s) =&gt; String(s ?? <span class="s">""</span>).replace(/[&amp;&lt;&gt;"']/g, ...);   <span class="c">// make text safe to show</span></pre>
+  <div class="easy"><b>Why esc() matters (security):</b> if someone types <code>&lt;script&gt;</code> into the chat, showing it raw would run it as code (an attack called <b>XSS</b>). <code>esc</code> turns <code>&lt;</code> into <code>&amp;lt;</code> so it shows as plain text.</div>
+
+  <h3>Saving data in the browser</h3>
+<pre><span class="k">const</span> store = {
+  get(k, dflt) { <span class="k">try</span> { <span class="k">return</span> JSON.parse(localStorage.getItem(<span class="s">"gp_"</span> + k)) ?? dflt; } <span class="k">catch</span> { <span class="k">return</span> dflt; } },
+  set(k, v)    { <span class="k">try</span> { localStorage.setItem(<span class="s">"gp_"</span> + k, JSON.stringify(v)); } <span class="k">catch</span> {} },
+};</pre>
+  <div class="analogy"><b>localStorage is a small notebook inside your browser.</b> The website writes your profile, prediction and diet log there, so nothing personal goes to the server. The <code>gp_</code> prefix keeps our notes separate. <code>try/catch</code> stops the page from crashing in private mode, where the notebook may be blocked.</div>
+  <p><code>profile()</code> and <code>assessment()</code> read your saved profile and latest prediction. <code>assessment()</code> ignores results saved by older versions (wrong format).</p>
+
+  <h3>Top bar and engine data</h3>
+  <ul>
+    <li><code>initTopbar()</code>: puts your name and initials in the corner and fills the notification bell.</li>
+    <li><code>engineData()</code>: asks the server <code>/api/dashboard</code> for the example patient's AI results.</li>
+    <li><code>showContent()</code>: hides the loading spinner and shows the page.</li>
+  </ul>
+
+  <h3>Charts drawn by our own code</h3>
+  <p><code>drawGlucose()</code>, <code>drawDaily()</code> and <code>sparkline()</code> draw charts as <b>SVG</b> (shapes in code). They convert a value to a pixel position with a scale:</p>
+<pre><span class="k">const</span> Y = (v) =&gt; T + (1 - (v - ymin) / (ymax - ymin)) * (H - T - B);   <span class="c">// mg/dL → height on screen</span></pre>
+  <div class="easy"><b>Meaning:</b> a high value goes near the top, a low value near the bottom. The green band is drawn from Y(180) to Y(70) (healthy range). The forecast is a dashed purple line with a shaded low–high area. Hovering shows a tooltip with the exact value and time.</div>
+
+  <h3>The animated ring</h3>
+<pre><span class="k">function</span> gauge(node, frac, color) {
+  <span class="k">const</span> c = 2 * Math.PI * 48;                 <span class="c">// circle length (circumference)</span>
+  ... style="stroke-dasharray:${c};stroke-dashoffset:${c}"   <span class="c">// start fully hidden</span>
+  ... strokeDashoffset = c * (1 - frac)         <span class="c">// reveal frac (e.g. 0.41 = 41%) of the circle</span>
+  countUp(node.querySelector(<span class="s">"b"</span>), Math.round(frac * 100), (v) =&gt; <span class="s">`${v}%`</span>, 1100);   <span class="c">// number counts up</span>
+}</pre>
+  <div class="easy"><b>Meaning:</b> the ring is a dashed circle whose single dash is as long as the circle. By shifting the dash (dashoffset), only part of the circle shows; CSS animates the change, so it "fills up". <code>countUp</code> raises the number from 0 to 41 at the same time.</div>
+
+  <h3>Glucose maths</h3>
+  <p><code>rangeStats()</code> works out average, variability (CV), and the % of readings in each band (very low &lt;54, low 54–69, healthy 70–180, high 181–250, very high &gt;250). <code>dailyMeans()</code> gives the average for each day.</p>
+
+  <h3>Emergency features</h3>
+<pre><span class="k">const</span> DANGER_WORDS = [<span class="s">"faint"</span>, <span class="s">"passed out"</span>, <span class="s">"unconscious"</span>, <span class="s">"seizure"</span>, <span class="s">"chest pain"</span>, <span class="s">"can't breathe"</span>, ...];
+<span class="k">function</span> dangerCheck(text) {
+  <span class="k">const</span> word = DANGER_WORDS.find((w) =&gt; t.includes(w));    <span class="c">// any danger word?</span>
+  <span class="k">if</span> (word) <span class="k">return</span> <span class="s">`Your message mentions "${word}"...`</span>;
+  <span class="k">const</span> m = t.match(/(sugar|glucose|reading)[^0-9]{0,15}(\d{2,3})/);   <span class="c">// "sugar is 45"</span>
+  <span class="k">if</span> (v &lt; 55) <span class="k">return</span> <span class="s">"dangerously low"</span>;  <span class="k">if</span> (v &gt;= 400) <span class="k">return</span> <span class="s">"dangerously high"</span>;
+}</pre>
+  <div class="easy"><b>Meaning:</b> before a chat message is sent, it is checked for danger words or a dangerous sugar number. If found, the emergency screen opens immediately and the message goes to the doctor marked URGENT. <code>openEmergency()</code> shows the screen with the chosen emergency number (112 by default) and your family contact if saved.</div>
+  <p>The last part of the file sets every "call a doctor" button to the 24/7 number from <code>/api/duty</code> (104 by default), and powers the ☰ phone menu.</p>
+</section>
+
+<!-- 09 -->
+<section id="pages">
+  <div class="h"><span>09</span><h2>pages.js: what each page does</h2></div>
+  <h3>How the right code runs on the right page</h3>
+<pre><span class="k">const</span> PAGE = document.body.dataset.page;      <span class="c">// base.html writes data-page="prediction" etc.</span>
+<span class="k">if</span> (!profile()) location.replace(<span class="s">"/"</span>);        <span class="c">// no profile yet → go to the welcome page</span>
+<span class="k">const</span> PAGES = { home() {...}, prediction() {...}, consult() {...}, ... };
+Promise.resolve().then(() =&gt; PAGES[PAGE]?.()).catch(...);   <span class="c">// run this page's function</span></pre>
+  <div class="analogy"><b>One remote control, many TVs.</b> <code>pages.js</code> is loaded on every page, but it checks which page it's on and runs only that page's function. If something fails, the <code>catch</code> shows a friendly "please refresh" message instead of a blank page.</div>
+
+  <h3>Friendly-word helpers (top of the file)</h3>
+  <ul>
+    <li><code>bmiWord()</code>: 22 → "healthy weight", 31 → "obesity".</li>
+    <li><code>impact()</code>: glycaemic load → "Low / Medium / High impact".</li>
+    <li><code>sugarWord()</code>: glucose → "Too low / Healthy / High / Very high".</li>
+    <li><code>ACTION_TEXT</code>: turns the PPO action "Walk 2,500 steps within 90 minutes" into "Take a 25-minute walk in the next hour and a half".</li>
+    <li><code>NEXT_STEPS</code>: the "What to do next" lists for each risk level.</li>
+  </ul>
+
+  <h3>prediction()</h3>
+<pre>form.onsubmit = <span class="k">async</span> (e) =&gt; {
+  e.preventDefault();                                     <span class="c">// stop the browser's normal form reload</span>
+  <span class="k">const</span> answers = Object.fromEntries(<span class="k">new</span> FormData(form).entries());   <span class="c">// read the 6 boxes</span>
+  <span class="k">const</span> r = <span class="k">await</span> fetch(<span class="s">"/api/assess"</span>, { method: <span class="s">"POST"</span>, body: JSON.stringify(answers), ... });
+  <span class="k">const</span> res = <span class="k">await</span> r.json();
+  store.set(<span class="s">"assessment"</span>, { ...res, answers, at: <span class="k">new</span> Date().toISOString() });   <span class="c">// remember the result</span>
+  render(rec);                                            <span class="c">// draw ring, factors, next steps</span>
+};</pre>
+  <div class="easy"><b>Meaning:</b> when you press <b>Predict my risk</b>: read the boxes, send them to the server, wait for the answer (<code>await</code>), save it in the browser notebook and in History, then draw the result. <code>async/await</code> lets the page wait for the server without freezing.</div>
+
+  <h3>consult(): the Health Consultation</h3>
+  <p>No form: it builds the report from your saved Prediction. The key step is deciding your <b>stage</b>:</p>
+<pre><span class="k">function</span> stageOf(x, risk, S) {
+  <span class="k">if</span> (known diabetes <span class="k">or</span> lab diabetes) {
+    <span class="k">if</span> (a1c &gt;= 9 <span class="k">or</span> danger symptoms) <span class="k">return</span> <span class="s">"dm_high"</span>;   <span class="c">// needs urgent care</span>
+    <span class="k">if</span> (a1c &lt; 7) <span class="k">return</span> <span class="s">"dm_ok"</span>;                            <span class="c">// on target</span>
+    <span class="k">return</span> <span class="s">"dm_above"</span>;                                       <span class="c">// above target</span>
+  }
+  <span class="k">if</span> (prediabetes) <span class="k">return</span> <span class="s">"prediabetes"</span>;
+  <span class="k">if</span> (risk.level <span class="k">is</span> high <span class="k">or</span> moderate) <span class="k">return</span> <span class="s">"atrisk"</span>;
+  <span class="k">return</span> <span class="s">"normal"</span>;
+}</pre>
+  <ul>
+    <li><code>STAGES</code>: for each stage, what it means, what to expect, and goal numbers.</li>
+    <li><code>FOCUS</code>: the 🎯 card at the top of each tab, written for that stage.</li>
+    <li>The 6 tabs are built as HTML text (<code>overview</code>, <code>food</code>, <code>exercise</code>, <code>monitoring</code>, <code>safe</code>, <code>faq</code>), then clicking a tab shows one and hides the others.</li>
+    <li><b>Send to my doctor</b> posts the report to the chat API, so the doctor sees it in the portal.</li>
+  </ul>
+
+  <h3>The other pages</h3>
+  <div class="tbl"><table>
+    <tr><th>Function</th><th>What it does</th></tr>
+    <tr><td><code>home()</code></td><td>Greeting by time of day, 3-step guide, result card, today's average sugar, stats, 7-day chart, daily summary, tip with "what-if walk"</td></tr>
+    <tr><td><code>recommendations()</code></td><td>Top 3 priorities per level, meal ideas (› shows the next idea), carb goal check, activity plan, habits, check-up schedule and targets</td></tr>
+    <tr><td><code>glucose()</code></td><td>7/14/30-day chart, your own meter readings (saved in the browser and judged Healthy/High), HbA1c in 3 months, 4-hour forecast boxes</td></tr>
+    <tr><td><code>foodlog()</code></td><td>Sends your meal text to <code>/api/parse_meal</code>, shows carbs/GL/advice, saves it, totals for today, search</td></tr>
+    <tr><td><code>careteam()</code> + <code>startChat()</code></td><td>Triage status, printable summary, chat that refreshes every 5 seconds (<code>setInterval</code>) to show doctor replies</td></tr>
+    <tr><td><code>profile() / history() / settings()</code></td><td>Edit profile and emergency contact; past results chart; choose example patient, delete data</td></tr>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section id="css">
+  <div class="h"><span>10</span><h2>CSS: how it looks</h2></div>
+  <h3>Colour variables</h3>
+<pre>:root { --primary: #0E5E6F; --green: #2E9E6A; --red: #D9505B; --amber: #DE9530; ... }
+.btn.primary { background: linear-gradient(135deg, #0E6A78, #16957F); }</pre>
+  <div class="easy"><b>Meaning:</b> colours are defined once as variables (<code>--primary</code>) and reused everywhere, so changing one value changes the whole site's look.</div>
+  <h3>Layout</h3>
+  <ul>
+    <li><b>Grid</b> (<code>display: grid</code>) arranges cards in columns (<code>.g2</code> = 2 columns, <code>.g3</code> = 3).</li>
+    <li><b>Flexbox</b> (<code>display: flex</code>) lines things up in a row (top bar, buttons).</li>
+    <li><b>Responsive:</b> <code>@media (max-width: 900px)</code> rules switch to one column and show the ☰ menu on phones.</li>
+  </ul>
+  <h3>Animations</h3>
+<pre>@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+#content &gt; * { animation: fadeUp .55s both; }          <span class="c">/* cards slide up gently when a page opens */</span>
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }   <span class="c">/* respect users who dislike motion */</span></pre>
+  <p><code>hero.css</code> animates the welcome-page sensor: <code>hgFloat</code> (floats up and down), <code>hgPulse</code> (rings spread out), <code>hgSpin</code> (arc and particles turn), <code>hgFlow</code> (data lines move), <code>hgDraw</code> (wave draws itself). A tiny script on the welcome page changes the reading every 3.2 seconds (98 → 101 → 104…).</p>
+</section>
+
+<!-- 11 -->
+<section id="journey">
+  <div class="h"><span>11</span><h2>One click, start to end: "Predict my risk"</h2></div>
+  <ol class="steps">
+    <li><b>Browser:</b> you type 6 values and click the button. <code>prediction()</code> in pages.js catches the click.</li>
+    <li><b>Browser → server:</b> <code>fetch("/api/assess")</code> sends the values as JSON.</li>
+    <li><b>Server:</b> Flask runs <code>api_assess()</code>, which calls <code>assess()</code> in assess.py.</li>
+    <li><b>AI:</b> <code>ml_predict()</code> loads the Logistic Regression and computes the probability and Key Factors; <code>lab_category()</code> and <code>ada_risk_score()</code> add the rule checks.</li>
+    <li><b>Server → browser:</b> the result returns as JSON (level, title, %, factors).</li>
+    <li><b>Browser:</b> saves it with <code>store.set("assessment")</code>, draws the ring with <code>gauge()</code>, the factors, and What to do next.</li>
+    <li><b>Later:</b> opening Health Consultation reads that saved result with <code>assessment()</code> and builds the stage report.</li>
+  </ol>
+  <div class="say"><b>Say:</b> "The frontend collects input and sends it to a Flask REST API. The backend runs the trained model and rules and returns JSON. The frontend renders the result and stores it locally, so personal data stays in the browser."</div>
+</section>
+
+<!-- 12 -->
+<section id="tests">
+  <div class="h"><span>12</span><h2>Tests (proof it works)</h2></div>
+  <p><code>tests/test_dashboard.py</code> uses <b>pytest</b> and Flask's test client (a fake browser). It checks, among others:</p>
+  <ul>
+    <li>Every page loads (status 200) and has the Doctor 24/7 and Emergency buttons.</li>
+    <li>The prediction needs an age, gives "prediabetes" for glucose 150, "diabetes" for HbA1c 8.4, "low" for healthy values, and never mentions medicine doses.</li>
+    <li>Meal plans have smaller portions for diabetes.</li>
+    <li>Chat works both ways, urgent messages go to the top, the doctor's brief is saved.</li>
+    <li>The 24/7 line defaults to 104 and can be changed and reset.</li>
+  </ul>
+  <p>Run: <code>engine\.venv\Scripts\python -m pytest dashboard\tests -q</code> → 31 passed (plus 15 engine tests and 4 model tests = 50).</p>
+</section>
+
+<!-- 13 -->
+<section id="viva">
+  <div class="h"><span>13</span><h2>Code viva questions</h2></div>
+  <details><summary>Why Flask?</summary><div>It's a light, simple Python web framework. Our AI is in Python, so Flask can load the models directly and serve them through APIs. No separate system needed.</div></details>
+  <details><summary>What is an API / REST API?</summary><div>A fixed address the frontend calls to get data, e.g. POST /api/assess. REST means using web methods (GET to read, POST to send) and returning data (JSON), not pages.</div></details>
+  <details><summary>What is JSON?</summary><div>A text format for data, like <code>{"probability": 0.41, "level": "moderate"}</code>. Both Python and JavaScript can read it easily.</div></details>
+  <details><summary>Where is user data stored?</summary><div>In the browser's localStorage (profile, predictions, diet log). Only chat messages go to the server (data/chats.json). This keeps personal data private.</div></details>
+  <details><summary>How do you prevent XSS?</summary><div>All user text is passed through <code>esc()</code>, which converts &lt; &gt; &amp; " ' into safe codes before showing it. The server also trims text and validates IDs.</div></details>
+  <details><summary>Why is the first load slow?</summary><div>The AI models (LSTM, BERT, XGBoost, PPO) load into memory and the engine analyses 30 days of data. We cache results and warm them up in the background at start-up.</div></details>
+  <details><summary>What are templates / Jinja?</summary><div>HTML files with placeholders. Flask fills them (e.g. which menu item is active). base.html holds the shared frame; each page extends it and fills the content block.</div></details>
+  <details><summary>What does async/await do?</summary><div>It lets JavaScript wait for the server's answer without freezing the page, then continue with the result.</div></details>
+  <details><summary>How do the charts work without a chart library?</summary><div>We draw SVG shapes directly: a scale function converts each glucose value to a screen position; we draw the line, the healthy band, warning dots and the forecast range.</div></details>
+  <details><summary>How does the chat update without refreshing?</summary><div><code>setInterval</code> asks the server every 5 seconds for new messages (polling) and redraws only if something changed.</div></details>
+  <details><summary>How does the website know which page it's on?</summary><div>base.html writes <code>data-page="..."</code> on the body; pages.js reads it and runs that page's function from the PAGES object.</div></details>
+  <details><summary>How is the Health Consultation made different per person?</summary><div>It maps the Prediction result to a stage with <code>stageOf()</code>, then picks the text for that stage from <code>STAGES</code> and <code>FOCUS</code>, and filters FAQ questions by stage.</div></details>
+</section>
+
+<footer>Written from the real GLUCO-PILOT website code in <code>D:\ml project\diabetes\dashboard</code>. Code snippets are shortened in places (marked with "...") to show the idea.</footer>
+</main>
+</div>
+</body>
+</html>

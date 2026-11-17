@@ -1,0 +1,45 @@
+{
+  "past_features": [
+    "glucose",
+    "missing",
+    "d_glucose",
+    "carbs",
+    "insulin",
+    "steps",
+    "tod_sin",
+    "tod_cos"
+  ],
+  "future_features": [
+    "carbs",
+    "insulin",
+    "steps",
+    "tod_sin",
+    "tod_cos",
+    "announced"
+  ],
+  "static_features": [
+    "age",
+    "bmi",
+    "type_none",
+    "type_prediabetes",
+    "type_T2",
+    "type_T1",
+    "on_insulin",
+    "steps_base"
+  ],
+  "lookback_steps": 24,
+  "horizon_steps": 16,
+  "step_minutes": 15,
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "normalisation": {
+    "g_center": 140.0,
+    "g_scale": 50.0,
+    "carb_scale": 50.0,
+    "insulin_scale": 5.0,
+    "step_scale": 1000.0
+  }
+}
