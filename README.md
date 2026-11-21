@@ -4,8 +4,7 @@ A diabetes prediction, lifestyle-coaching and triage app. It combines a multimod
 
 > **Research prototype.** The models are trained on synthetic (computer-generated) data. This is not an approved medical device and not a diagnosis. Medication decisions stay with qualified clinicians.
 
-Project for **Statistical Machine Learning** (July–Dec 2026), School of Computer Science Engineering & Technology, Bennett University.
-Submitted by **Hazel Arora (S25CSEU0027)**, submitted to **Deepti Shakya**.
+Project for **Statistical Machine Learning** (July–Dec 2026), School of Computer Science Engineering & Technology, Bennett University, by **Hazel Arora**.
 
 ## Models and results
 
