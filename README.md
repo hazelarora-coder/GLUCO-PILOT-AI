@@ -62,7 +62,7 @@ To try the site without entering your own data, use one of the demo links on the
 | **Health Consultation** | 4-part questionnaire that produces a full personal report: warning signs, tests, check-ups, doctor questions, plan | ADA Standards of Care rules |
 | **Lifestyle Plan** | Top 3 priorities, meal ideas with carbs and glycaemic load, step goal, workout plan, check-ups | Model D (PPO) + nutrient table |
 | **Glucose Forecast** | CGM readings, your own meter readings, 1–4 h forecast, HbA1c in 3 months | Model A (LSTM + XGBoost), Model C |
-| **Diet Log** | Type meals in plain words and get carbs, fibre and glycaemic load | Model B (BERT NLP) |
+| **Diet Log** | Type meals in plain words and get carbs, fibre and glycaemic load. For packaged foods it asks **which brand** (see below) | Model B (BERT NLP) + brand table |
 | **Doctor Review** | 📞 24/7 doctor call, chat with the care team, triage status, printable summary | Doctor-in-the-loop, Module E summaries |
 | **Every page** | 📞 Doctor 24/7 button and 🚨 Emergency screen (ambulance 112/108 + first aid for low/high sugar) | |
 
@@ -70,11 +70,39 @@ The 24/7 doctor button calls **104** (India's free health helpline) by default. 
 
 Personal data (profile, results, diet log) stays in the patient's browser. Only chat messages and consultation reports that the patient chooses to send go to the care team.
 
+### Brand-aware Diet Log
+
+The same food can affect blood sugar very differently depending on the brand, because sugar, fibre and processing differ (for example Coca-Cola vs Coke Zero, or Oreo vs a digestive biscuit). So the Diet Log asks for the brand:
+
+1. The user types a meal normally, e.g. *"2 bowls of oats and 4 biscuits"*.
+2. For packaged foods the page asks **"Which brand of oats?"** with one-tap buttons (Quaker Oats, Saffola Masala Oats, Kellogg's Muesli, or *Not sure*).
+3. The chosen brand's own carbs, sugar and glycaemic index replace the generic food, and the answer shows that brand's **blood-sugar impact** (Low / Medium / High) with the reason and a better choice.
+
+Impact uses the glycaemic load: **GL = GI × (carbs − fibre) ÷ 100** (Low ≤ 10, Medium 11–19, High ≥ 20).
+
+| User types | Brands offered |
+|---|---|
+| cola, coke, cold drink | Coca-Cola, Coke Zero, Diet Coke, Pepsi, Pepsi Black, Thums Up, Sprite |
+| oats, muesli | Quaker Oats, Saffola Masala Oats, Kellogg's Muesli |
+| cornflakes, cereal | Kellogg's Corn Flakes, Kellogg's Chocos |
+| noodles | Maggi 2-Minute Noodles, Maggi Atta Noodles |
+| biscuits, cookies | Parle-G, Britannia Marie Gold, Oreo, Britannia NutriChoice Digestive |
+| rice | India Gate Basmati, Daawat Brown Basmati |
+| roti, chapati, atta | Aashirvaad Whole Wheat Atta, Aashirvaad Multigrain Atta |
+| milk | Amul Taaza, Amul Gold, Mother Dairy Toned, Amul Kool (flavoured) |
+| curd, dahi, yogurt | Amul Masti Dahi, Mother Dairy Mishti Doi, Epigamia Greek Yogurt |
+| chocolate, chips, namkeen, ice cream | Dairy Milk, KitKat, Lay's, Haldiram's, Amul Vanilla, Cornetto |
+| bread, juice, ketchup, energy / health drink, butter, peanut butter, paneer | Britannia, Frooti, Real, Kissan, Red Bull, Bournvita, Horlicks, Amul, Pintola, Sundrop |
+
+Brand values are approximate per-serving figures from typical Indian pack labels and published GI tables (`dashboard/brands.py`); the pack label is always the final word.
+
+**Example:** "2 packets of Maggi and a Coca-Cola" gives **High** impact (35 g sugar from the cola, better choice: Coke Zero), while the same meal with Coke Zero adds no sugar from the drink.
+
 ## Project layout
 
 | Folder | Contents |
 |---|---|
-| `dashboard/` | The website: `server.py` (Flask), `assess.py` (prediction), `recs.py` (meal plans), `templates/`, `static/`, `tests/` |
+| `dashboard/` | The website: `server.py` (Flask), `assess.py` (prediction), `recs.py` (meal plans), `brands.py` (brand table for the Diet Log), `templates/`, `static/`, `tests/` |
 | `engine/` | ML engine: Models A–D, Module E, SHAP, ONNX export, `predict.py` API. See `engine/README.md` |
 | `pitch/` | `make_pitch_pdf.py` generates `Diabetes_AI_Copilot_Pitch.pdf` (2 pages) |
 | `docs/` | `GLUCO-PILOT_Blueprint.md`: architecture, data, models, evaluation, judges and viva notes |
@@ -85,7 +113,7 @@ Personal data (profile, results, diet log) stays in the patient's browser. Only 
 From this folder:
 
 ```powershell
-engine\.venv\Scripts\python -m pytest dashboard\tests -q        # website: 31 tests
+engine\.venv\Scripts\python -m pytest dashboard\tests -q        # website: 36 tests
 engine\.venv\Scripts\python -m pytest tests -q                  # prediction model: 4 tests
 cd engine; .venv\Scripts\python -m pytest tests -q              # ML engine: 15 tests
 ```
