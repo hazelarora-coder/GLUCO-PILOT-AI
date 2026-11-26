@@ -290,14 +290,27 @@ def api_dashboard():
     return jsonify(_cache[pid])
 
 
+@app.get("/api/brands")
+def api_brands():
+    """Brand picker for the Diet Log: typing "oats" offers Quaker / Saffola / Kellogg's with their sugar."""
+    from brands import brand_menu
+    return jsonify(brand_menu())
+
+
 @app.post("/api/parse_meal")
 def api_parse_meal():
-    text = (request.get_json(force=True) or {}).get("text", "").strip()
+    from brands import apply_brands
+    body = request.get_json(force=True) or {}
+    text = str(body.get("text", "")).strip()[:500]
     if not text:
         return jsonify({"error": "empty meal text"}), 400
-    r = eng().extractor.extract([text])[0]
+    custom = [c for c in (body.get("custom_brands") or []) if isinstance(c, dict)][:50]  # brands saved from pack labels
+    r = apply_brands(text, eng().extractor.extract([text])[0], custom)
+    brands = r.get("brands", [])
     return jsonify({"text": text, "carbs": round(r["carbs"]), "fiber": round(r["fiber"], 1), "gl": round(r["gl"]),
-                    "kcal": round(r["kcal"]), "foods": [i["food"] for i in r["items"]], "unresolved": r["unresolved"]})
+                    "kcal": round(r["kcal"]), "unresolved": r["unresolved"], "brands": brands, "sugar": r.get("sugar"),
+                    "foods": [i["food"] for i in r["items"]] + [b["generic"] for b in brands if b["generic"]],
+                    "found": [i["food"].replace("_", " ") for i in r["items"]] + [b["name"] for b in brands]})
 
 
 # ---------------------------------------------------------------- care-team chat

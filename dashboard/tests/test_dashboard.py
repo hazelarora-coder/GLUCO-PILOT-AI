@@ -156,3 +156,53 @@ def test_clinic_can_set_and_reset_its_own_number(client):
     assert d["on_duty"] and d["phone"] == "+91 98765 43210" and not d["is_default"]
     d = client.post("/api/duty", json={"phone": ""}).get_json()
     assert d["phone"] == "104" and d["is_default"]
+
+
+# ------------------------------------------------------------------ brands in the Diet Log
+def _generic(items=(), unresolved=()):
+    """What Model B returns, without loading BERT: generic items with the text span they came from."""
+    from dme.foods import nutrients
+    items = [dict(i) for i in items]
+    return {"items": items, "unresolved": list(unresolved), **nutrients(items)}
+
+
+def test_brand_replaces_generic_food_and_changes_impact():
+    from brands import apply_brands
+    cola = {"food": "cola", "qty": 1, "unit": "can", "mult": 1, "span": "cola"}
+    regular = apply_brands("a coca cola", _generic([cola]))
+    zero = apply_brands("a coke zero", _generic([dict(cola, span="coke")]))
+    assert [b["name"] for b in regular["brands"]] == ["Coca-Cola (regular)"]
+    assert regular["items"] == [] and regular["sugar"] == 35 and regular["gl"] > 19      # high impact
+    assert zero["brands"][0]["sugar"] == 0 and zero["gl"] == 0                             # no impact
+    assert "Coke Zero" in regular["brands"][0]["swap"]
+
+
+def test_brand_quantity_and_units():
+    from brands import apply_brands
+    r = apply_brands("2 packets of maggi noodles", _generic([{"food": "ramen", "qty": 2, "unit": "pack", "mult": 2, "span": "noodles"}]))
+    assert r["brands"][0]["mult"] == 2 and r["items"] == []                                # no double counting
+    r = apply_brands("6 parle g biscuits", _generic(unresolved=["6"]))
+    assert abs(r["brands"][0]["mult"] - 1.5) < 1e-6 and r["unresolved"] == []             # 4 biscuits = 1 serving
+
+
+def test_brand_saved_from_label_is_used():
+    from brands import apply_brands
+    r = apply_brands("one yummy bar", _generic(), [{"name": "Yummy Bar", "carbs": 30, "sugar": 18, "fiber": 1}])
+    b = r["brands"][0]
+    assert b["from_label"] and b["carbs"] == 30 and b["sugar"] == 18 and 25 <= b["gi"] <= 85
+
+
+def test_meal_without_brand_is_unchanged():
+    from brands import apply_brands
+    g = _generic([{"food": "lentil_soup", "qty": 1, "unit": "bowl", "mult": 1, "span": "dal"}])
+    assert apply_brands("a bowl of dal", g) is g
+
+
+def test_brand_picker_menu(client):
+    menu = client.get("/api/brands").get_json()
+    oats = next(g for g in menu if g["label"] == "oats")
+    assert "oats" in oats["words"] and len(oats["options"]) >= 2
+    for g in menu:                      # every picked phrase must be understood by the meal reader
+        from brands import find_brands
+        for o in g["options"]:
+            assert [h["brand"].name for h in find_brands(o["pick"])] == [o["name"]]

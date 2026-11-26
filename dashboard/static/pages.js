@@ -496,13 +496,68 @@ const PAGES = {
         Medium: "OK. To keep your blood sugar steadier, add vegetables or take a short walk after eating.",
         High: "This meal will raise your blood sugar a lot. A 10–15 minute walk afterwards helps. Next time, try a smaller portion or swap to brown/whole-grain options." }[w];
       $("analysis").innerHTML = `<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="meal-img">${emojiFor(m.foods)}</div>
-        <div><b>Saved to your diary ✓</b><div class="muted small">We found: ${m.foods.map(human).join(", ")}${m.unresolved.length ? ` · couldn't find: ${esc(m.unresolved.join(", "))}` : ""}</div></div></div>
+        <div><b>Saved to your diary ✓</b><div class="muted small">We found: ${(m.found || m.foods.map(human)).map(esc).join(", ")}${m.unresolved.length ? ` · couldn't find: ${esc(m.unresolved.join(", "))}` : ""}</div></div></div>
         <div class="macro-grid"><div><small>Blood sugar impact</small><b style="color:${TONE_COLOR[tone]}">${w}</b></div><div><small>Carbs</small><b>${m.carbs} g</b></div>
         <div><small>Fibre</small><b>${m.fiber} g</b></div><div><small>Calories</small><b>${m.kcal}</b></div></div>
+        ${brandCards(m.brands)}
         <div class="notice ${w === "High" ? "warn" : ""}" style="margin-top:12px"><svg><use href="#i-${w === "High" ? "walk" : "leaf"}"/></svg><span>${advice}</span></div>`;
       $("meal-text").value = "";
+      skipped.clear(); renderPicker();
       renderLogs(); renderToday();
     };
+    // ---------- brand answer: one line per brand, its impact and why ----------
+    function brandCards(brands) {
+      if (!brands?.length) return "";
+      return brands.map((b) => {
+        const [bw] = impact(b.gl);
+        const why = b.carbs === 0 ? "no sugar, so it hardly raises blood sugar."
+          : b.sugar >= 15 ? (bw === "Low" ? `a lot of sugar (${b.sugar} g). Have it only sometimes.` : `high sugar (${b.sugar} g), so it raises blood sugar quickly.`)
+          : b.sugar >= 5 ? `some sugar (${b.sugar} g). OK sometimes.`
+          : bw !== "Low" ? `low sugar, but this amount has a lot of carbs (${b.carbs} g).` : "low sugar. A good choice.";
+        return `<div class="notice ${bw === "High" ? "warn" : ""}" style="margin-top:10px;display:block"><b>${esc(b.name)}</b> ${impactPill(b.gl)}
+          <div class="small" style="margin-top:4px">${bw} impact: ${why}${b.swap && bw !== "Low" ? ` Better choice: ${esc(b.swap)}.` : ""}</div></div>`;
+      }).join("");
+    }
+
+    // ---------- one-tap brand picker: type "oats" -> tap Quaker / Saffola / Kellogg's ----------
+    let menu = [];
+    const skipped = new Set();                                  // groups the user answered "Not sure" for
+    const wordRe = (w) => new RegExp(`(^|[^a-z0-9])(${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![a-z0-9])`, "i");
+    const norm = (t) => t.toLowerCase().replace(/['’]/g, "").replace(/-/g, " ");
+    const FOLLOW = ["biscuit", "biscuits", "cookie", "cookies", "chocolate", "chocolates", "chips", "noodles", "oats", "bread", "juice", "flakes", "cereal",
+      "rice", "roti", "rotis", "chapati", "chapatis", "milk", "curd", "dahi", "yogurt", "namkeen", "ice cream"];
+    const renderPicker = () => {
+      const box = $("brand-pick");
+      // longest phrases first, without overlaps: "dairy milk" is a brand (not milk), "peanut butter" is not "butter"
+      const phrases = menu.flatMap((g) => [...g.brand_words.map((w) => [w, g, true]), ...g.words.map((w) => [w, g, false])])
+        .sort((a, b) => b[0].length - a[0].length);
+      let text = " " + norm($("meal-text").value) + " ";
+      const asked = new Map();                                    // group -> the word the user typed
+      for (const [w, g, isBrand] of phrases) {
+        if (!wordRe(w).test(text)) continue;
+        text = text.replace(new RegExp(wordRe(w).source, "gi"), (m, pre) => pre + " # ");   // used up
+        if (!isBrand && !skipped.has(g.label) && !asked.has(g)) asked.set(g, w);
+        if (isBrand) asked.set(g, null);                          // brand already chosen for this food
+      }
+      const typed = norm($("meal-text").value), at = (w) => typed.search(wordRe(w));
+      const open = [...asked].filter(([, w]) => w).sort((x, y) => at(x[1]) - at(y[1])).slice(0, 2);   // sentence order, at most 2 at a time
+      box.hidden = !open.length;
+      box.innerHTML = open.map(([g, word]) => {
+        return `<div style="margin:2px 0 8px"><small class="muted">Which brand of <b>${esc(word)}</b>?</small>
+          <div class="chip-row" style="margin-top:6px">${g.options.map((o) =>
+            `<button type="button" data-w="${esc(word)}" data-pick="${esc(o.pick)}">${esc(o.name)}</button>`).join("")}<button type="button" data-skip="${esc(g.label)}">Not sure</button></div></div>`;
+      }).join("");
+      box.querySelectorAll("button[data-pick]").forEach((b) => (b.onclick = () => {
+        const { w, pick } = b.dataset;
+        const phrase = pick.includes(w) || !FOLLOW.includes(w) ? pick : `${pick} ${w}`;
+        $("meal-text").value = $("meal-text").value.replace(wordRe(w), (m, pre) => pre + phrase);
+        renderPicker(); $("meal-text").focus();
+      }));
+      box.querySelectorAll("button[data-skip]").forEach((b) => (b.onclick = () => { skipped.add(b.dataset.skip); renderPicker(); }));
+    };
+    let pickTimer;
+    $("meal-text").addEventListener("input", () => { clearTimeout(pickTimer); pickTimer = setTimeout(renderPicker, 250); });
+    fetch("/api/brands").then((r) => r.json()).then((m) => { menu = m; renderPicker(); }).catch(() => {});
     renderToday(); renderLogs();
     engineData().then((D) => { sample = D.meals_week.slice(0, 5); renderLogs(); initTopbar(D.alerts); }).catch(() => {});
   },
